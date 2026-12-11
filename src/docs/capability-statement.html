@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:SG;font-weight:600;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:8.5in;height:11in;font:400 9.6pt/1.42 Inter,sans-serif;color:#1b2436;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{background:#070b18;color:#e7eef8;padding:.42in .5in .34in;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-1.2in;top:-1.6in;width:4in;height:4in;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),transparent 62%)}
+.top::before{content:"";position:absolute;left:-1in;bottom:-2.2in;width:3.6in;height:3.6in;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 62%)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px;color:#22d3ee}
+.brand .wm{font:600 25pt SG;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doc{text-align:right;font:600 8pt Inter;letter-spacing:.18em;text-transform:uppercase;color:#67e8f9}
+.doc b{display:block;font:700 17pt SG;letter-spacing:-.01em;text-transform:none;color:#fff;margin-top:4px}
+.tag{position:relative;z-index:1;margin-top:14px;font:600 13pt SG;letter-spacing:-.01em}
+.tag span{color:#9fb0c6;font:400 9.4pt Inter;display:block;margin-top:5px;max-width:6.2in;line-height:1.45}
+.contact{position:relative;z-index:1;display:flex;gap:22px;margin-top:14px;font:500 8.8pt Inter;color:#cfe8f5}
+.contact i{font-style:normal;color:#22d3ee;margin-right:5px}
+.main{display:grid;grid-template-columns:1fr 2.55in;gap:.32in;padding:.3in .5in 0}
+h2{font:700 10.5pt SG;letter-spacing:.02em;text-transform:uppercase;color:#0e7490;margin:0 0 7px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,#22d3ee,#a78bfa,transparent)}
+section{margin-bottom:15px}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.comp div{border:1px solid #e3e8f2;border-left:3px solid #22d3ee;border-radius:6px;padding:8px 10px;background:#f8fafd}
+.comp div:nth-child(2n){border-left-color:#8b5cf6}
+.comp b{display:block;font:600 10pt SG;color:#0b1222;margin-bottom:3px}
+.comp p{font-size:8.6pt;color:#46546b;line-height:1.4}
+ul{list-style:none}
+ul li{position:relative;padding-left:13px;margin-bottom:3.5px}
+ul li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6)}
+.two{columns:2;column-gap:14px}
+.side{background:#f4f6fb;border:1px solid #e3e8f2;border-radius:10px;padding:14px 14px 4px;align-self:start}
+.kv{margin-bottom:9px}
+.kv dt{font:600 7.4pt Inter;letter-spacing:.12em;text-transform:uppercase;color:#7d8fa6}
+.kv dd{font:600 10pt Inter;color:#0b1222;margin-top:1px}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.naics div{display:flex;gap:7px;font-size:8.3pt;line-height:1.35;margin-bottom:3px}
+.naics b{font:600 8.6pt ui-monospace,Menlo,monospace;color:#6d28d9;flex-shrink:0}
+.badge{display:inline-block;font:600 7.8pt Inter;color:#047857;background:#d1fae5;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:1px}
+.fine{font-size:7.4pt;color:#7d8fa6;margin-top:3px;line-height:1.35}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#070b18;color:#9fb0c6;padding:.16in .5in;display:flex;justify-content:space-between;font:500 8.2pt Inter}
+.foot b{color:#fff;font-weight:600}
+</style></head><body>
+<div class="top">
+  <div class="row">
+    <div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5l5.5 5.5 11-12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm">Noor<span style="color:#22d3ee">Sync</span></div></div>
+    <div class="doc">Capability Statement<b>NoorSync LLC</b></div>
+  </div>
+  <div class="tag">Intelligent software, <span style="display:inline;font:600 13pt SG;color:#67e8f9">engineered to be trusted.</span>
+    <span>NoorSync is an IT and AI solutions firm that builds, modernizes, tests, and secures software and AI systems for enterprises and public-sector organizations worldwide, delivered by senior specialists from discovery through long-term maintenance.</span></div>
+  <div class="contact"><span><i>✉</i>hello@noorsync.com</span><span><i>☎</i>+1 (650) 370-4040</span><span><i>⌂</i>noorsync.com</span></div>
+</div>
+
+<div class="main">
+  <div>
+    <section>
+      <h2>Core Competencies</h2>
+      <div class="comp">
+        <div><b>AI Solutions</b><p>AI readiness and use-case strategy, custom assistants and RAG knowledge search, workflow automation and agents, LLM evaluation, red-teaming, guardrails, and AI governance.</p></div>
+        <div><b>Software Engineering</b><p>Web applications and portals, legacy modernization, APIs and system integrations, cloud migration, CI/CD and DevOps, data pipelines and dashboards.</p></div>
+        <div><b>Quality &amp; Security Assurance</b><p>Test strategy, UI/API/data test automation, performance and reliability, accessibility compliance, security and vulnerability testing, release readiness.</p></div>
+        <div><b>IT Talent &amp; Delivery</b><p>Senior staff augmentation, fractional engineering and QA leadership, project and program management, Agile delivery, subcontracting and teaming.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Differentiators</h2>
+      <ul class="two">
+        <li><b>Senior-led:</b> the people who scope the work deliver it</li>
+        <li><b>Quality built in:</b> testing and security in every build</li>
+        <li><b>AI-first engineering</b> with evaluation and guardrails</li>
+        <li><b>Full lifecycle:</b> discover, build, verify, launch, maintain</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Representative Experience</h2>
+      <ul>
+        <li>QA automation and regression testing for <b>federal agency web applications</b> in Azure DevOps-managed Agile programs</li>
+        <li>Eligibility and provider-portal testing for a <b>national health insurer</b>: UI, API, and data validation</li>
+        <li>Selenium, Cypress, and Playwright frameworks with CI/CD integration</li>
+        <li>AI/LLM quality evaluation and RAG pipeline validation</li>
+      </ul>
+      <p class="fine">Experience of NoorSync key personnel, performed while employed by other organizations; not corporate past performance of NoorSync LLC.</p>
+    </section>
+    <section>
+      <h2>Technology</h2>
+      <p style="font-size:8.6pt;color:#46546b">Python · Java · TypeScript · React · Playwright · Selenium · Cypress · AWS · Azure · Docker · GitHub Actions · Azure DevOps · OpenAI · Claude · LangChain</p>
+    </section>
+  </div>
+
+  <aside class="side">
+    <h2 style="margin-bottom:10px">Company Data</h2>
+    <dl>
+      <div class="kv"><dt>Legal name</dt><dd>NoorSync LLC</dd></div>
+      <div class="kv"><dt>UEI</dt><dd class="mono">QWFADGY7HNV8</dd></div>
+      <div class="kv"><dt>CAGE code</dt><dd class="mono">248H6</dd></div>
+      <div class="kv"><dt>SAM.gov</dt><dd>Registered <span class="badge">Active</span><div class="fine">Renews Aug 20, 2027 · All awards</div></dd></div>
+      <div class="kv"><dt>Entity</dt><dd>Limited Liability Company<div class="fine">California, USA · Serving clients worldwide</div></dd></div>
+      <div class="kv"><dt>NAICS codes</dt><dd class="naics" style="font-weight:400;margin-top:4px">
+        <div><b>541511</b>Custom Computer Programming Services</div>
+        <div><b>541512</b>Computer Systems Design Services</div>
+        <div><b>541513</b>Computer Facilities Management Services</div>
+        <div><b>541519</b>Other Computer Related Services</div>
+        <div><b>541611</b>Administrative &amp; General Management Consulting</div></dd></div>
+      <div class="kv"><dt>PSC</dt><dd class="naics" style="font-weight:400;margin-top:4px"><div><b>DA01</b>Business Application / Application Development Support Services</div></dd></div>
+      <div class="kv"><dt>Payment</dt><dd>Credit card accepted</dd></div>
+      <div class="kv"><dt>Engagements</dt><dd style="font-weight:400;font-size:8.6pt">Prime · Subcontract · Teaming · Staff augmentation · Commercial</dd></div>
+    </dl>
+  </aside>
+</div>
+<div class="foot"><span><b>NoorSync LLC</b> · AI · Software Engineering · Assurance</span><span>hello@noorsync.com · noorsync.com</span></div>
+</body></html>

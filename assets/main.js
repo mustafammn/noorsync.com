@@ -53,6 +53,9 @@
   const sendBtn = form.querySelector('button[type=submit]');
   const type = new URLSearchParams(location.search).get('type');
   if (type && form.type.querySelector(`option[value="${CSS.escape(type)}"]`)) form.type.value = type;
+  const PKG = { 'ai-readiness': 'AI Readiness Assessment', 'qa-audit': 'Quality & Automation Audit', 'ai-pilot': 'AI Assistant Pilot' };
+  const pkg = new URLSearchParams(location.search).get('pkg');
+  if (pkg && PKG[pkg]) form.project.value = PKG[pkg] + ' (starter package)';
   const say = (msg, err) => { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); };
 
   form.addEventListener('submit', async ev => {

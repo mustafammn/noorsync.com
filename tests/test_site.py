@@ -10,6 +10,7 @@ PAGES = {
     "/capabilities": "AI, software engineering, and assurance",
     "/government-contracting": "Flexible ways to work together",
     "/about": "A technology partner built on trust",
+    "/packages": "Start fast with a fixed-price package",
     "/contact": "Let's discuss your requirement",
     "/privacy": "Privacy Policy",
     "/terms": "Terms of Use",
@@ -42,7 +43,7 @@ with sync_playwright() as p:
         check(f"{path} title + meta description", pg.title() and pg.locator('meta[name=description]').get_attribute("content"))
         check(f"{path} canonical", (pg.locator("link[rel=canonical]").get_attribute("href") or "").startswith("https://noorsync.com"))
         check(f"{path} header + footer", pg.locator(".site-header").count() == 1 and pg.locator(".site-footer").count() == 1)
-        if path in ("/", "/capabilities", "/government-contracting", "/about", "/contact"):
+        if path in ("/", "/capabilities", "/packages", "/government-contracting", "/about", "/contact"):
             cur = pg.locator('#nav a[aria-current="page"]')
             check(f"{path} nav marks current page", cur.count() == 1)
         for a in pg.locator("a[href]").all():
@@ -52,12 +53,15 @@ with sync_playwright() as p:
         # images/icons, no horizontal overflow
         check(f"{path} no horizontal overflow (desktop)", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
         # accessibility (axe, WCAG A/AA)
+        pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))"); pg.wait_for_timeout(700)
         pg.add_script_tag(content=AXE)
         res = pg.evaluate("async () => (await axe.run(document, {runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v => v.id + ' (' + v.nodes.length + ')')")
         check(f"{path} axe WCAG AA", not res, res)
 
     # every internal link and anchor resolves
     for href in sorted(internal_links):
+        if href.startswith("/assets/"):
+            check(f"link {href}", ctx.request.get(BASE + href).status == 200); continue
         url_path, _, frag = href.partition("#")
         url_path = url_path.split("?")[0] or "/"
         pg.goto("about:blank")
@@ -173,6 +177,16 @@ with sync_playwright() as p:
     pg.goto(BASE + "/capabilities")
     check("4 demo loops on services page", pg.locator("video.loop").count() == 4)
     check("demo loops are muted", pg.evaluate("[...document.querySelectorAll('video.loop')].every(v=>v.muted)"))
+
+    # packages -> contact prefill, capability statement PDF
+    pg.goto(BASE + "/packages")
+    pg.get_by_role("link", name="Request this package").first.click(); pg.wait_for_load_state()
+    check("package link preselects type", pg.input_value("select[name=type]") == "package")
+    check("package link prefills project", "AI Readiness Assessment" in pg.input_value("input[name=project]"))
+    r = ctx.request.get(BASE + "/assets/NoorSync-Capability-Statement.pdf")
+    check("capability statement PDF served", r.status == 200 and r.body()[:4] == b"%PDF")
+    pg.goto(BASE + "/government-contracting")
+    check("UEI and CAGE shown", "QWFADGY7HNV8" in pg.content() and "248H6" in pg.content())
 
     # keyboard: skip link
     pg.goto(BASE + "/")

@@ -16,7 +16,7 @@ def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver("assets/style.css"), ver("assets/main.js")
 
 NAV = [("/", "Home"), ("/capabilities", "Services"),
-       ("/government-contracting", "Work With Us"), ("/about", "About")]
+       ("/packages", "Packages"), ("/government-contracting", "Work With Us"), ("/about", "About")]
 
 PILLARS = [
     ("ai-solutions", "AI Solutions", "spark",
@@ -202,6 +202,7 @@ HOME = f'''
       <p class="muted">From the first AI idea to a secure, tested release, one accountable partner across the full lifecycle. Delivered by senior specialists and vetted partners.</p>
     </div>
     <div class="pillar-grid">{pillar_cards}</div>
+    <div class="pkg-banner reveal"><div><strong>New: fixed-price starter packages.</strong> <span class="muted">AI Readiness Assessment, Quality &amp; Automation Audit, and AI Assistant Pilot.</span></div><a class="btn btn-ghost" href="/packages">See packages</a></div>
   </div>
 </section>
 
@@ -387,9 +388,10 @@ GOV = [("Subcontracting", "Available as a subcontractor under established prime 
        ("Teaming", "Open to teaming with prime contractors seeking focused QA, test automation, or program support capability."),
        ("Task order support", "Available for small RFQ and task order work in quality engineering, accessibility testing, or program coordination."),
        ("Staff augmentation", "Senior QA and program support personnel to augment government program teams.")]
-FACTS = [("Company name", "NoorSync LLC"), ("Entity type", "California Limited Liability Company"),
-         ("Headquarters", "California, USA"), ("Service area", "Worldwide, remote-first"),
-         ("Email", EMAIL), ("Phone", PHONE_DISPLAY), ("Website", "noorsync.com")]
+FACTS = [("Legal name", "NoorSync LLC"), ("Entity type", "Limited Liability Company (California, USA)"),
+         ("UEI", "QWFADGY7HNV8"), ("CAGE code", "248H6"), ("SAM.gov", "Active registration, all awards"),
+         ("NAICS", "541511, 541512, 541513, 541519, 541611"), ("PSC", "DA01"),
+         ("Service area", "Worldwide, remote-first"), ("Email", EMAIL), ("Website", "noorsync.com")]
 
 def cards(rows):
     return "".join(f'<article class="card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in rows)
@@ -429,9 +431,9 @@ CONTRACT = f'''
     </div>
     <div class="panel capability">
       <p class="eyebrow">Capability statement</p>
-      <h3>Request NoorSync LLC's capability statement</h3>
-      <p class="muted">Contact us for current company information and to discuss how our capabilities align with your requirement.</p>
-      <a class="btn btn-primary" href="/contact?type=capability">Request Capability Statement</a>
+      <h3>Download NoorSync LLC's capability statement</h3>
+      <p class="muted">One page with our core competencies, differentiators, and company data including UEI, CAGE, and NAICS codes.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/assets/NoorSync-Capability-Statement.pdf" download>Download PDF</a><a class="btn btn-ghost" href="/contact?type=capability">Ask a question</a></div>
     </div>
   </div>
 </section>
@@ -505,8 +507,44 @@ ABOUT = f'''
 {cta_band()}
 '''
 
+
+# ---------------------------------------------------------------- PACKAGES
+PKGS = [
+    ("spark", "AI Readiness Assessment", "2 weeks", "Find where AI will pay off in your business, and what it takes to do it safely.",
+     ["Stakeholder interviews and process review", "Prioritized AI use cases with value and effort scoring", "Data, security, and compliance readiness review", "Recommended architecture and tools", "90-day roadmap and executive readout"], "ai-readiness"),
+    ("shield", "Quality & Automation Audit", "2 to 3 weeks", "A clear picture of your software quality, and a working start on automation.",
+     ["Current-state assessment of testing and release process", "Risk-based test strategy", "Pilot automation suite for your most critical flows", "CI/CD quality-gate plan", "Findings report with prioritized recommendations"], "qa-audit"),
+    ("code", "AI Assistant Pilot", "4 to 6 weeks", "A working AI assistant on your own data, tested and ready for real users.",
+     ["Use-case definition and success criteria", "Assistant built on your documents or data (RAG)", "Accuracy, safety, and hallucination evaluation", "Guardrails, monitoring, and access controls", "Handoff, documentation, and scale-up plan"], "ai-pilot"),
+]
+pkg_cards = "".join(f'''<article class="pkg reveal">{icon(ic)}<p class="eyebrow">{e(dur)} · Fixed price</p><h3>{e(t)}</h3><p class="muted">{e(d)}</p><p class="pkg-sub">What you get</p>{ul(items)}<a class="btn btn-primary" href="/contact?type=package&amp;pkg={slug}">Request this package</a></article>''' for ic, t, dur, d, items, slug in PKGS)
+PACKAGES = f'''
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Packages</p>
+    <h1>Start fast with a fixed-price package</h1>
+    <p class="lead">Clear scope, a fixed price, and concrete deliverables in weeks, not months. Each package is quoted after a free 30-minute discovery call.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap"><div class="pkg-grid">{pkg_cards}</div></div>
+</section>
+<section class="section alt">
+  <div class="wrap split">
+    <div><p class="eyebrow">After the package</p><h2>Keep the momentum</h2><p class="muted">Most packages lead naturally into a build, an ongoing partnership, or embedded specialists. You decide, with a clear plan and no lock-in.</p></div>
+    <div class="feature-grid">
+      <div><h3>Build</h3><p>Turn the roadmap into working software and AI.</p></div>
+      <div><h3>Partner</h3><p>Ongoing engineering, QA, and AI support on retainer.</p></div>
+      <div><h3>Embed</h3><p>Senior specialists inside your team.</p></div>
+      <div><h3>Maintain</h3><p>Monitoring, updates, and continuous improvement.</p></div>
+    </div>
+  </div>
+</section>
+{{cta_band("Not sure which package fits?", "Book a free 30-minute discovery call. We will recommend the right starting point.")}}
+'''
+
 # ---------------------------------------------------------------- CONTACT
-OPP = [("commercial", "Commercial project"), ("government", "Government opportunity"), ("teaming", "Prime contractor teaming"),
+OPP = [("package", "Starter package"), ("commercial", "Commercial project"), ("government", "Government opportunity"), ("teaming", "Prime contractor teaming"),
        ("subcontracting", "Subcontracting"), ("staffaug", "Staff augmentation"), ("capability", "Capability statement request"), ("general", "General inquiry")]
 FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope projects, ongoing retainers, fractional leadership, staff augmentation, assessments, subcontracting, and prime-contractor teaming."),
        ("Is NoorSync available for government contracting?", "Yes. NoorSync supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order support, and staff augmentation."),
@@ -602,6 +640,7 @@ PAGES = [
     ("index.html", "/", "NoorSync | AI, Software Engineering and Assurance", "NoorSync builds, modernizes, and secures software and AI systems for growing businesses and public organizations: AI solutions, software engineering, quality and security assurance, and IT talent.", HOME, "/"),
     ("capabilities.html", "/capabilities", "Services | NoorSync", "AI solutions, software engineering, quality and security assurance, and IT talent and delivery from NoorSync LLC.", CAPS, "/capabilities"),
     ("government-contracting.html", "/government-contracting", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/government-contracting"),
+    ("packages.html", "/packages", "Packages | NoorSync", "Fixed-price starter packages from NoorSync: AI Readiness Assessment, Quality & Automation Audit, and AI Assistant Pilot.", PACKAGES, "/packages"),
     ("about.html", "/about", "About | NoorSync", "Founder-led, senior-delivered quality engineering. NoorSync's mission, values, team, and delivery approach.", ABOUT, "/about"),
     ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about a QA project, RFP, RFQ, subcontracting, staff augmentation, or teaming opportunity.", CONTACT, "/contact"),
     ("privacy.html", "/privacy", "Privacy Policy | NoorSync", "NoorSync LLC privacy policy.", PRIVACY, None),
