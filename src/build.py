@@ -337,7 +337,7 @@ GOV = [("Subcontracting", "Available as a subcontractor under established prime 
        ("Staff augmentation", "Senior QA and program support personnel to augment government program teams.")]
 FACTS = [("Company name", "NoorSync LLC"), ("Entity type", "California Limited Liability Company"),
          ("Headquarters", "Sacramento, California"), ("Service area", "California and remote nationwide"),
-         ("Contracting contact", "Mustafa Nooristani"), ("Email", EMAIL), ("Phone", PHONE_DISPLAY), ("Website", "noorsync.com")]
+         ("Email", EMAIL), ("Phone", PHONE_DISPLAY), ("Website", "noorsync.com")]
 
 def cards(rows):
     return "".join(f'<article class="card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in rows)
@@ -499,7 +499,7 @@ CONTACT = f'''
     <aside class="stack">
       <div class="panel">
         <p class="eyebrow">Direct contact</p>
-        <h3>Mustafa Nooristani, Founder</h3>
+        <h3>NoorSync LLC</h3>
         <ul class="contact-list">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
