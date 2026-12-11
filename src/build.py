@@ -3,7 +3,7 @@
 Run:  python3 src/build.py   (from the repo root)
 Edit content in this file, rebuild, commit, push."""
 from pathlib import Path
-import html, datetime, re
+import html, datetime, re, hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://noorsync.com"
@@ -12,6 +12,8 @@ PHONE_DISPLAY = "+1 (650) 370-4040"
 PHONE_TEL = "+16503704040"
 LINKEDIN = "https://www.linkedin.com/company/noorsync"
 YEAR = datetime.date.today().year
+def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
+CSS_V, JS_V = ver("assets/style.css"), ver("assets/main.js")
 
 NAV = [("/", "Home"), ("/capabilities", "Capabilities"),
        ("/government-contracting", "Contracting"), ("/about", "About")]
@@ -93,7 +95,7 @@ def page(path, title, desc, body, active=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","telephone":"{PHONE_TEL}","areaServed":"US","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"sameAs":["{LINKEDIN}"],"description":"Software quality engineering, test automation, AI and LLM quality assurance, and program support."}}</script>
 </head>
 <body>
@@ -129,7 +131,7 @@ def page(path, title, desc, body, active=None):
     <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></p>
   </div>
 </footer>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
