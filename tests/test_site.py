@@ -1,6 +1,6 @@
 """End-to-end tests for the NoorSync site (mirrors GitHub Pages URL handling)."""
 import re, sys
-from urllib.parse import urlparse, parse_qs, unquote
+from urllib.parse import urlparse, parse_qs, unquote, unquote_plus
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766"
@@ -113,9 +113,9 @@ with sync_playwright() as p:
     # valid submit -> FormSubmit (mocked success)
     sent = []
     def ok_route(route):
-        sent.append(route.request.post_data or '')
-        route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
-    pg.route("https://formsubmit.co/**", ok_route)
+        sent.append(unquote_plus(route.request.post_data or ''))
+        route.fulfill(status=200, content_type="application/json", body='{"success":true}')
+    pg.route("https://script.google.com/**", ok_route)
     pg.fill("input[name=email]", "jane@acme.gov")
     pg.check("input[value='Accessibility testing']")
     pg.fill("input[name=project]", "RFQ-123")
@@ -126,7 +126,8 @@ with sync_playwright() as p:
         j = sent[0]
         check("payload has all fields", all(x in j for x in ["Jane Tester", "jane@acme.gov", "RFQ-123", "Accessibility testing", "Section 508"]), j[:200])
         check("subject has type + org", "Website inquiry: Government opportunity" in j and "Acme Agency" in j)
-        check("reply-to is visitor", 'name="_replyto"' in j)
+        check("visitor email sent for reply-to", "Email=jane@acme.gov" in j)
+        check("no third-party form service", "formsubmit" not in ctx.request.get(BASE + "/assets/main.js").text())
     check("success message shown", "inquiry was sent" in pg.locator(".form-status").inner_text())
     check("form reset after send", pg.input_value("input[name=name]") == "")
     check("button re-enabled", pg.get_by_role("button", name="Send Inquiry").is_enabled())
@@ -140,12 +141,11 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('input[name=_honey]').value='x'")
     pg.get_by_role("button", name="Send Inquiry").click(); pg.wait_for_timeout(500)
     check("honeypot blocks bots", len(sent) == 0)
-    pg.unroute("https://formsubmit.co/**")
+    pg.unroute("https://script.google.com/**")
 
     # service down -> mailto fallback
     pg.goto(BASE + "/contact")
-    pg.route("https://formsubmit.co/**", lambda r: r.fulfill(status=500, body="err"))
-    pg.evaluate("navigator.sendBeacon = () => false")
+    pg.route("https://script.google.com/**", lambda r: r.fulfill(status=500, body="err"))
     for sel, v in [("input[name=name]", "Jane Tester"), ("input[name=org]", "Acme Agency"), ("input[name=email]", "jane@acme.gov"), ("textarea[name=message]", "Need help")]:
         pg.fill(sel, v)
     pg.select_option("select[name=type]", "government"); pg.check("input[name=consent]")
@@ -153,7 +153,7 @@ with sync_playwright() as p:
     check("failure never opens mail app", pg.url.startswith(BASE), pg.url)
     check("failure shows clear error", "could not be sent" in pg.locator(".form-status").inner_text())
     check("form data kept after failure", pg.input_value("input[name=name]") == "Jane Tester")
-    pg.unroute("https://formsubmit.co/**")
+    pg.unroute("https://script.google.com/**")
 
     # ?type= preselect
     pg.goto(BASE + "/contact?type=capability")

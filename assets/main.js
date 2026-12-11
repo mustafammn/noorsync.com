@@ -44,8 +44,8 @@
     loops.forEach(v => vo.observe(v));
   }
 
-  // Contact form: sends straight to hello@noorsync.com via FormSubmit (free, no server).
-  const ENDPOINT = 'https://formsubmit.co/ajax/hello@noorsync.com';
+  // Contact form: sends straight to hello@noorsync.com through NoorSync's own Google Apps Script (no ads, no third-party service).
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfqNgYWNWmLUhMZDw_XhsDzuF_rDDD2MGNhrFRwXrfincQRec3GlVxgUuTNCB26m6gPA/exec';
   const form = document.getElementById('inquiry');
   if (!form) return;
   const status = form.querySelector('.form-status');
@@ -79,29 +79,25 @@
     };
     const body = Object.entries(fields).map(([k, v]) => k === 'Message' ? `\n${v}` : `${k}: ${v}`).join('\n');
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; say('');
-    const payload = new FormData();
-    Object.entries({ ...fields, _subject: subject, _replyto: d.get('email'), _template: 'table', _captcha: 'false' })
-      .forEach(([k, v]) => payload.append(k, v));
+    const payload = new URLSearchParams({ ...fields, _subject: subject, _honey: d.get('_honey') || '' });
     const done = () => {
       form.reset();
       form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
       say('Thank you. Your inquiry was sent, and we will reply within one business day.');
       form.dataset.sent = 'true';
     };
+    const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 30000);
     try {
-      // The form service can take up to a minute to reply even though delivery succeeds.
-      // sendBeacon hands the message to the browser, which finishes delivering it in the background.
-      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, payload)) { done(); return; }
-      const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 90000);
-      const res = await fetch(ENDPOINT, { method: 'POST', body: payload, headers: { 'Accept': 'application/json' }, signal: ac.signal });
-      clearTimeout(timer);
+      // form-encoded "simple" request: no CORS preflight, fast, and the reply is readable
+      const res = await fetch(ENDPOINT, { method: 'POST', body: payload, signal: ac.signal });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+      if (!res.ok || data.success !== true) throw new Error(data.message || res.status);
       done();
     } catch (e) {
       say('Sorry, your inquiry could not be sent right now. Please try again in a moment, or email hello@noorsync.com.', true);
       form.dataset.sent = 'false';
     } finally {
+      clearTimeout(timer);
       sendBtn.disabled = false; sendBtn.textContent = 'Send Inquiry';
     }
   });

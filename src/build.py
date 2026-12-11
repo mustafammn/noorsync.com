@@ -538,7 +538,7 @@ def legal(title, paras):
 
 PRIVACY = legal("Privacy Policy", [
     ("Information we collect", "When you send an inquiry, we receive the details you enter, such as your name, organization, email, phone, and message. This site does not use advertising or tracking cookies."),
-    ("Form delivery", "Contact form submissions are delivered to our inbox by FormSubmit (formsubmit.co), an email relay service, which processes them only to deliver them."),
+    ("Form delivery", "Contact form submissions are delivered to our inbox through Google Apps Script, run on NoorSync's own Google account. No third-party form service or advertising is involved."),
     ("How we use it", "We use your information only to respond to your inquiry and discuss a potential engagement. We do not sell or share it with third parties for marketing."),
     ("Hosting", "This site is hosted on GitHub Pages, which may log basic technical data such as IP addresses for security and reliability. See GitHub's privacy statement for details."),
     ("Your choices", f"To ask what we hold about you or to have it deleted, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
