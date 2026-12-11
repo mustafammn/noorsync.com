@@ -28,14 +28,18 @@
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('in'));
 
-  // Contact form: no server needed. Builds an email to hello@noorsync.com.
+  // Contact form: sends straight to hello@noorsync.com via FormSubmit (free, no server).
+  // Falls back to opening the visitor's email app if the service can't be reached.
+  const ENDPOINT = 'https://formsubmit.co/ajax/hello@noorsync.com';
   const form = document.getElementById('inquiry');
   if (!form) return;
   const status = form.querySelector('.form-status');
+  const sendBtn = form.querySelector('button[type=submit]');
   const type = new URLSearchParams(location.search).get('type');
   if (type && form.type.querySelector(`option[value="${CSS.escape(type)}"]`)) form.type.value = type;
+  const say = (msg, err) => { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); };
 
-  form.addEventListener('submit', ev => {
+  form.addEventListener('submit', async ev => {
     ev.preventDefault();
     let first = null;
     form.querySelectorAll('[required]').forEach(f => {
@@ -43,26 +47,40 @@
       f.setAttribute('aria-invalid', bad);
       if (bad && !first) first = f;
     });
-    if (first) {
-      status.textContent = 'Please complete the required fields.';
-      status.className = 'form-status err';
-      first.focus();
-      return;
-    }
+    if (first) { say('Please complete the required fields.', true); first.focus(); return; }
     const d = new FormData(form);
+    if (d.get('_honey')) return; // bot
     const typeLabel = form.type.options[form.type.selectedIndex].text;
     const services = d.getAll('services').join(', ') || '—';
-    const subject = `Inquiry: ${typeLabel} — ${d.get('org')}`;
-    const body = [
-      `Name: ${d.get('name')}`, `Organization: ${d.get('org')}`, `Email: ${d.get('email')}`,
-      `Phone: ${d.get('phone') || '—'}`, `Opportunity type: ${typeLabel}`,
-      `Project / solicitation: ${d.get('project') || '—'}`, `Response due: ${d.get('due') || '—'}`,
-      `Services: ${services}`, '', d.get('message')
-    ].join('\n');
+    const subject = `Website inquiry: ${typeLabel} — ${d.get('org')}`;
+    const fields = {
+      'Name': d.get('name'), 'Organization': d.get('org'), 'Email': d.get('email'),
+      'Phone': d.get('phone') || '—', 'Opportunity type': typeLabel,
+      'Project / solicitation': d.get('project') || '—', 'Response due': d.get('due') || '—',
+      'Services': services, 'Message': d.get('message')
+    };
+    const body = Object.entries(fields).map(([k, v]) => k === 'Message' ? `\n${v}` : `${k}: ${v}`).join('\n');
     const mailto = `mailto:hello@noorsync.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.dataset.mailto = mailto;
-    location.href = mailto;
-    status.textContent = 'Your email app should open with the inquiry ready to send. If it doesn’t, email hello@noorsync.com directly.';
-    status.className = 'form-status';
+
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; say('');
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ ...fields, _subject: subject, _replyto: d.get('email'), _template: 'table', _captcha: 'false' })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+      say('Thank you. Your inquiry was sent, and we will reply within one business day.');
+      form.dataset.sent = 'true';
+    } catch (e) {
+      say('We couldn’t send the form just now, so your email app is opening with the inquiry filled in. You can also email hello@noorsync.com.', true);
+      location.href = mailto;
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = 'Send Inquiry';
+    }
   });
 })();

@@ -137,6 +137,8 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
 .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem}
 .form label.check{display:flex;align-items:flex-start;gap:.6rem;font-weight:400;color:var(--text);font-size:.92rem}
 .check input{width:1.05rem;height:1.05rem;margin-top:.25rem;accent-color:var(--accent);flex-shrink:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 .form-status{margin:0;font-size:.92rem;color:var(--accent)}
 .form-status.err{color:#fca5a5}
 .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;color:var(--muted)}

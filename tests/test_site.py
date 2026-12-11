@@ -31,7 +31,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
-    pg.on("console", lambda m: m.type == "error" and "net::ERR_FAILED" not in m.text and "404 (Not Found)" not in m.text and errors.append(m.text))
+    pg.on("console", lambda m: m.type == "error" and "net::ERR_FAILED" not in m.text and "404 (Not Found)" not in m.text and "500 (Internal" not in m.text and errors.append(m.text))
 
     internal_links = set()
     for path, h1 in PAGES.items():
@@ -106,24 +106,50 @@ with sync_playwright() as p:
     pg.get_by_role("button", name="Send Inquiry").click()
     check("bad email rejected", pg.locator('input[name=email]').get_attribute("aria-invalid") == "true")
 
-    # valid submit -> mailto
+    # valid submit -> FormSubmit (mocked success)
+    sent = []
+    def ok_route(route):
+        sent.append(route.request.post_data_json)
+        route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
+    pg.route("https://formsubmit.co/**", ok_route)
     pg.fill("input[name=email]", "jane@acme.gov")
     pg.check("input[value='Accessibility Testing']")
     pg.fill("input[name=project]", "RFQ-123")
-    mail = []
     pg.get_by_role("button", name="Send Inquiry").click()
-    pg.wait_for_timeout(500)
-    mt = pg.evaluate("document.getElementById('inquiry') && document.getElementById('inquiry').dataset.mailto")
-    if mt: mail.append(mt)
-    check("success message shown", "email app" in pg.locator(".form-status").inner_text())
-    if mail:
-        q = parse_qs(urlparse(mail[0]).query)
-        body = unquote(q.get("body", [""])[0])
-        check("mailto goes to hello@noorsync.com", mail[0].startswith("mailto:hello@noorsync.com"), mail[0][:60])
-        check("mailto subject has type + org", "Government opportunity" in q["subject"][0] and "Acme Agency" in q["subject"][0], q["subject"][0])
-        check("mailto body has all fields", all(s in body for s in ["Jane Tester", "jane@acme.gov", "RFQ-123", "Accessibility Testing", "Section 508"]))
-    else:
-        check("mailto captured", False, "could not capture mailto navigation")
+    pg.wait_for_timeout(800)
+    check("form posts to FormSubmit", len(sent) == 1)
+    if sent:
+        j = sent[0]
+        check("payload has all fields", j.get("Name") == "Jane Tester" and j.get("Email") == "jane@acme.gov" and j.get("Project / solicitation") == "RFQ-123"
+              and "Accessibility Testing" in j.get("Services", "") and "Section 508" in j.get("Message", ""), j)
+        check("subject has type + org", "Government opportunity" in j.get("_subject", "") and "Acme Agency" in j.get("_subject", ""), j.get("_subject"))
+        check("reply-to is visitor", j.get("_replyto") == "jane@acme.gov")
+    check("success message shown", "inquiry was sent" in pg.locator(".form-status").inner_text())
+    check("form reset after send", pg.input_value("input[name=name]") == "")
+    check("button re-enabled", pg.get_by_role("button", name="Send Inquiry").is_enabled())
+
+    # honeypot: bot fills hidden field -> nothing sent
+    pg.goto(BASE + "/contact")
+    sent.clear()
+    for sel, v in [("input[name=name]", "Bot"), ("input[name=org]", "Spam"), ("input[name=email]", "b@b.co"), ("textarea[name=message]", "spam")]:
+        pg.fill(sel, v)
+    pg.select_option("select[name=type]", "general"); pg.check("input[name=consent]")
+    pg.evaluate("document.querySelector('input[name=_honey]').value='x'")
+    pg.get_by_role("button", name="Send Inquiry").click(); pg.wait_for_timeout(500)
+    check("honeypot blocks bots", len(sent) == 0)
+    pg.unroute("https://formsubmit.co/**")
+
+    # service down -> mailto fallback
+    pg.goto(BASE + "/contact")
+    pg.route("https://formsubmit.co/**", lambda r: r.fulfill(status=500, body="err"))
+    for sel, v in [("input[name=name]", "Jane Tester"), ("input[name=org]", "Acme Agency"), ("input[name=email]", "jane@acme.gov"), ("textarea[name=message]", "Need help")]:
+        pg.fill(sel, v)
+    pg.select_option("select[name=type]", "government"); pg.check("input[name=consent]")
+    pg.get_by_role("button", name="Send Inquiry").click(); pg.wait_for_timeout(800)
+    mt = pg.evaluate("document.getElementById('inquiry').dataset.mailto || ''")
+    check("fallback builds mailto to hello@noorsync.com", mt.startswith("mailto:hello@noorsync.com"), mt[:50])
+    check("fallback explains to visitor", "email app" in pg.locator(".form-status").inner_text())
+    pg.unroute("https://formsubmit.co/**")
 
     # ?type= preselect
     pg.goto(BASE + "/contact?type=capability")

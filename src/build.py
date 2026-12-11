@@ -490,6 +490,7 @@ CONTACT = f'''
       <fieldset><legend>Services needed</legend><div class="check-grid">{svc_checks}</div></fieldset>
       <label>Message *<textarea name="message" rows="5" required></textarea></label>
       <label class="check"><input type="checkbox" name="consent" required><span>I consent to NoorSync using this information to respond to my inquiry. See the <a href="/privacy">Privacy Policy</a>.</span></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit">Send Inquiry</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -525,7 +526,8 @@ def legal(title, paras):
 <section class="section"><div class="wrap narrow prose">{"".join(f"<h2>{e(h)}</h2><p>{p}</p>" for h, p in paras)}</div></section>'''
 
 PRIVACY = legal("Privacy Policy", [
-    ("Information we collect", f"When you send an inquiry, your email program sends us the details you choose to include, such as your name, organization, email, phone, and message. This site does not use advertising or tracking cookies."),
+    ("Information we collect", "When you send an inquiry, we receive the details you enter, such as your name, organization, email, phone, and message. This site does not use advertising or tracking cookies."),
+    ("Form delivery", "Contact form submissions are delivered to our inbox by FormSubmit (formsubmit.co), an email relay service, which processes them only to deliver them."),
     ("How we use it", "We use your information only to respond to your inquiry and discuss a potential engagement. We do not sell or share it with third parties for marketing."),
     ("Hosting", "This site is hosted on GitHub Pages, which may log basic technical data such as IP addresses for security and reliability. See GitHub's privacy statement for details."),
     ("Your choices", f"To ask what we hold about you or to have it deleted, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
