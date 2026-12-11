@@ -82,21 +82,26 @@
     const payload = new FormData();
     Object.entries({ ...fields, _subject: subject, _replyto: d.get('email'), _template: 'table', _captcha: 'false' })
       .forEach(([k, v]) => payload.append(k, v));
-    const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 30000);
-    try {
-      // multipart "simple" request: no CORS preflight, so it is faster and more reliable
-      const res = await fetch(ENDPOINT, { method: 'POST', body: payload, headers: { 'Accept': 'application/json' }, signal: ac.signal });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+    const done = () => {
       form.reset();
       form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
       say('Thank you. Your inquiry was sent, and we will reply within one business day.');
       form.dataset.sent = 'true';
+    };
+    try {
+      // The form service can take up to a minute to reply even though delivery succeeds.
+      // sendBeacon hands the message to the browser, which finishes delivering it in the background.
+      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, payload)) { done(); return; }
+      const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 90000);
+      const res = await fetch(ENDPOINT, { method: 'POST', body: payload, headers: { 'Accept': 'application/json' }, signal: ac.signal });
+      clearTimeout(timer);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+      done();
     } catch (e) {
       say('Sorry, your inquiry could not be sent right now. Please try again in a moment, or email hello@noorsync.com.', true);
       form.dataset.sent = 'false';
     } finally {
-      clearTimeout(timer);
       sendBtn.disabled = false; sendBtn.textContent = 'Send Inquiry';
     }
   });

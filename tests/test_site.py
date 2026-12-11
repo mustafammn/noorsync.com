@@ -145,6 +145,7 @@ with sync_playwright() as p:
     # service down -> mailto fallback
     pg.goto(BASE + "/contact")
     pg.route("https://formsubmit.co/**", lambda r: r.fulfill(status=500, body="err"))
+    pg.evaluate("navigator.sendBeacon = () => false")
     for sel, v in [("input[name=name]", "Jane Tester"), ("input[name=org]", "Acme Agency"), ("input[name=email]", "jane@acme.gov"), ("textarea[name=message]", "Need help")]:
         pg.fill(sel, v)
     pg.select_option("select[name=type]", "government"); pg.check("input[name=consent]")
