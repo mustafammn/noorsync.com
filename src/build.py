@@ -177,6 +177,22 @@ HOME = f'''
   </div>
 </section>
 
+<section class="section video-section">
+  <div class="wrap narrow-wide">
+    <div class="section-head center-head">
+      <p class="eyebrow">Meet NoorSync</p>
+      <h2>NoorSync in 38 seconds</h2>
+    </div>
+    <div class="video-frame reveal">
+      <video controls muted playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
+        <source src="/assets/video/noorsync-intro.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/video/noorsync-intro.vtt" srclang="en" label="English" default>
+        Your browser does not support video. <a href="/assets/video/noorsync-intro.mp4">Download the video</a>.
+      </video>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">

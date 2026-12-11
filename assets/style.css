@@ -252,3 +252,9 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
   .pipe li,.pipe li .dot,.pipe li .ok,.pulse{animation:none!important;opacity:1}
   .pipe li .ok{opacity:1}
 }
+
+.video-section{padding-bottom:0}
+.narrow-wide{max-width:1000px}
+.center-head{margin-inline:auto;text-align:center;margin-bottom:2rem}
+.video-frame{position:relative;border-radius:22px;padding:6px;background:linear-gradient(135deg,rgba(34,211,238,.5),rgba(139,92,246,.5));box-shadow:0 30px 80px -30px rgba(124,58,237,.6)}
+.video-frame video{display:block;width:100%;aspect-ratio:16/9;border-radius:17px;background:#070b18}
