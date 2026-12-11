@@ -6,10 +6,10 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766"
 AXE = open("/tmp/node_modules/axe-core/axe.min.js").read()
 PAGES = {
-    "/": "Reliable software",
-    "/capabilities": "Software quality engineering and program support",
+    "/": "Intelligent software",
+    "/capabilities": "AI, software engineering, and assurance",
     "/government-contracting": "Flexible ways to work together",
-    "/about": "Founder-led quality engineering",
+    "/about": "A technology partner built on trust",
     "/contact": "Let's discuss your requirement",
     "/privacy": "Privacy Policy",
     "/terms": "Terms of Use",
@@ -85,7 +85,7 @@ with sync_playwright() as p:
 
     # CTA navigation from home
     pg.goto(BASE + "/")
-    pg.get_by_role("link", name="Discuss an Opportunity").first.click()
+    pg.get_by_role("link", name="Start a Project").first.click()
     pg.wait_for_load_state()
     check("Home CTA -> /contact", pg.url.rstrip("/").endswith("/contact"), pg.url)
 
@@ -113,7 +113,7 @@ with sync_playwright() as p:
         route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
     pg.route("https://formsubmit.co/**", ok_route)
     pg.fill("input[name=email]", "jane@acme.gov")
-    pg.check("input[value='Accessibility Testing']")
+    pg.check("input[value='Accessibility testing']")
     pg.fill("input[name=project]", "RFQ-123")
     pg.get_by_role("button", name="Send Inquiry").click()
     pg.wait_for_timeout(800)
@@ -121,7 +121,7 @@ with sync_playwright() as p:
     if sent:
         j = sent[0]
         check("payload has all fields", j.get("Name") == "Jane Tester" and j.get("Email") == "jane@acme.gov" and j.get("Project / solicitation") == "RFQ-123"
-              and "Accessibility Testing" in j.get("Services", "") and "Section 508" in j.get("Message", ""), j)
+              and "Accessibility testing" in j.get("Services", "") and "Section 508" in j.get("Message", ""), j)
         check("subject has type + org", "Government opportunity" in j.get("_subject", "") and "Acme Agency" in j.get("_subject", ""), j.get("_subject"))
         check("reply-to is visitor", j.get("_replyto") == "jane@acme.gov")
     check("success message shown", "inquiry was sent" in pg.locator(".form-status").inner_text())
