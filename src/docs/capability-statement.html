@@ -7,9 +7,9 @@
 @font-face{font-family:SG;font-weight:600;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2)}
 @page{size:Letter;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#0b1f3a;--ink:#1f2937;--muted:#4b5563;--light:#6b7280;--rule:#d6dbe3;--accent:#0e7490;--panel:#f3f5f8}
+:root{--navy:#070B18;--ink:#1F2937;--muted:#4b5563;--light:#6b7280;--rule:#d6dbe3;--accent:#0E7490;--violet:#6D28D9;--panel:#f4f6fa}
 body{width:8.5in;height:11in;font:400 9.4pt/1.45 Inter,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;position:relative}
-header{display:flex;justify-content:space-between;align-items:center;padding:.42in .55in .2in;border-bottom:3px solid var(--navy)}
+header{display:flex;justify-content:space-between;align-items:center;padding:.4in .55in .2in;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--accent),var(--violet)) 1}
 .brand{display:flex;align-items:center;gap:9px}
 .brand svg{width:34px;height:34px;color:var(--accent)}
 .brand .wm{font:600 22pt SG;letter-spacing:-.02em;color:var(--navy)}
@@ -35,7 +35,7 @@ ul li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px
 .diff{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
 .diff div{font-size:8.7pt;color:var(--muted);line-height:1.4}
 .diff b{display:block;color:var(--navy);font-weight:600;font-size:9pt}
-aside{background:var(--panel);border-top:3px solid var(--accent);padding:12px 14px 6px;align-self:start}
+aside{background:var(--panel);border-top:3px solid;border-image:linear-gradient(90deg,var(--accent),var(--violet)) 1;padding:12px 14px 6px;align-self:start}
 aside section{margin-bottom:11px}
 .kv{display:flex;justify-content:space-between;gap:8px;font-size:8.7pt;padding:3px 0;border-bottom:1px dotted var(--rule)}
 .kv span{color:var(--light)} .kv b{font-weight:600;color:var(--navy);text-align:right}
@@ -46,7 +46,7 @@ aside section{margin-bottom:11px}
 footer{position:absolute;left:.55in;right:.55in;bottom:.32in;border-top:1px solid var(--rule);padding-top:6px;display:flex;justify-content:space-between;font:500 7.6pt Inter;color:var(--light)}
 </style></head><body>
 <header>
-  <div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5l5.5 5.5 11-12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm">Noor<span>Sync</span></div></div>
+  <div class="brand"><img src="../../assets/brand/noorsync-logo-light.svg" alt="NoorSync" style="height:44px;display:block"></div>
   <div class="hdr-r"><div class="t">Capability Statement</div><div class="s">AI · Software Engineering · Assurance</div></div>
 </header>
 <div class="band"><span><b>NoorSync LLC</b> &nbsp;·&nbsp; UEI QWFADGY7HNV8 &nbsp;·&nbsp; CAGE 248H6</span><span>hello@noorsync.com &nbsp;·&nbsp; noorsync.com</span></div>

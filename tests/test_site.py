@@ -7,8 +7,8 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766"
 AXE = open("/tmp/node_modules/axe-core/axe.min.js").read()
 PAGES = {
     "/": "Intelligent software",
-    "/capabilities": "AI, software engineering, and assurance",
-    "/government-contracting": "Flexible ways to work together",
+    "/services": "AI, software engineering, and assurance",
+    "/work-with-us": "Flexible ways to work together",
     "/about": "A technology partner built on trust",
     "/packages": "Clear packages for every stage",
     "/contact": "Let's discuss your requirement",
@@ -43,7 +43,7 @@ with sync_playwright() as p:
         check(f"{path} title + meta description", pg.title() and pg.locator('meta[name=description]').get_attribute("content"))
         check(f"{path} canonical", (pg.locator("link[rel=canonical]").get_attribute("href") or "").startswith("https://noorsync.com"))
         check(f"{path} header + footer", pg.locator(".site-header").count() == 1 and pg.locator(".site-footer").count() == 1)
-        if path in ("/", "/capabilities", "/packages", "/government-contracting", "/about", "/contact"):
+        if path in ("/", "/services", "/packages", "/work-with-us", "/about", "/contact"):
             cur = pg.locator('#nav a[aria-current="page"]')
             check(f"{path} nav marks current page", cur.count() == 1)
         for a in pg.locator("a[href]").all():
@@ -173,7 +173,7 @@ with sync_playwright() as p:
     check("chapter marked active", pg.locator(".chap.active").inner_text() == "AI Solutions")
     pg.evaluate("document.getElementById('intro-video').pause()")
     check("video has captions track", pg.locator("#intro-video track[kind=captions]").count() == 1)
-    pg.goto(BASE + "/capabilities")
+    pg.goto(BASE + "/services")
     check("4 demo loops on services page", pg.locator("video.loop").count() == 4)
     pg.goto(BASE + "/packages")
     check("6 packages incl. software, staffing, maintenance", pg.locator(".pkg").count() == 6 and all(x in pg.content() for x in ["Software Launch", "Dedicated Team", "Care &amp; Maintenance"]))
@@ -186,8 +186,19 @@ with sync_playwright() as p:
     check("package link prefills project", "AI Readiness Assessment" in pg.input_value("input[name=project]"))
     r = ctx.request.get(BASE + "/assets/NoorSync-Capability-Statement.pdf")
     check("capability statement PDF served", r.status == 200 and r.body()[:4] == b"%PDF")
-    pg.goto(BASE + "/government-contracting")
+    pg.goto(BASE + "/work-with-us")
     check("UEI and CAGE shown", "QWFADGY7HNV8" in pg.content() and "248H6" in pg.content())
+
+    # brand consistency + old URL redirects
+    for path in PAGES:
+        pg.goto(BASE + path)
+        check(f"{path} uses official logo", pg.locator('.site-header img[src="/assets/brand/noorsync-logo-dark.svg"]').count() == 1)
+    pg.goto(BASE + "/capabilities"); pg.wait_for_url("**/services**", timeout=5000)
+    check("old /capabilities redirects to /services", pg.url.rstrip("/").endswith("/services"), pg.url)
+    pg.goto(BASE + "/government-contracting"); pg.wait_for_url("**/work-with-us**", timeout=5000)
+    check("old /government-contracting redirects", pg.url.rstrip("/").endswith("/work-with-us"), pg.url)
+    css = ctx.request.get(BASE + "/assets/style.css").text()
+    check("site palette matches brand", all(c in css.lower() for c in ["#070b18", "#22d3ee", "#a78bfa", "#0e7490", "#6d28d9"]))
 
     # keyboard: skip link
     pg.goto(BASE + "/")
@@ -221,7 +232,7 @@ with sync_playwright() as p:
     check("no JS errors (mobile)", not merr, merr[:3])
 
     # full-page screenshots for visual review
-    for path, name in [("/", "home"), ("/capabilities", "capabilities"), ("/government-contracting", "contracting"), ("/about", "about"), ("/contact", "contact")]:
+    for path, name in [("/", "home"), ("/services", "capabilities"), ("/work-with-us", "contracting"), ("/about", "about"), ("/contact", "contact")]:
         pg.goto(BASE + path)
         pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
         pg.wait_for_timeout(700)

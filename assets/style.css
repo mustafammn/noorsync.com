@@ -290,3 +290,6 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
 .pkg .btn{align-self:flex-start;padding:.65rem 1.2rem}
 @media (max-width:1100px){.pkg-grid.four{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.pkg-grid.four,.pkg-grid.two{grid-template-columns:1fr}}
+
+.brand img{display:block;height:38px;width:auto}
+.site-footer .brand img{height:34px}

@@ -13,8 +13,8 @@ YEAR = datetime.date.today().year
 def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver("assets/style.css"), ver("assets/main.js")
 
-NAV = [("/", "Home"), ("/capabilities", "Services"),
-       ("/packages", "Packages"), ("/government-contracting", "Work With Us"), ("/about", "About")]
+NAV = [("/", "Home"), ("/services", "Services"),
+       ("/packages", "Packages"), ("/work-with-us", "Work With Us"), ("/about", "About")]
 
 PILLARS = [
     ("ai-solutions", "AI Solutions", "spark",
@@ -75,7 +75,7 @@ def cta_band(title="Ready to Discuss Your Requirement?",
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Start a Project</a>
-        <a class="btn btn-ghost" href="/government-contracting">Ways to Work With Us</a>
+        <a class="btn btn-ghost" href="/work-with-us">Ways to Work With Us</a>
       </div>
     </div>
   </div>
@@ -85,7 +85,7 @@ def page(path, title, desc, body, active=None):
     nav = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{e(t)}</a>' for h, t in NAV)
     canonical = SITE + ("" if path == "/" else path)
-    caps = "".join(f'<li><a href="/capabilities#{p[0]}">{e(p[1])}</a></li>' for p in PILLARS)
+    caps = "".join(f'<li><a href="/services#{p[0]}">{e(p[1])}</a></li>' for p in PILLARS)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -100,6 +100,9 @@ def page(path, title, desc, body, active=None):
 <meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#070b18">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/noorsync-icon.png">
+<meta property="og:image" content="{SITE}/assets/brand/noorsync-banner-1584x396.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -110,7 +113,7 @@ def page(path, title, desc, body, active=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="NoorSync home">{LOGO}<span>Noor<b>Sync</b></span></a>
+    <a class="brand" href="/" aria-label="NoorSync home"><img src="/assets/brand/noorsync-logo-dark.svg" alt="NoorSync" width="150" height="38"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav id="nav" class="nav" aria-label="Main">{nav}<a class="btn btn-primary btn-sm" href="/contact"{" aria-current=\"page\"" if active == "/contact" else ""}>Contact</a></nav>
   </div>
@@ -121,8 +124,8 @@ def page(path, title, desc, body, active=None):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="/">{LOGO}<span>Noor<b>Sync</b></span></a>
-      <p class="muted">AI, software engineering, and assurance for organizations that need technology they can trust.</p>
+      <a class="brand" href="/" aria-label="NoorSync home"><img src="/assets/brand/noorsync-logo-dark.svg" alt="NoorSync" width="150" height="38"></a>
+      <p class="muted"><strong style="color:var(--text)">Intelligent software, engineered to be trusted.</strong><br>AI · Software Engineering · Assurance</p>
       <ul class="contact-list">
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li>Serving clients worldwide</li>
@@ -130,7 +133,7 @@ def page(path, title, desc, body, active=None):
     </div>
     <div><h3>Services</h3><ul>{caps}</ul></div>
     <div><h3>Engagement models</h3><ul><li>Fixed-scope projects</li><li>Ongoing retainers</li><li>Fractional leadership</li><li>Staff augmentation</li><li>Subcontracting</li><li>Prime-contractor teaming</li></ul></div>
-    <div><h3>Company</h3><ul><li><a href="/">Home</a></li><li><a href="/capabilities">Services</a></li><li><a href="/government-contracting">Work With Us</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/packages">Packages</a></li><li><a href="/work-with-us">Work With Us</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="wrap footer-bottom">
     <p>© {YEAR} NoorSync LLC. California Limited Liability Company.</p>
@@ -143,7 +146,7 @@ def page(path, title, desc, body, active=None):
 '''
 
 # ---------------------------------------------------------------- HOME
-pillar_cards = "".join(f'''<a class="pillar reveal" href="/capabilities#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items[:3])}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
+pillar_cards = "".join(f'''<a class="pillar reveal" href="/services#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items[:3])}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
 PIPE = [("Discover", "Goals, risks, requirements"), ("Design", "Architecture and AI approach"), ("Build", "Software, data, and AI"),
         ("Verify", "Tests, evals, accessibility"), ("Secure", "Vulnerability and guardrails"), ("Launch", "Release with confidence"), ("Maintain", "Support and continuous improvement")]
 pipe_html = "".join(f'<li style="--i:{i}"><span class="dot"></span><div><strong>{e(a)}</strong><small>{e(b)}</small></div><span class="ok" aria-hidden="true">✓</span></li>' for i, (a, b) in enumerate(PIPE))
@@ -157,7 +160,7 @@ HOME = f'''
       <p class="lead">NoorSync builds, modernizes, and secures software and AI systems for enterprises and public organizations worldwide. Senior expertise, disciplined engineering, and results you can measure.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Start a Project</a>
-        <a class="btn btn-ghost" href="/capabilities">Explore Services</a>
+        <a class="btn btn-ghost" href="/services">Explore Services</a>
       </div>
       <ul class="trust-row" aria-label="Credentials">
         <li>Enterprise-grade delivery</li><li>AI-first engineering</li><li>Security by design</li><li>Global, remote-first</li>
@@ -554,8 +557,8 @@ NOTFOUND = '''<section class="page-hero"><div class="wrap narrow center"><p clas
 
 PAGES = [
     ("index.html", "/", "NoorSync | AI, Software Engineering and Assurance", "NoorSync builds, modernizes, and secures software and AI systems for growing businesses and public organizations: AI solutions, software engineering, quality and security assurance, and IT talent.", HOME, "/"),
-    ("capabilities.html", "/capabilities", "Services | NoorSync", "AI solutions, software engineering, quality and security assurance, and IT talent and delivery from NoorSync LLC.", CAPS, "/capabilities"),
-    ("government-contracting.html", "/government-contracting", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/government-contracting"),
+    ("services.html", "/services", "Services | NoorSync", "AI solutions, software engineering, quality and security assurance, and IT talent and delivery from NoorSync LLC.", CAPS, "/services"),
+    ("work-with-us.html", "/work-with-us", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/work-with-us"),
     ("packages.html", "/packages", "Packages | NoorSync", "NoorSync packages: AI Readiness Assessment, AI Assistant Pilot, Software Launch, Quality & Security Audit, Dedicated Team, and Care & Maintenance.", PACKAGES, "/packages"),
     ("about.html", "/about", "About | NoorSync", "Founder-led, senior-delivered quality engineering. NoorSync's mission, values, team, and delivery approach.", ABOUT, "/about"),
     ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about a QA project, RFP, RFQ, subcontracting, staff augmentation, or teaming opportunity.", CONTACT, "/contact"),
@@ -568,6 +571,10 @@ PAGES = [
 for fn, path, title, desc, body, active in PAGES:
     (ROOT / fn).write_text(page(path, title, desc, body, active), encoding="utf-8")
 
+for old, new in [("capabilities.html", "/services"), ("government-contracting.html", "/work-with-us")]:
+    (ROOT / old).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting to NoorSync</title>
+<link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={new}">
+<script>location.replace("{new}" + location.hash)</script></head><body><a href="{new}">Continue to {new}</a></body></html>''')
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{'' if p == '/' else p}</loc></url>\n" for _, p, *_ in PAGES if p != "/404") + "</urlset>\n")
