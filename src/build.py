@@ -207,7 +207,7 @@ HOME = f'''
     <div class="reveal">
       <p class="eyebrow">Why NoorSync</p>
       <h2>Built on discipline. Measured by outcomes.</h2>
-      <p class="muted">Our leadership brings years of experience running complex, high-stakes operations, alongside hands-on engineering on enterprise healthcare, financial, and federal systems. The people who scope your engagement are the people who deliver it.</p>
+      <p class="muted">NoorSync pairs disciplined program management with hands-on engineering for enterprise, healthcare, financial, and government systems. The people who scope your engagement are the people who deliver it.</p>
       <a class="link-arrow" href="/about">How we work</a>
     </div>
     <div class="feature-grid reveal">
@@ -340,7 +340,7 @@ CONTRACT = f'''
 </section>
 <section class="section alt" id="government">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">NoorSync supports federal, state, and local agencies and prime contractors with AI, software engineering, independent verification, and program management, backed by executive public-sector leadership experience.</p></div>
+    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">NoorSync supports federal, state, and local agencies and prime contractors with AI, software engineering, independent verification, and program management.</p></div>
     <div class="grid-4">{cards(GOV)}</div>
     <p><a class="btn btn-ghost" href="/contact?type=government">Contact us about government work</a></p>
   </div>
@@ -401,12 +401,11 @@ ABOUT = f'''
 </section>
 <section class="section">
   <div class="wrap split">
-    <div><p class="eyebrow">Our team</p><h2>Senior leaders. Every engagement.</h2>
-      <p class="muted">Our leadership combines more than a decade of executive experience running large, high-stakes national operations with hands-on delivery of enterprise software, AI, and quality programs for federal and healthcare organizations.</p>
+    <div><p class="eyebrow">Our team</p><h2>Senior specialists. Every engagement.</h2>
+      <p class="muted">NoorSync brings together senior engineers, AI specialists, quality leads, and program managers, assembled around each client's goals and scaled as needs grow.</p>
       <p class="muted">The people who scope your engagement are the people who deliver it. No handoffs to junior staff and no diluted attention.</p></div>
-    <div class="panel"><p class="eyebrow">Representative experience of key personnel</p>
-      {ul(["Executive leadership in a national government ministry, including chief of staff to a senior deputy minister", "Directed nationwide emergency-response (911) and community programs", "Led national-scale training and education operations", "Delivery and release quality for federal agency web applications", "Eligibility and provider-portal delivery for a national health insurer", "Automation frameworks, CI/CD pipelines, and AI and LLM evaluation", "Graduate education in information technology (software engineering and AI) and security management"])}
-      <p class="fine">This experience was performed by NoorSync's key personnel while employed by other organizations. It shows the qualifications of proposed key personnel and does not represent corporate past performance of NoorSync.</p>
+    <div class="panel"><p class="eyebrow">Typical engagements</p>
+      {ul(["AI readiness assessments and AI assistant pilots", "Web applications, portals, and MVPs, built and launched", "Legacy-to-cloud modernization with CI/CD", "Independent verification, performance, and security testing", "PMO, Agile delivery, and senior IT staff augmentation", "Ongoing support, maintenance, and continuous improvement"])}
     </div>
   </div>
 </section>
