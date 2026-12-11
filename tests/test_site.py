@@ -10,7 +10,7 @@ PAGES = {
     "/capabilities": "AI, software engineering, and assurance",
     "/government-contracting": "Flexible ways to work together",
     "/about": "A technology partner built on trust",
-    "/packages": "Start fast with a fixed-price package",
+    "/packages": "Clear packages for every stage",
     "/contact": "Let's discuss your requirement",
     "/privacy": "Privacy Policy",
     "/terms": "Terms of Use",
@@ -85,7 +85,7 @@ with sync_playwright() as p:
     # contact links
     pg.goto(BASE + "/")
     check("mailto link", pg.locator('a[href="mailto:hello@noorsync.com"]').count() >= 1)
-    check("tel link", pg.locator('a[href="tel:+16503704040"]').count() >= 1)
+    check("no phone number on site", pg.locator('a[href^="tel:"]').count() == 0 and '650' not in pg.content())
 
     # CTA navigation from home
     pg.goto(BASE + "/")
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     # valid submit -> FormSubmit (mocked success)
     sent = []
     def ok_route(route):
-        sent.append(route.request.post_data_json)
+        sent.append(route.request.post_data or '')
         route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
     pg.route("https://formsubmit.co/**", ok_route)
     pg.fill("input[name=email]", "jane@acme.gov")
@@ -124,10 +124,9 @@ with sync_playwright() as p:
     check("form posts to FormSubmit", len(sent) == 1)
     if sent:
         j = sent[0]
-        check("payload has all fields", j.get("Name") == "Jane Tester" and j.get("Email") == "jane@acme.gov" and j.get("Project / solicitation") == "RFQ-123"
-              and "Accessibility testing" in j.get("Services", "") and "Section 508" in j.get("Message", ""), j)
-        check("subject has type + org", "Government opportunity" in j.get("_subject", "") and "Acme Agency" in j.get("_subject", ""), j.get("_subject"))
-        check("reply-to is visitor", j.get("_replyto") == "jane@acme.gov")
+        check("payload has all fields", all(x in j for x in ["Jane Tester", "jane@acme.gov", "RFQ-123", "Accessibility testing", "Section 508"]), j[:200])
+        check("subject has type + org", "Website inquiry: Government opportunity" in j and "Acme Agency" in j)
+        check("reply-to is visitor", 'name="_replyto"' in j)
     check("success message shown", "inquiry was sent" in pg.locator(".form-status").inner_text())
     check("form reset after send", pg.input_value("input[name=name]") == "")
     check("button re-enabled", pg.get_by_role("button", name="Send Inquiry").is_enabled())
@@ -150,9 +149,9 @@ with sync_playwright() as p:
         pg.fill(sel, v)
     pg.select_option("select[name=type]", "government"); pg.check("input[name=consent]")
     pg.get_by_role("button", name="Send Inquiry").click(); pg.wait_for_timeout(800)
-    mt = pg.evaluate("document.getElementById('inquiry').dataset.mailto || ''")
-    check("fallback builds mailto to hello@noorsync.com", mt.startswith("mailto:hello@noorsync.com"), mt[:50])
-    check("fallback explains to visitor", "email app" in pg.locator(".form-status").inner_text())
+    check("failure never opens mail app", pg.url.startswith(BASE), pg.url)
+    check("failure shows clear error", "could not be sent" in pg.locator(".form-status").inner_text())
+    check("form data kept after failure", pg.input_value("input[name=name]") == "Jane Tester")
     pg.unroute("https://formsubmit.co/**")
 
     # ?type= preselect
@@ -176,11 +175,13 @@ with sync_playwright() as p:
     check("video has captions track", pg.locator("#intro-video track[kind=captions]").count() == 1)
     pg.goto(BASE + "/capabilities")
     check("4 demo loops on services page", pg.locator("video.loop").count() == 4)
+    pg.goto(BASE + "/packages")
+    check("6 packages incl. software, staffing, maintenance", pg.locator(".pkg").count() == 6 and all(x in pg.content() for x in ["Software Launch", "Dedicated Team", "Care &amp; Maintenance"]))
     check("demo loops are muted", pg.evaluate("[...document.querySelectorAll('video.loop')].every(v=>v.muted)"))
 
     # packages -> contact prefill, capability statement PDF
     pg.goto(BASE + "/packages")
-    pg.get_by_role("link", name="Request this package").first.click(); pg.wait_for_load_state()
+    pg.get_by_role("link", name="Request", exact=True).first.click(); pg.wait_for_load_state()
     check("package link preselects type", pg.input_value("select[name=type]") == "package")
     check("package link prefills project", "AI Readiness Assessment" in pg.input_value("input[name=project]"))
     r = ctx.request.get(BASE + "/assets/NoorSync-Capability-Statement.pdf")

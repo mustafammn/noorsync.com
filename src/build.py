@@ -8,8 +8,6 @@ import html, datetime, re, hashlib
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://noorsync.com"
 EMAIL = "hello@noorsync.com"
-PHONE_DISPLAY = "+1 (650) 370-4040"
-PHONE_TEL = "+16503704040"
 LINKEDIN = "https://www.linkedin.com/company/noorsync"
 YEAR = datetime.date.today().year
 def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
@@ -106,7 +104,7 @@ def page(path, title, desc, body, active=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","telephone":"{PHONE_TEL}","areaServed":"US","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"sameAs":["{LINKEDIN}"],"description":"Software quality engineering, test automation, AI and LLM quality assurance, and program support."}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","areaServed":"US","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"description":"Software quality engineering, test automation, AI and LLM quality assurance, and program support."}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -127,9 +125,7 @@ def page(path, title, desc, body, active=None):
       <p class="muted">AI, software engineering, and assurance for organizations that need technology they can trust.</p>
       <ul class="contact-list">
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
         <li>Serving clients worldwide</li>
-        <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
     <div><h3>Services</h3><ul>{caps}</ul></div>
@@ -147,7 +143,7 @@ def page(path, title, desc, body, active=None):
 '''
 
 # ---------------------------------------------------------------- HOME
-pillar_cards = "".join(f'''<a class="pillar reveal" href="/capabilities#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items)}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
+pillar_cards = "".join(f'''<a class="pillar reveal" href="/capabilities#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items[:3])}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
 PIPE = [("Discover", "Goals, risks, requirements"), ("Design", "Architecture and AI approach"), ("Build", "Software, data, and AI"),
         ("Verify", "Tests, evals, accessibility"), ("Secure", "Vulnerability and guardrails"), ("Launch", "Release with confidence"), ("Maintain", "Support and continuous improvement")]
 pipe_html = "".join(f'<li style="--i:{i}"><span class="dot"></span><div><strong>{e(a)}</strong><small>{e(b)}</small></div><span class="ok" aria-hidden="true">✓</span></li>' for i, (a, b) in enumerate(PIPE))
@@ -158,7 +154,7 @@ HOME = f'''
     <div class="hero-copy">
       <p class="badge"><span class="pulse"></span>AI · Software Engineering · Assurance</p>
       <h1>Intelligent software, <span class="grad">engineered to be trusted.</span></h1>
-      <p class="lead">NoorSync builds, modernizes, and secures software and AI systems for growing businesses and public organizations. Senior expertise, disciplined engineering, and results you can measure.</p>
+      <p class="lead">NoorSync builds, modernizes, and secures software and AI systems for enterprises and public organizations worldwide. Senior expertise, disciplined engineering, and results you can measure.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Start a Project</a>
         <a class="btn btn-ghost" href="/capabilities">Explore Services</a>
@@ -202,22 +198,7 @@ HOME = f'''
       <p class="muted">From the first AI idea to a secure, tested release, one accountable partner across the full lifecycle. Delivered by senior specialists and vetted partners.</p>
     </div>
     <div class="pillar-grid">{pillar_cards}</div>
-    <div class="pkg-banner reveal"><div><strong>New: fixed-price starter packages.</strong> <span class="muted">AI Readiness Assessment, Quality &amp; Automation Audit, and AI Assistant Pilot.</span></div><a class="btn btn-ghost" href="/packages">See packages</a></div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="eyebrow">AI, done responsibly</p>
-      <h2>Move fast on AI without betting the business</h2>
-      <p class="muted">Most AI projects stall between demo and production. We help you pick the right use cases, build assistants and automations on your own data, and prove they are accurate, safe, and compliant before customers ever see them.</p>
-      <a class="btn btn-ghost" href="/capabilities#ai-solutions">See AI Solutions</a>
-    </div>
-    <div class="panel reveal">
-      {ul(["Identify high-value AI use cases and quick wins", "Build assistants and knowledge search on your data", "Automate repetitive workflows with AI agents", "Evaluate accuracy, bias, and hallucination risk", "Guardrails against prompt injection and data leakage"])}
-      <div class="chips"><span>OpenAI</span><span>Claude</span><span>LangChain</span><span>RAG</span><span>DeepEval</span><span>RAGAS</span></div>
-    </div>
+    <div class="pkg-banner reveal"><div><strong>Clear packages for every stage.</strong> <span class="muted">From an AI pilot or software launch to dedicated teams and ongoing maintenance.</span></div><a class="btn btn-ghost" href="/packages">See packages</a></div>
   </div>
 </section>
 
@@ -249,38 +230,21 @@ HOME = f'''
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="gov-card reveal">
-      <div>
-        <p class="eyebrow">Commercial or government</p>
-        <h2>Direct engagements, subcontracts, or teaming</h2>
-        <p class="muted">Hire NoorSync directly for a project or partnership, or bring us in as a subcontractor or teaming partner on enterprise and government programs worldwide. Registered in SAM.gov for U.S. federal work.</p>
-      </div>
-      <a class="btn btn-primary" href="/government-contracting">Ways to Work With Us</a>
-    </div>
-  </div>
-</section>
 {cta_band("Have a project in mind?", "Tell us what you are building, modernizing, or trying to automate. We reply within one business day.")}
 '''
 
 # ---------------------------------------------------------------- CAPABILITIES
 TOOLKIT = [
-    ("Languages", "Java, Python, JavaScript, TypeScript, SQL, Groovy, Bash / Shell"),
-    ("UI automation", "Selenium WebDriver, Playwright, Cypress, WebdriverIO, Appium, Puppeteer, Robot Framework"),
-    ("Test frameworks", "TestNG, JUnit, pytest, unittest, Cucumber / Gherkin, SpecFlow, Mocha, Jest, Vitest"),
-    ("API and service testing", "Rest Assured, Postman, Newman, Insomnia, SoapUI, Karate DSL, Pact, requests, httpx"),
-    ("Performance and load", "Apache JMeter, Gatling, k6, Locust, Artillery, BlazeMeter"),
-    ("Security and DAST", "OWASP ZAP, Burp Suite (community), Nikto, Snyk, Trivy, OWASP Top 10 validation"),
-    ("Accessibility", "axe-core, axe DevTools, WAVE, Lighthouse, NVDA, VoiceOver, Pa11y, Deque WorldSpace"),
-    ("AI-assisted testing", "Testim, Mabl, Applitools Eyes, Functionize, Healenium, Diffblue Cover, GitHub Copilot, ChatGPT / Claude for test ideation"),
-    ("AI and LLM quality", "DeepEval, RAGAS, TruLens, Giskard, PromptFoo, LangSmith / LangFuse, OpenAI Evals, Weights & Biases"),
-    ("Data and database", "SQL (PostgreSQL, MySQL, Oracle, MSSQL), dbt tests, Great Expectations, Pandas profiling, ETL validation, data contract testing, schema drift detection"),
-    ("Cloud and infrastructure", "AWS (S3, Lambda, RDS, ECS), Azure DevOps, Docker, Kubernetes, Terraform, LocalStack"),
-    ("CI/CD and DevOps", "Jenkins, GitHub Actions, GitLab CI, CircleCI, Azure Pipelines, ArgoCD, SonarQube, Allure, ReportPortal"),
-    ("Enterprise and low-code", "Tricentis Tosca, Micro Focus UFT / ALM, Katalon Studio, TestRail, Zephyr, Xray (Jira)"),
-    ("Observability", "Grafana, Prometheus, Datadog, New Relic, Splunk, ELK Stack, OpenTelemetry"),
-    ("Collaboration", "Git, GitHub, GitLab, Bitbucket, Jira, Confluence, Slack integrations"),
+    ("Languages", "Python, Java, JavaScript, TypeScript, SQL, Bash"),
+    ("Application development", "React, Next.js, Node.js, Python (FastAPI, Django), Java (Spring Boot), REST and GraphQL APIs"),
+    ("AI and machine learning", "OpenAI, Claude, Azure OpenAI, LangChain, LlamaIndex, vector databases, embeddings, RAG"),
+    ("AI evaluation and safety", "DeepEval, RAGAS, TruLens, Giskard, PromptFoo, LangSmith / LangFuse, OpenAI Evals"),
+    ("Cloud and infrastructure", "AWS, Microsoft Azure, Docker, Kubernetes, Terraform, serverless"),
+    ("CI/CD and DevOps", "GitHub Actions, Azure DevOps, GitLab CI, Jenkins, ArgoCD, SonarQube"),
+    ("Data and analytics", "PostgreSQL, MySQL, SQL Server, Oracle, dbt, pandas, Power BI"),
+    ("Test automation", "Playwright, Selenium, Cypress, Appium, Rest Assured, Postman, pytest, JUnit"),
+    ("Performance and security", "k6, JMeter, OWASP ZAP, Burp Suite, Snyk, Trivy"),
+    ("Delivery and collaboration", "Jira, Confluence, Azure Boards, Git, GitHub, Microsoft Teams"),
 ]
 AI_GROUPS = [
     ("LLM Output Evaluation", ["Factuality and hallucination detection", "Toxicity and safety screening", "Coherence and relevance scoring", "Instruction-following compliance", "Latency and throughput benchmarking"]),
@@ -297,97 +261,59 @@ CAPS = f'''
   <div class="wrap">
     <p class="eyebrow">Services</p>
     <h1>AI, software engineering, and assurance</h1>
-    <p class="lead">One accountable partner from idea to secure release, delivered by senior specialists and vetted partners.</p>
+    <p class="lead">One accountable partner from idea to secure release and beyond, delivered by senior specialists and vetted partners.</p>
     <nav class="toc" aria-label="On this page">
-      <a href="#ai-solutions">AI Solutions</a><a href="#software-engineering">Software Engineering</a><a href="#assurance">Quality &amp; Security</a><a href="#talent">IT Talent &amp; Delivery</a><a href="#toolkit">Technology</a><a href="#deliverables">Deliverables</a>
+      <a href="#ai-solutions">AI Solutions</a><a href="#software-engineering">Software Engineering</a><a href="#assurance">Quality &amp; Security</a><a href="#talent">IT Talent &amp; Delivery</a><a href="#toolkit">Technology</a>
     </nav>
   </div>
 </section>
 
 <section class="section" id="ai-solutions">
   <div class="wrap split">
-    <div>{icon("spark")}<p class="eyebrow">AI Solutions</p><h2>Put AI to work, safely</h2><p class="muted">From strategy to production: we find where AI pays off, build it on your data, and prove it is accurate, safe, and compliant.</p><figure class="loop-fig"><video class="loop" src="/assets/video/ai-solutions.mp4" poster="/assets/video/ai-solutions.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">An AI assistant summarizing support tickets with cited sources</figcaption></figure></div>
-    <div class="panel">{ul(["AI readiness assessment and use-case roadmap", "Custom AI assistants and chatbots", "Retrieval-augmented generation (RAG) on your documents and data", "Workflow automation and AI agents", "Document processing and data extraction", "LLM evaluation: accuracy, hallucination, bias, toxicity", "Red-teaming, prompt-injection and data-leakage testing", "Guardrails, monitoring, and drift detection", "AI governance policies and responsible-AI documentation", "Team enablement and AI training"], "checks cols-2")}</div>
+    <div>{icon("spark")}<p class="eyebrow">AI Solutions</p><h2>Put AI to work, safely</h2><p class="muted">We find where AI pays off, build it on your data, and prove it is accurate, safe, and compliant before it reaches users.</p>{ul(['AI readiness assessments and roadmaps', 'AI assistants, chatbots, and knowledge search (RAG)', 'Workflow automation and AI agents', 'Document processing and data extraction', 'Evaluation, red-teaming, and guardrails', 'AI governance and team enablement'])}</div>
+    <div><figure class="loop-fig"><video class="loop" src="/assets/video/ai-solutions.mp4" poster="/assets/video/ai-solutions.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">An AI assistant summarizing support tickets with cited sources</figcaption></figure></div>
   </div>
 </section>
 
 <section class="section alt" id="software-engineering">
   <div class="wrap split">
-    <div>{icon("code")}<p class="eyebrow">Software Engineering</p><h2>Modern software, built to last</h2><p class="muted">Web applications, integrations, and cloud pipelines engineered with testing, accessibility, and security built in from day one.</p><figure class="loop-fig"><video class="loop" src="/assets/video/software-engineering.mp4" poster="/assets/video/software-engineering.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Code being written and deployed to the cloud</figcaption></figure></div>
-    <div class="panel">{ul(["Web application development", "Customer and employee portals", "Legacy application modernization", "REST APIs and system integrations", "Cloud migration and infrastructure as code", "CI/CD pipelines and DevOps automation", "Data pipelines, reporting, and dashboards", "Accessibility-first front-end engineering", "Technical architecture and code reviews", "Maintenance and continuous improvement"], "checks cols-2")}</div>
+    <div>{icon("code")}<p class="eyebrow">Software Engineering</p><h2>Modern software, built to last</h2><p class="muted">Web applications, platforms, and integrations engineered with testing and security built in from day one.</p>{ul(['Web applications and customer portals', 'MVPs and new product builds', 'Legacy modernization', 'APIs and system integrations', 'Cloud migration and DevOps', 'Data pipelines and dashboards'])}</div>
+    <div><figure class="loop-fig"><video class="loop" src="/assets/video/software-engineering.mp4" poster="/assets/video/software-engineering.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Code being written and deployed to the cloud</figcaption></figure></div>
   </div>
 </section>
 
 <section class="section" id="assurance">
-  <div class="wrap">
-    <div class="section-head">{icon("shield")}<p class="eyebrow">Quality and Security Assurance</p><h2>Proof that it works, before your users find out</h2><p class="muted">Independent verification across functionality, performance, accessibility, and security, with evidence leadership and auditors can rely on.</p><div class="loop-wide"><figure class="loop-fig"><video class="loop" src="/assets/video/assurance.mp4" poster="/assets/video/assurance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Automated tests passing a release quality gate</figcaption></figure></div></div>
-  </div>
-</section>
-
-<section class="section alt" id="qa">
   <div class="wrap split">
-    <div><p class="eyebrow">Quality practice</p><h2>Software Quality Engineering</h2><p class="muted">Risk-based planning, disciplined execution, and reporting that tells stakeholders whether a release is ready.</p></div>
-    <div class="panel">{ul(["QA strategy and test planning", "Risk-based testing", "Requirements analysis and traceability", "Functional, integration, system, and regression testing", "Exploratory and user acceptance testing support", "Defect lifecycle management", "Release readiness assessments", "Test reporting and quality metrics", "AI-augmented test planning and coverage analysis", "Quality strategy for AI-powered and LLM-based systems", "Prompt quality review and acceptance criteria definition", "AI model output validation and behavioral testing"], "checks cols-2")}</div>
+    <div>{icon("shield")}<p class="eyebrow">Quality and Security Assurance</p><h2>Proof that it works, before your users find out</h2><p class="muted">Independent verification across functionality, performance, accessibility, and security, with evidence leadership can rely on.</p>{ul(['Test strategy and independent verification (IV&V)', 'UI, API, and data test automation', 'Performance and reliability testing', 'Security and vulnerability testing', 'Accessibility and compliance testing', 'Release readiness and quality gates'])}</div>
+    <div><figure class="loop-fig"><video class="loop" src="/assets/video/assurance.mp4" poster="/assets/video/assurance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Automated tests passing a release quality gate</figcaption></figure></div>
   </div>
 </section>
 
-<section class="section" id="automation">
+<section class="section alt" id="talent">
   <div class="wrap split">
-    <div><p class="eyebrow">Automation practice</p><h2>Test Automation</h2><p class="muted">Maintainable frameworks that run in your pipeline and produce evidence your team trusts.</p></div>
-    <div class="panel">{ul(["Automation strategy and feasibility assessments", "Page Object Model and reusable framework architecture", "Data-driven, hybrid, BDD, and TDD approaches where appropriate", "UI and API automation", "Regression suite development", "Cross-browser and cross-device testing", "Test data management", "Parallel and scheduled execution", "CI/CD pipeline integration", "Failure evidence, logging, screenshots, and reporting", "AI-assisted test generation and self-healing selectors", "LLM-driven test case synthesis from requirements", "Automated regression for AI model outputs and embeddings", "Continuous evaluation pipelines for generative AI"], "checks cols-2")}</div>
+    <div>{icon("team")}<p class="eyebrow">IT Talent and Delivery</p><h2>Senior people, organized delivery</h2><p class="muted">Specialists embedded in your team when you need capacity, and leadership that keeps programs on schedule and visible.</p>{ul(['Senior IT staff augmentation', 'Dedicated delivery teams', 'Fractional engineering and AI leadership', 'Project and program management (PMO)', 'Agile delivery and change management', 'Ongoing maintenance and support'])}</div>
+    <div><figure class="loop-fig"><video class="loop" src="/assets/video/talent.mp4" poster="/assets/video/talent.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Project tasks moving across a delivery board</figcaption></figure></div>
   </div>
 </section>
 
-<section class="section alt" id="toolkit">
+<section class="section" id="toolkit">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Technology</p><h2>Technology we work with</h2><p class="muted">We adapt to the stack your team already uses.</p></div>
     <div class="toolkit">{toolkit_html}</div>
-  </div>
-</section>
-
-<section class="section" id="ai-quality">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">AI quality practice</p><h2>AI and LLM Quality Assurance</h2><p class="muted">As AI systems move into production, quality engineering has to evolve beyond traditional testing. NoorSync applies structured evaluation to LLM outputs, RAG pipelines, agentic workflows, and generative AI features so they are accurate, safe, reliable, and aligned with intended behavior.</p></div>
-    <div class="grid-3">{ai_html}</div>
-  </div>
-</section>
-
-<section class="section alt" id="a11y-perf">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Beyond functional testing</p><h2>Accessibility, Performance, and AI System Validation</h2></div>
-    <div class="grid-3">
-      <article class="card">{icon("a11y")}<h3>Accessibility</h3><p>Testing against international accessibility standards, using automated scanners and assistive technology.</p></article>
-      <article class="card">{icon("perf")}<h3>Performance</h3><p>Load, reliability, and throughput testing against realistic workloads.</p></article>
-      <article class="card">{icon("ai")}<h3>AI System Validation</h3><p>Quality, safety, and fairness checks for LLM outputs, RAG pipelines, recommendation engines, and generative features.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="talent">
-  <div class="wrap split">
-    <div>{icon("team")}<p class="eyebrow">IT Talent and Delivery</p><h2>Senior people, organized delivery</h2><p class="muted">Specialists embedded in your team when you need capacity, and delivery leadership that keeps schedules, risks, and stakeholders aligned.</p>{ul(["IT staff augmentation: engineers, QA, analysts, PMs", "Fractional engineering, QA, and AI leadership", "Subcontracting and teaming for larger programs"])}<figure class="loop-fig"><video class="loop" src="/assets/video/talent.mp4" poster="/assets/video/talent.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Project tasks moving across a delivery board</figcaption></figure></div>
-    <div class="panel">{ul(["Schedule and milestone coordination", "Risk, issue, dependency, and action item tracking", "Meeting coordination and follow-up", "Status reports and executive summaries", "Stakeholder communications", "Documentation management", "Resource and subcontractor coordination", "Operational process development", "Contract administration support", "AI project quality governance and evaluation planning", "Responsible AI checklist coordination", "AI risk and compliance tracking"], "checks cols-2")}</div>
-  </div>
-</section>
-
-<section class="section alt" id="deliverables">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Engagement outputs</p><h2>Deliverables</h2></div>
-    <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["Solution architecture and roadmaps", "Working software and source code", "AI assistants and automations", "Test strategies and test plans", "Requirements traceability matrices", "Manual and automated test cases", "Automation frameworks and scripts", "Defect reports", "Test execution reports", "Accessibility findings", "Performance test findings", "Release readiness summaries", "Risk and action item registers", "Project status reports", "Technical and process documentation", "LLM and AI evaluation reports", "RAG pipeline quality assessments", "AI behavioral test suites", "Responsible AI documentation"])}</div>
   </div>
 </section>
 {cta_band("Ready to build something reliable?", "Tell us about your AI idea, software project, modernization, or staffing need. We reply within one business day.")}
 '''
 
 # ---------------------------------------------------------------- CONTRACTING
-COMMERCIAL = [("Project-based contract", "Fixed-scope delivery for a defined release, product launch, or quality initiative. NoorSync owns the QA workstream end to end."),
-              ("Staff augmentation", "Senior QA engineers embedded in your team, working alongside your developers, PMs, and DevOps."),
-              ("Retainer and ongoing support", "Continuous quality coverage across sprints, releases, and regression cycles, scaled to your cadence."),
-              ("Assessment and advisory", "One-time QA maturity assessment, automation audit, or AI quality evaluation with a written findings report.")]
-GOV = [("Subcontracting", "Available as a subcontractor under established prime contractors on government technology programs."),
-       ("Teaming", "Open to teaming with prime contractors seeking focused QA, test automation, or program support capability."),
-       ("Task order support", "Available for small RFQ and task order work in quality engineering, accessibility testing, or program coordination."),
-       ("Staff augmentation", "Senior QA and program support personnel to augment government program teams.")]
+COMMERCIAL = [("Project-based delivery", "Fixed-scope delivery of an AI solution, application, modernization, or quality initiative, with NoorSync accountable end to end."),
+              ("Staff augmentation", "Senior engineers, AI specialists, QA leads, analysts, and project managers embedded in your team."),
+              ("Retainer and ongoing support", "Continuous engineering, AI, quality, and maintenance support, scaled to your roadmap."),
+              ("Assessment and advisory", "AI readiness, architecture, delivery, or quality assessments with a written roadmap.")]
+GOV = [("Subcontracting", "A capable subcontractor for prime contractors on government technology and modernization programs."),
+       ("Teaming", "Teaming partner for primes pursuing AI, software development, modernization, and assurance work."),
+       ("Task orders", "RFQ and task order support for application development, AI, independent verification, and PMO work."),
+       ("Staff augmentation", "Senior technical and program personnel to strengthen government program teams.")]
 FACTS = [("Legal name", "NoorSync LLC"), ("Entity type", "Limited Liability Company (California, USA)"),
          ("UEI", "QWFADGY7HNV8"), ("CAGE code", "248H6"), ("SAM.gov", "Active registration, all awards"),
          ("NAICS", "541511, 541512, 541513, 541519, 541611"), ("PSC", "DA01"),
@@ -407,19 +333,15 @@ CONTRACT = f'''
 </section>
 <section class="section" id="commercial">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Commercial contracts</p><h2>Senior-led QA on a contract basis</h2><p class="muted">For technology companies, product teams, and consulting organizations. Engagements are scoped to fit your delivery model.</p></div>
+    <div class="section-head"><p class="eyebrow">Commercial contracts</p><h2>Senior expertise, on your terms</h2><p class="muted">For enterprises, technology companies, product teams, and consulting firms. Every engagement is scoped to fit your goals.</p></div>
     <div class="grid-4">{cards(COMMERCIAL)}</div>
-    <h3 class="sub">Industries served</h3>
-    <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["SaaS and cloud platforms", "Financial technology", "Healthcare and life sciences", "Government technology contractors", "AI and machine learning products", "E-commerce and consumer applications"])}</div>
     <p><a class="btn btn-ghost" href="/contact?type=commercial">Discuss a commercial engagement</a></p>
   </div>
 </section>
 <section class="section alt" id="government">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">Available to support federal, state, and local government agencies and prime contractors with senior-led quality engineering and program support.</p></div>
+    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">NoorSync supports federal, state, and local agencies and prime contractors with AI, software engineering, independent verification, and program management, backed by executive public-sector leadership experience.</p></div>
     <div class="grid-4">{cards(GOV)}</div>
-    <h3 class="sub">Core capabilities</h3>
-    <div class="panel">{ul(["Software quality assurance and independent testing", "Test automation framework development", "UI, API, database, and regression testing", "Accessibility and compliance testing", "CI/CD quality integration", "QA documentation and release readiness reporting", "AI and LLM quality assurance and evaluation", "RAG pipeline validation and prompt safety testing", "Program and project coordination", "Stakeholder communications and operational support"], "checks cols-2")}</div>
     <p><a class="btn btn-ghost" href="/contact?type=government">Contact us about government work</a></p>
   </div>
 </section>
@@ -441,14 +363,13 @@ CONTRACT = f'''
 '''
 
 # ---------------------------------------------------------------- ABOUT
-VALUES = [("Integrity", "We describe our qualifications and capacity accurately."), ("Quality", "We use disciplined, risk-based testing practices."),
-          ("Accountability", "We communicate clearly and take ownership of deliverables."), ("Accessibility", "We support digital experiences that serve diverse users."),
-          ("Continuous Improvement", "We refine tools, processes, and skills as technology evolves."), ("Partnership", "We work collaboratively with clients, prime contractors, and delivery teams.")]
+VALUES = [("Integrity", "We describe our qualifications and capacity accurately."), ("Excellence", "We engineer, test, and secure every deliverable to a high standard."),
+          ("Accountability", "We communicate clearly and take ownership of every deliverable."), ("Partnership", "We work as one team with clients and partners.")]
 STEPS = [("Understand the requirement", "Review business goals, technical scope, risks, delivery constraints, and acceptance criteria."),
-         ("Establish the quality approach", "Define coverage, responsibilities, tools, environments, traceability, reporting, and quality gates."),
-         ("Execute and communicate", "Perform the agreed testing or program support while documenting progress, issues, risks, and results."),
-         ("Deliver actionable evidence", "Provide test results, defects, recommendations, documentation, and release-readiness information."),
-         ("Improve and transition", "Refine repeatable processes and hand documentation and knowledge to the client team.")]
+         ("Design the solution", "Agree on architecture, AI approach, delivery plan, responsibilities, and quality gates."),
+         ("Build and verify", "Deliver in short iterations, with testing, security, and evaluation built into every increment."),
+         ("Launch with evidence", "Release with documented results, risks, and readiness that leadership can sign off on."),
+         ("Maintain and improve", "Support, monitor, and improve the system, and transfer knowledge to your team.")]
 
 def steps(rows):
     return '<ol class="steps">' + "".join(f'<li><span class="num">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(rows, 1)) + "</ol>"
@@ -463,28 +384,28 @@ ABOUT = f'''
 </section>
 <section class="section">
   <div class="wrap split">
-    <div><p class="eyebrow">Who we are</p><h2>An intentionally focused delivery model</h2>
-      <p class="muted">We help organizations improve software reliability, strengthen testing practices, and bring structure and visibility to technology delivery. Clients get direct attention from company leadership, practical recommendations, and services sized to the actual scope.</p>
+    <div><p class="eyebrow">Who we are</p><h2>Executive discipline meets modern engineering</h2>
+      <p class="muted">We help organizations adopt AI, build and modernize software, and deliver technology programs with structure and confidence. Clients get direct attention from company leadership and services sized to the real scope.</p>
       <p class="muted">NoorSync is available for focused consulting, staff augmentation, subcontracting under established prime contractors, and teaming on larger opportunities.</p></div>
     <div class="stack">
-      <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations deliver dependable, accessible, and well-tested digital systems through disciplined quality engineering, clear communication, and accountable execution.</p></div>
-      <div class="panel"><p class="eyebrow">Our vision</p><p>Become a trusted quality-engineering and program-support partner for public- and private-sector organizations, building a record of excellent performance one engagement at a time.</p></div>
+      <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations build intelligent, reliable, and secure technology through disciplined engineering, clear communication, and accountable execution.</p></div>
+      <div class="panel"><p class="eyebrow">Our vision</p><p>Become a trusted global partner for AI and software solutions, known for delivering what we promise, every time.</p></div>
     </div>
   </div>
 </section>
 <section class="section alt">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">What we stand for</p><h2>Our values</h2></div>
-    <div class="grid-3">{cards(VALUES)}</div>
+    <div class="grid-4">{cards(VALUES)}</div>
   </div>
 </section>
 <section class="section">
   <div class="wrap split">
-    <div><p class="eyebrow">Our team</p><h2>Senior QA professionals. Every engagement.</h2>
-      <p class="muted">Our team brings enterprise software quality engineering experience across healthcare, financial technology, utilities, and consulting, designing and executing test strategies for high-stakes systems where reliability and compliance matter.</p>
+    <div><p class="eyebrow">Our team</p><h2>Senior leaders. Every engagement.</h2>
+      <p class="muted">Our leadership combines more than a decade of executive experience running large, high-stakes national operations with hands-on delivery of enterprise software, AI, and quality programs for federal and healthcare organizations.</p>
       <p class="muted">The people who scope your engagement are the people who deliver it. No handoffs to junior staff and no diluted attention.</p></div>
     <div class="panel"><p class="eyebrow">Representative experience of key personnel</p>
-      {ul(["Enterprise QA automation and regression testing", "Healthcare, utilities, financial technology, and consulting environments", "UI, API, database, cloud, streaming, accessibility, and CI/CD testing", "Automation framework development and maintenance", "AI and LLM quality evaluation, RAG validation, and responsible AI documentation", "Cross-functional Agile collaboration", "Program coordination, stakeholder communications, and operations"])}
+      {ul(["Executive leadership in a national government ministry, including chief of staff to a senior deputy minister", "Directed nationwide emergency-response (911) and community programs", "Led national-scale training and education operations", "Delivery and release quality for federal agency web applications", "Eligibility and provider-portal delivery for a national health insurer", "Automation frameworks, CI/CD pipelines, and AI and LLM evaluation", "Graduate education in information technology (software engineering and AI) and security management"])}
       <p class="fine">This experience was performed by NoorSync's key personnel while employed by other organizations. It shows the qualifications of proposed key personnel and does not represent corporate past performance of NoorSync.</p>
     </div>
   </div>
@@ -495,52 +416,50 @@ ABOUT = f'''
     {steps(STEPS)}
   </div>
 </section>
-<section class="section">
-  <div class="wrap">
-    <div class="panel">
-      <p class="eyebrow">Our commitments</p><h2>Quality, security, and accessibility</h2>
-      <p class="muted">NoorSync is committed to responsible handling of client information, role-appropriate access, clear documentation, and compliance with contract-specific security requirements. Security practices are defined by the scope, client environment, and contractual obligations.</p>
-      <p class="muted">When in scope, we test against applicable accessibility and security requirements, including international accessibility standards, OWASP-informed security practices, and client-defined controls.</p>
-    </div>
-  </div>
-</section>
 {cta_band()}
 '''
 
 
 # ---------------------------------------------------------------- PACKAGES
-PKGS = [
-    ("spark", "AI Readiness Assessment", "2 weeks", "Find where AI will pay off in your business, and what it takes to do it safely.",
-     ["Stakeholder interviews and process review", "Prioritized AI use cases with value and effort scoring", "Data, security, and compliance readiness review", "Recommended architecture and tools", "90-day roadmap and executive readout"], "ai-readiness"),
-    ("shield", "Quality & Automation Audit", "2 to 3 weeks", "A clear picture of your software quality, and a working start on automation.",
-     ["Current-state assessment of testing and release process", "Risk-based test strategy", "Pilot automation suite for your most critical flows", "CI/CD quality-gate plan", "Findings report with prioritized recommendations"], "qa-audit"),
-    ("code", "AI Assistant Pilot", "4 to 6 weeks", "A working AI assistant on your own data, tested and ready for real users.",
-     ["Use-case definition and success criteria", "Assistant built on your documents or data (RAG)", "Accuracy, safety, and hallucination evaluation", "Guardrails, monitoring, and access controls", "Handoff, documentation, and scale-up plan"], "ai-pilot"),
+PKG_PROJECTS = [
+    ("spark", "AI Readiness Assessment", "2 weeks", "Find where AI pays off and how to adopt it safely.",
+     ["Prioritized AI use cases", "Data and risk review", "90-day roadmap"], "ai-readiness"),
+    ("spark", "AI Assistant Pilot", "4 to 6 weeks", "A working AI assistant on your own data.",
+     ["Built on your documents (RAG)", "Accuracy and safety evaluation", "Guardrails and handoff"], "ai-pilot"),
+    ("code", "Software Launch", "8 to 12 weeks", "Design, build, and launch a web application or MVP.",
+     ["Product design and architecture", "Build, test, and deploy", "Launch support"], "software-launch"),
+    ("shield", "Quality & Security Audit", "2 to 3 weeks", "Know exactly where your software is at risk.",
+     ["Quality and security review", "Pilot test automation", "Prioritized fix plan"], "qa-audit"),
 ]
-pkg_cards = "".join(f'''<article class="pkg reveal">{icon(ic)}<p class="eyebrow">{e(dur)} · Fixed price</p><h3>{e(t)}</h3><p class="muted">{e(d)}</p><p class="pkg-sub">What you get</p>{ul(items)}<a class="btn btn-primary" href="/contact?type=package&amp;pkg={slug}">Request this package</a></article>''' for ic, t, dur, d, items, slug in PKGS)
+PKG_ONGOING = [
+    ("team", "Dedicated Team", "Monthly", "Senior engineers, AI specialists, QA, and PMs embedded in your team.",
+     ["Scale up or down monthly", "Your tools and processes", "One accountable lead"], "dedicated-team"),
+    ("ops", "Care & Maintenance", "Monthly", "Keep your software and AI secure, current, and improving.",
+     ["Monitoring and updates", "Security patches", "Continuous improvements"], "care-maintenance"),
+]
+def pkg_card(ic, t, dur, d, items, slug):
+    return f'''<article class="pkg reveal">{icon(ic)}<p class="pkg-tag">{e(dur)}</p><h3>{e(t)}</h3><p class="muted">{e(d)}</p>{ul(items)}<a class="btn btn-ghost" href="/contact?type=package&amp;pkg={slug}">Request</a></article>'''
 PACKAGES = f'''
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Packages</p>
-    <h1>Start fast with a fixed-price package</h1>
-    <p class="lead">Clear scope, a fixed price, and concrete deliverables in weeks, not months. Each package is quoted after a free 30-minute discovery call.</p>
+    <h1>Clear packages for every stage</h1>
+    <p class="lead">Start with a fixed-price project, or bring us in as an ongoing partner. Each package is quoted after a free 30-minute discovery call.</p>
   </div>
 </section>
 <section class="section">
-  <div class="wrap"><div class="pkg-grid">{pkg_cards}</div></div>
-</section>
-<section class="section alt">
-  <div class="wrap split">
-    <div><p class="eyebrow">After the package</p><h2>Keep the momentum</h2><p class="muted">Most packages lead naturally into a build, an ongoing partnership, or embedded specialists. You decide, with a clear plan and no lock-in.</p></div>
-    <div class="feature-grid">
-      <div><h3>Build</h3><p>Turn the roadmap into working software and AI.</p></div>
-      <div><h3>Partner</h3><p>Ongoing engineering, QA, and AI support on retainer.</p></div>
-      <div><h3>Embed</h3><p>Senior specialists inside your team.</p></div>
-      <div><h3>Maintain</h3><p>Monitoring, updates, and continuous improvement.</p></div>
-    </div>
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Projects · Fixed price</p><h2>Launch something specific</h2></div>
+    <div class="pkg-grid four">{"".join(pkg_card(*x) for x in PKG_PROJECTS)}</div>
   </div>
 </section>
-{{cta_band("Not sure which package fits?", "Book a free 30-minute discovery call. We will recommend the right starting point.")}}
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Partnerships · Monthly</p><h2>Keep the momentum going</h2></div>
+    <div class="pkg-grid two">{"".join(pkg_card(*x) for x in PKG_ONGOING)}</div>
+  </div>
+</section>
+{cta_band("Not sure where to start?", "Book a free 30-minute discovery call and we will recommend the right package.")}
 '''
 
 # ---------------------------------------------------------------- CONTACT
@@ -550,7 +469,7 @@ FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope project
        ("Is NoorSync available for government contracting?", "Yes. NoorSync supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order support, and staff augmentation."),
        ("How quickly can NoorSync begin an engagement?", "We confirm every inquiry within one business day and can usually start soon after scope and terms are agreed. Ask about your specific timeline."),
        ("Where does NoorSync work?", "Everywhere. NoorSync is remote-first and works with clients across time zones worldwide, on site when an engagement needs it."),
-       ("How do I request a capability statement?", "Choose “Capability statement request” in the form or email hello@noorsync.com.")]
+       ("Where can I get your capability statement?", "Download it from the Work With Us page, or email hello@noorsync.com.")]
 svc_checks = "".join(f'<label class="check"><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICE_OPTIONS)
 
 CONTACT = f'''
@@ -592,9 +511,7 @@ CONTACT = f'''
         <h3>NoorSync LLC</h3>
         <ul class="contact-list">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
-          <li>Serving clients worldwide</li>
-          <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
+            <li>Serving clients worldwide</li>
         </ul>
       </div>
       <div class="panel">
@@ -640,7 +557,7 @@ PAGES = [
     ("index.html", "/", "NoorSync | AI, Software Engineering and Assurance", "NoorSync builds, modernizes, and secures software and AI systems for growing businesses and public organizations: AI solutions, software engineering, quality and security assurance, and IT talent.", HOME, "/"),
     ("capabilities.html", "/capabilities", "Services | NoorSync", "AI solutions, software engineering, quality and security assurance, and IT talent and delivery from NoorSync LLC.", CAPS, "/capabilities"),
     ("government-contracting.html", "/government-contracting", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/government-contracting"),
-    ("packages.html", "/packages", "Packages | NoorSync", "Fixed-price starter packages from NoorSync: AI Readiness Assessment, Quality & Automation Audit, and AI Assistant Pilot.", PACKAGES, "/packages"),
+    ("packages.html", "/packages", "Packages | NoorSync", "NoorSync packages: AI Readiness Assessment, AI Assistant Pilot, Software Launch, Quality & Security Audit, Dedicated Team, and Care & Maintenance.", PACKAGES, "/packages"),
     ("about.html", "/about", "About | NoorSync", "Founder-led, senior-delivered quality engineering. NoorSync's mission, values, team, and delivery approach.", ABOUT, "/about"),
     ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about a QA project, RFP, RFQ, subcontracting, staff augmentation, or teaming opportunity.", CONTACT, "/contact"),
     ("privacy.html", "/privacy", "Privacy Policy | NoorSync", "NoorSync LLC privacy policy.", PRIVACY, None),
