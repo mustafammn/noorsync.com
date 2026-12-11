@@ -355,7 +355,7 @@ CAPS = f'''
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Beyond functional testing</p><h2>Accessibility, Performance, and AI System Validation</h2></div>
     <div class="grid-3">
-      <article class="card">{icon("a11y")}<h3>Accessibility</h3><p>Testing aligned with WCAG and Section 508 expectations, using automated scanners and screen readers.</p></article>
+      <article class="card">{icon("a11y")}<h3>Accessibility</h3><p>Testing against international accessibility standards, using automated scanners and assistive technology.</p></article>
       <article class="card">{icon("perf")}<h3>Performance</h3><p>Load, reliability, and throughput testing against realistic workloads.</p></article>
       <article class="card">{icon("ai")}<h3>AI System Validation</h3><p>Quality, safety, and fairness checks for LLM outputs, RAG pipelines, recommendation engines, and generative features.</p></article>
     </div>
@@ -417,7 +417,7 @@ CONTRACT = f'''
     <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">Available to support federal, state, and local government agencies and prime contractors with senior-led quality engineering and program support.</p></div>
     <div class="grid-4">{cards(GOV)}</div>
     <h3 class="sub">Core capabilities</h3>
-    <div class="panel">{ul(["Software quality assurance and independent testing", "Test automation framework development", "UI, API, database, and regression testing", "Accessibility and Section 508 testing", "CI/CD quality integration", "QA documentation and release readiness reporting", "AI and LLM quality assurance and evaluation", "RAG pipeline validation and prompt safety testing", "Program and project coordination", "Stakeholder communications and operational support"], "checks cols-2")}</div>
+    <div class="panel">{ul(["Software quality assurance and independent testing", "Test automation framework development", "UI, API, database, and regression testing", "Accessibility and compliance testing", "CI/CD quality integration", "QA documentation and release readiness reporting", "AI and LLM quality assurance and evaluation", "RAG pipeline validation and prompt safety testing", "Program and project coordination", "Stakeholder communications and operational support"], "checks cols-2")}</div>
     <p><a class="btn btn-ghost" href="/contact?type=government">Contact us about government work</a></p>
   </div>
 </section>
@@ -498,7 +498,7 @@ ABOUT = f'''
     <div class="panel">
       <p class="eyebrow">Our commitments</p><h2>Quality, security, and accessibility</h2>
       <p class="muted">NoorSync is committed to responsible handling of client information, role-appropriate access, clear documentation, and compliance with contract-specific security requirements. Security practices are defined by the scope, client environment, and contractual obligations.</p>
-      <p class="muted">When in scope, we test against applicable accessibility and security requirements, including WCAG, Section 508, OWASP-informed practices, and client-defined controls.</p>
+      <p class="muted">When in scope, we test against applicable accessibility and security requirements, including international accessibility standards, OWASP-informed security practices, and client-defined controls.</p>
     </div>
   </div>
 </section>
