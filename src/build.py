@@ -27,7 +27,7 @@ PILLARS = [
      ["Web application development", "Legacy modernization", "APIs and system integrations", "Cloud and DevOps pipelines", "Data platforms and dashboards"]),
     ("assurance", "Quality and Security Assurance", "shield",
      "Independent verification that your software works, performs, is accessible, and holds up under attack, before your users find out the hard way.",
-     ["Test strategy and automation", "Functional, API, and data testing", "Performance and reliability testing", "Accessibility (WCAG and Section 508)", "Security and vulnerability testing"]),
+     ["Test strategy and automation", "Functional, API, and data testing", "Performance and reliability testing", "Accessibility and compliance testing", "Security and vulnerability testing"]),
     ("talent", "IT Talent and Delivery", "team",
      "Senior specialists embedded in your team, and delivery leadership that keeps projects on schedule, on budget, and visible.",
      ["IT staff augmentation", "Fractional engineering and QA leadership", "Project and program management", "Agile delivery coaching", "Subcontracting and teaming"]),
@@ -128,7 +128,7 @@ def page(path, title, desc, body, active=None):
       <ul class="contact-list">
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
-        <li>Sacramento, California · Remote nationwide</li>
+        <li>Serving clients worldwide</li>
         <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
@@ -149,7 +149,7 @@ def page(path, title, desc, body, active=None):
 # ---------------------------------------------------------------- HOME
 pillar_cards = "".join(f'''<a class="pillar reveal" href="/capabilities#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items)}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
 PIPE = [("Discover", "Goals, risks, requirements"), ("Design", "Architecture and AI approach"), ("Build", "Software, data, and AI"),
-        ("Verify", "Tests, evals, accessibility"), ("Secure", "Vulnerability and guardrails"), ("Launch", "Release with confidence")]
+        ("Verify", "Tests, evals, accessibility"), ("Secure", "Vulnerability and guardrails"), ("Launch", "Release with confidence"), ("Maintain", "Support and continuous improvement")]
 pipe_html = "".join(f'<li style="--i:{i}"><span class="dot"></span><div><strong>{e(a)}</strong><small>{e(b)}</small></div><span class="ok" aria-hidden="true">✓</span></li>' for i, (a, b) in enumerate(PIPE))
 
 HOME = f'''
@@ -164,14 +164,14 @@ HOME = f'''
         <a class="btn btn-ghost" href="/capabilities">Explore Services</a>
       </div>
       <ul class="trust-row" aria-label="Credentials">
-        <li>SAM.gov registered</li><li>California LLC</li><li>WCAG · Section 508</li><li>Remote nationwide</li>
+        <li>Enterprise-grade delivery</li><li>AI-first engineering</li><li>Security by design</li><li>Global, remote-first</li>
       </ul>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="console">
         <div class="console-bar"><span></span><span></span><span></span><em>noorsync / delivery-pipeline</em></div>
         <ol class="pipe">{pipe_html}</ol>
-        <div class="console-foot"><span class="pulse"></span>Every release: built, verified, secured.</div>
+        <div class="console-foot"><span class="pulse"></span>Built, verified, secured, and maintained.</div>
       </div>
     </div>
   </div>
@@ -181,10 +181,10 @@ HOME = f'''
   <div class="wrap narrow-wide">
     <div class="section-head center-head">
       <p class="eyebrow">Meet NoorSync</p>
-      <h2>NoorSync in 38 seconds</h2>
+      <h2>See what NoorSync can do for you</h2>
     </div>
     <div class="video-frame reveal">
-      <video controls muted playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
+      <video controls playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
         <source src="/assets/video/noorsync-intro.mp4" type="video/mp4">
         <track kind="captions" src="/assets/video/noorsync-intro.vtt" srclang="en" label="English" default>
         Your browser does not support video. <a href="/assets/video/noorsync-intro.mp4">Download the video</a>.
@@ -241,7 +241,7 @@ HOME = f'''
     <div class="section-head">
       <p class="eyebrow">Industries</p>
       <h2>Trusted where reliability matters</h2>
-      <p class="muted">Our practices carry across domains, with experience in regulated, high-stakes environments.</p>
+      <p class="muted">Enterprise-grade practices for regulated, high-stakes environments, in every region we serve.</p>
     </div>
     <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["Healthcare and insurance", "Financial services and fintech", "SaaS and technology", "Government and public sector", "Utilities and energy", "E-commerce and retail", "AI and machine learning products", "Public safety"])}</div>
   </div>
@@ -253,7 +253,7 @@ HOME = f'''
       <div>
         <p class="eyebrow">Commercial or government</p>
         <h2>Direct engagements, subcontracts, or teaming</h2>
-        <p class="muted">Hire NoorSync directly for a project or retainer, or bring us in as a subcontractor or teaming partner. Registered in SAM.gov for government opportunities.</p>
+        <p class="muted">Hire NoorSync directly for a project or partnership, or bring us in as a subcontractor or teaming partner on enterprise and government programs worldwide. Registered in SAM.gov for U.S. federal work.</p>
       </div>
       <a class="btn btn-primary" href="/government-contracting">Ways to Work With Us</a>
     </div>
@@ -387,7 +387,7 @@ GOV = [("Subcontracting", "Available as a subcontractor under established prime 
        ("Task order support", "Available for small RFQ and task order work in quality engineering, accessibility testing, or program coordination."),
        ("Staff augmentation", "Senior QA and program support personnel to augment government program teams.")]
 FACTS = [("Company name", "NoorSync LLC"), ("Entity type", "California Limited Liability Company"),
-         ("Headquarters", "Sacramento, California"), ("Service area", "California and remote nationwide"),
+         ("Headquarters", "California, USA"), ("Service area", "Worldwide, remote-first"),
          ("Email", EMAIL), ("Phone", PHONE_DISPLAY), ("Website", "noorsync.com")]
 
 def cards(rows):
@@ -398,7 +398,7 @@ CONTRACT = f'''
   <div class="wrap">
     <p class="eyebrow">Work with us</p>
     <h1>Flexible ways to work together</h1>
-    <p class="lead">NoorSync LLC is an emerging California small business providing quality engineering, test automation, AI quality evaluation, program coordination, and operational support to government agencies and private-sector organizations.</p>
+    <p class="lead">Engage NoorSync the way that fits your organization: a defined project, an ongoing partnership, embedded specialists, or a subcontract on a larger program, for enterprises and public-sector clients worldwide.</p>
     <nav class="toc" aria-label="On this page"><a href="#commercial">Commercial</a><a href="#government">Government</a><a href="#company">Company information</a></nav>
   </div>
 </section>
@@ -455,7 +455,7 @@ ABOUT = f'''
   <div class="wrap">
     <p class="eyebrow">About NoorSync</p>
     <h1>A technology partner built on trust</h1>
-    <p class="lead">NoorSync LLC is a California technology-services company built on one principle: every engagement gets direct senior attention, disciplined engineering, and clear, accountable communication from start to finish.</p>
+    <p class="lead">NoorSync is a technology services company built on one principle: every engagement gets direct senior attention, disciplined engineering, and clear, accountable communication from start to finish.</p>
   </div>
 </section>
 <section class="section">
@@ -510,7 +510,7 @@ OPP = [("commercial", "Commercial project"), ("government", "Government opportun
 FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope projects, ongoing retainers, fractional leadership, staff augmentation, assessments, subcontracting, and prime-contractor teaming."),
        ("Is NoorSync available for government contracting?", "Yes. NoorSync supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order support, and staff augmentation."),
        ("How quickly can NoorSync begin an engagement?", "We confirm every inquiry within one business day and can usually start soon after scope and terms are agreed. Ask about your specific timeline."),
-       ("Does NoorSync work remotely?", "Yes. NoorSync is based in Sacramento, California and supports clients remotely nationwide."),
+       ("Where does NoorSync work?", "Everywhere. NoorSync is remote-first and works with clients across time zones worldwide, on site when an engagement needs it."),
        ("How do I request a capability statement?", "Choose “Capability statement request” in the form or email hello@noorsync.com.")]
 svc_checks = "".join(f'<label class="check"><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICE_OPTIONS)
 
@@ -554,7 +554,7 @@ CONTACT = f'''
         <ul class="contact-list">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
-          <li>Sacramento, California · Remote nationwide</li>
+          <li>Serving clients worldwide</li>
           <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
