@@ -3,7 +3,7 @@
 Run:  python3 src/build.py   (from the repo root)
 Edit content in this file, rebuild, commit, push."""
 from pathlib import Path
-import html, datetime
+import html, datetime, re
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://noorsync.com"
@@ -254,7 +254,7 @@ AI_GROUPS = [
     ("Model Regression and Drift", ["Baseline behavioral benchmarking", "Model version regression suites", "Output distribution drift detection", "Fine-tune quality validation", "A/B evaluation of model variants"]),
     ("Fairness and Responsible AI", ["Bias and fairness assessment", "Demographic parity analysis", "Responsible AI checklist validation", "Explainability and transparency review", "Regulatory alignment documentation"]),
 ]
-toolkit_html = "".join(f'<div class="tk-row"><h3>{e(k)}</h3><p>{"".join(f"<span>{e(x.strip())}</span>" for x in v.split(", "))}</p></div>' for k, v in TOOLKIT)
+toolkit_html = "".join(f'<div class="tk-row"><h3>{e(k)}</h3><p>{"".join(f"<span>{e(x.strip())}</span>" for x in re.split(r", (?![^()]*\))", v))}</p></div>' for k, v in TOOLKIT)
 ai_html = "".join(f'<article class="card">{"<h3>"+e(t)+"</h3>"}{ul(items)}</article>' for t, items in AI_GROUPS)
 
 CAPS = f'''

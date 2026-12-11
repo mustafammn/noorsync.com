@@ -59,7 +59,9 @@
       `Project / solicitation: ${d.get('project') || '—'}`, `Response due: ${d.get('due') || '—'}`,
       `Services: ${services}`, '', d.get('message')
     ].join('\n');
-    location.href = `mailto:hello@noorsync.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:hello@noorsync.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.dataset.mailto = mailto;
+    location.href = mailto;
     status.textContent = 'Your email app should open with the inquiry ready to send. If it doesn’t, email hello@noorsync.com directly.';
     status.className = 'form-status';
   });
