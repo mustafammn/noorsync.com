@@ -16,7 +16,7 @@ def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver("assets/style.css"), ver("assets/main.js")
 
 NAV = [("/", "Home"), ("/capabilities", "Capabilities"),
-       ("/government-contracting", "Contracting"), ("/about", "About")]
+       ("/government-contracting", "Work With Us"), ("/about", "About")]
 
 SERVICES = [
     ("QA Strategy and Test Planning", "Practical test strategies, risk-based test plans, quality standards, traceability, and release-readiness reporting.", "plan"),
@@ -67,7 +67,7 @@ def cta_band(title="Ready to Discuss Your Requirement?",
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Discuss an Opportunity</a>
-        <a class="btn btn-ghost" href="/government-contracting">Government Contracting</a>
+        <a class="btn btn-ghost" href="/government-contracting">Ways to Work With Us</a>
       </div>
     </div>
   </div>
@@ -143,18 +143,18 @@ home_services = "".join(
 HOME = f'''
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="eyebrow">Software Quality Engineering · AI Quality · Program Support</p>
-    <h1>Software quality engineering for <span class="grad">reliable digital systems</span></h1>
-    <p class="lead">NoorSync is a California LLC providing test automation, AI and LLM quality assurance, independent verification, and program support. We help public- and private-sector teams ship with confidence.</p>
+    <p class="eyebrow">Quality Engineering · AI Assurance · Delivery Support</p>
+    <h1>Reliable software. <span class="grad">Trustworthy AI.</span></h1>
+    <p class="lead">NoorSync helps companies and public agencies ship software and AI systems that work, through test automation, AI evaluation, and senior delivery support. Any industry, any size of team.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="/contact">Discuss an Opportunity</a>
       <a class="btn btn-ghost" href="/capabilities">Explore Capabilities</a>
     </div>
     <ul class="hero-stats" aria-label="Highlights">
       <li><strong>Senior-led</strong><span>Every engagement</span></li>
-      <li><strong>WCAG · 508</strong><span>Accessibility testing</span></li>
-      <li><strong>LLM · RAG</strong><span>AI quality evaluation</span></li>
       <li><strong>Remote</strong><span>Nationwide</span></li>
+      <li><strong>LLM · RAG</strong><span>AI quality evaluation</span></li>
+      <li><strong>Any industry</strong><span>Commercial and public sector</span></li>
     </ul>
   </div>
 </section>
@@ -218,13 +218,24 @@ HOME = f'''
 
 <section class="section">
   <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Industries</p>
+      <h2>Experience across industries</h2>
+      <p class="muted">Our quality practices carry across domains. Key personnel have delivered in regulated, high-stakes environments.</p>
+    </div>
+    <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["Healthcare and insurance", "Financial services and fintech", "SaaS and technology", "Government and public sector", "Utilities and energy", "E-commerce and retail", "AI and machine learning products", "Public safety"])}</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
     <div class="gov-card reveal">
       <div>
-        <p class="eyebrow">Government and prime contractors</p>
-        <h2>Supporting agencies and prime contractors</h2>
-        <p class="muted">NoorSync is an emerging California small business available to support government agencies, prime contractors, and commercial organizations with focused quality-engineering and program-support services.</p>
+        <p class="eyebrow">Commercial or government</p>
+        <h2>Direct engagements, subcontracts, or teaming</h2>
+        <p class="muted">Work with NoorSync directly on a project or retainer, or bring us in as a subcontractor or teaming partner. We are registered in SAM.gov for government opportunities.</p>
       </div>
-      <a class="btn btn-primary" href="/government-contracting">Government Contracting</a>
+      <a class="btn btn-primary" href="/government-contracting">Ways to Work With Us</a>
     </div>
   </div>
 </section>
@@ -345,8 +356,8 @@ def cards(rows):
 CONTRACT = f'''
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">Contracting</p>
-    <h1>Government and commercial contracting</h1>
+    <p class="eyebrow">Work with us</p>
+    <h1>Flexible ways to work together</h1>
     <p class="lead">NoorSync LLC is an emerging California small business providing quality engineering, test automation, AI quality evaluation, program coordination, and operational support to government agencies and private-sector organizations.</p>
     <nav class="toc" aria-label="On this page"><a href="#commercial">Commercial</a><a href="#government">Government</a><a href="#company">Company information</a></nav>
   </div>
@@ -547,9 +558,9 @@ A11Y = legal("Accessibility Statement", [
 NOTFOUND = '''<section class="page-hero"><div class="wrap narrow center"><p class="eyebrow">404</p><h1>Page not found</h1><p class="lead">The page you are looking for doesn't exist or has moved.</p><div class="btn-row center"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost" href="/contact">Contact us</a></div></div></section>'''
 
 PAGES = [
-    ("index.html", "/", "NoorSync | Software Quality Engineering and Program Support", "NoorSync LLC provides software quality engineering, test automation, AI and LLM quality assurance, accessibility testing, and program support for public- and private-sector teams.", HOME, "/"),
+    ("index.html", "/", "NoorSync | Software Quality Engineering and AI Assurance", "NoorSync LLC helps companies and public agencies ship reliable software and trustworthy AI through test automation, AI evaluation, and delivery support.", HOME, "/"),
     ("capabilities.html", "/capabilities", "Capabilities | NoorSync", "QA engineering, test automation, technical toolkit, AI and LLM quality assurance, accessibility, performance, and program support from NoorSync LLC.", CAPS, "/capabilities"),
-    ("government-contracting.html", "/government-contracting", "Government and Commercial Contracting | NoorSync", "NoorSync LLC is an emerging California small business supporting agencies, prime contractors, and commercial teams through subcontracting, teaming, and staff augmentation.", CONTRACT, "/government-contracting"),
+    ("government-contracting.html", "/government-contracting", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/government-contracting"),
     ("about.html", "/about", "About | NoorSync", "Founder-led, senior-delivered quality engineering. NoorSync's mission, values, team, and delivery approach.", ABOUT, "/about"),
     ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about a QA project, RFP, RFQ, subcontracting, staff augmentation, or teaming opportunity.", CONTACT, "/contact"),
     ("privacy.html", "/privacy", "Privacy Policy | NoorSync", "NoorSync LLC privacy policy.", PRIVACY, None),

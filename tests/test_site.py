@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766"
 AXE = open("/tmp/node_modules/axe-core/axe.min.js").read()
 PAGES = {
-    "/": "Software quality engineering",
+    "/": "Reliable software",
     "/capabilities": "Software quality engineering and program support",
-    "/government-contracting": "Government and commercial contracting",
+    "/government-contracting": "Flexible ways to work together",
     "/about": "Founder-led quality engineering",
     "/contact": "Let's discuss your requirement",
     "/privacy": "Privacy Policy",
