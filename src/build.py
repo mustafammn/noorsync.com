@@ -181,15 +181,16 @@ HOME = f'''
   <div class="wrap narrow-wide">
     <div class="section-head center-head">
       <p class="eyebrow">Meet NoorSync</p>
-      <h2>See what NoorSync can do for you</h2>
+      <h2>See NoorSync in action</h2>
     </div>
     <div class="video-frame reveal">
-      <video controls playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
+      <video id="intro-video" controls playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
         <source src="/assets/video/noorsync-intro.mp4" type="video/mp4">
         <track kind="captions" src="/assets/video/noorsync-intro.vtt" srclang="en" label="English" default>
         Your browser does not support video. <a href="/assets/video/noorsync-intro.mp4">Download the video</a>.
       </video>
     </div>
+    <div class="chapters" role="group" aria-label="Jump to a chapter"><button type="button" class="chap" data-t="0">Intro</button><button type="button" class="chap" data-t="7.45">Who we are</button><button type="button" class="chap" data-t="11.62">AI Solutions</button><button type="button" class="chap" data-t="15.91">Software</button><button type="button" class="chap" data-t="19.97">Quality &amp; Security</button><button type="button" class="chap" data-t="24.24">Talent</button><button type="button" class="chap" data-t="27.14">How we deliver</button><button type="button" class="chap" data-t="35.55">Get started</button></div>
   </div>
 </section>
 
@@ -304,21 +305,21 @@ CAPS = f'''
 
 <section class="section" id="ai-solutions">
   <div class="wrap split">
-    <div>{icon("spark")}<p class="eyebrow">AI Solutions</p><h2>Put AI to work, safely</h2><p class="muted">From strategy to production: we find where AI pays off, build it on your data, and prove it is accurate, safe, and compliant.</p></div>
+    <div>{icon("spark")}<p class="eyebrow">AI Solutions</p><h2>Put AI to work, safely</h2><p class="muted">From strategy to production: we find where AI pays off, build it on your data, and prove it is accurate, safe, and compliant.</p><figure class="loop-fig"><video class="loop" src="/assets/video/ai-solutions.mp4" poster="/assets/video/ai-solutions.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">An AI assistant summarizing support tickets with cited sources</figcaption></figure></div>
     <div class="panel">{ul(["AI readiness assessment and use-case roadmap", "Custom AI assistants and chatbots", "Retrieval-augmented generation (RAG) on your documents and data", "Workflow automation and AI agents", "Document processing and data extraction", "LLM evaluation: accuracy, hallucination, bias, toxicity", "Red-teaming, prompt-injection and data-leakage testing", "Guardrails, monitoring, and drift detection", "AI governance policies and responsible-AI documentation", "Team enablement and AI training"], "checks cols-2")}</div>
   </div>
 </section>
 
 <section class="section alt" id="software-engineering">
   <div class="wrap split">
-    <div>{icon("code")}<p class="eyebrow">Software Engineering</p><h2>Modern software, built to last</h2><p class="muted">Web applications, integrations, and cloud pipelines engineered with testing, accessibility, and security built in from day one.</p></div>
+    <div>{icon("code")}<p class="eyebrow">Software Engineering</p><h2>Modern software, built to last</h2><p class="muted">Web applications, integrations, and cloud pipelines engineered with testing, accessibility, and security built in from day one.</p><figure class="loop-fig"><video class="loop" src="/assets/video/software-engineering.mp4" poster="/assets/video/software-engineering.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Code being written and deployed to the cloud</figcaption></figure></div>
     <div class="panel">{ul(["Web application development", "Customer and employee portals", "Legacy application modernization", "REST APIs and system integrations", "Cloud migration and infrastructure as code", "CI/CD pipelines and DevOps automation", "Data pipelines, reporting, and dashboards", "Accessibility-first front-end engineering", "Technical architecture and code reviews", "Maintenance and continuous improvement"], "checks cols-2")}</div>
   </div>
 </section>
 
 <section class="section" id="assurance">
   <div class="wrap">
-    <div class="section-head">{icon("shield")}<p class="eyebrow">Quality and Security Assurance</p><h2>Proof that it works, before your users find out</h2><p class="muted">Independent verification across functionality, performance, accessibility, and security, with evidence leadership and auditors can rely on.</p></div>
+    <div class="section-head">{icon("shield")}<p class="eyebrow">Quality and Security Assurance</p><h2>Proof that it works, before your users find out</h2><p class="muted">Independent verification across functionality, performance, accessibility, and security, with evidence leadership and auditors can rely on.</p><div class="loop-wide"><figure class="loop-fig"><video class="loop" src="/assets/video/assurance.mp4" poster="/assets/video/assurance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Automated tests passing a release quality gate</figcaption></figure></div></div>
   </div>
 </section>
 
@@ -363,7 +364,7 @@ CAPS = f'''
 
 <section class="section" id="talent">
   <div class="wrap split">
-    <div>{icon("team")}<p class="eyebrow">IT Talent and Delivery</p><h2>Senior people, organized delivery</h2><p class="muted">Specialists embedded in your team when you need capacity, and delivery leadership that keeps schedules, risks, and stakeholders aligned.</p>{ul(["IT staff augmentation: engineers, QA, analysts, PMs", "Fractional engineering, QA, and AI leadership", "Subcontracting and teaming for larger programs"])}</div>
+    <div>{icon("team")}<p class="eyebrow">IT Talent and Delivery</p><h2>Senior people, organized delivery</h2><p class="muted">Specialists embedded in your team when you need capacity, and delivery leadership that keeps schedules, risks, and stakeholders aligned.</p>{ul(["IT staff augmentation: engineers, QA, analysts, PMs", "Fractional engineering, QA, and AI leadership", "Subcontracting and teaming for larger programs"])}<figure class="loop-fig"><video class="loop" src="/assets/video/talent.mp4" poster="/assets/video/talent.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Project tasks moving across a delivery board</figcaption></figure></div>
     <div class="panel">{ul(["Schedule and milestone coordination", "Risk, issue, dependency, and action item tracking", "Meeting coordination and follow-up", "Status reports and executive summaries", "Stakeholder communications", "Documentation management", "Resource and subcontractor coordination", "Operational process development", "Contract administration support", "AI project quality governance and evaluation planning", "Responsible AI checklist coordination", "AI risk and compliance tracking"], "checks cols-2")}</div>
   </div>
 </section>

@@ -161,6 +161,19 @@ with sync_playwright() as p:
     faq.locator("summary").click()
     check("FAQ expands", faq.get_attribute("open") is not None)
 
+    # video chapters + loops
+    pg.goto(BASE + "/")
+    pg.wait_for_function("document.getElementById('intro-video').readyState>=1", timeout=10000)
+    pg.locator(".chap", has_text="AI Solutions").click(); pg.wait_for_timeout(400)
+    ct = pg.evaluate("document.getElementById('intro-video').currentTime")
+    check("chapter button seeks video", 11 < ct < 13.5, ct)
+    check("chapter marked active", pg.locator(".chap.active").inner_text() == "AI Solutions")
+    pg.evaluate("document.getElementById('intro-video').pause()")
+    check("video has captions track", pg.locator("#intro-video track[kind=captions]").count() == 1)
+    pg.goto(BASE + "/capabilities")
+    check("4 demo loops on services page", pg.locator("video.loop").count() == 4)
+    check("demo loops are muted", pg.evaluate("[...document.querySelectorAll('video.loop')].every(v=>v.muted)"))
+
     # keyboard: skip link
     pg.goto(BASE + "/")
     pg.keyboard.press("Tab")

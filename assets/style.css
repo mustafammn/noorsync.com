@@ -258,3 +258,12 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
 .center-head{margin-inline:auto;text-align:center;margin-bottom:2rem}
 .video-frame{position:relative;border-radius:22px;padding:6px;background:linear-gradient(135deg,rgba(34,211,238,.5),rgba(139,92,246,.5));box-shadow:0 30px 80px -30px rgba(124,58,237,.6)}
 .video-frame video{display:block;width:100%;aspect-ratio:16/9;border-radius:17px;background:#070b18}
+
+.chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.4rem}
+.chap{font:500 .88rem var(--font);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:all .15s}
+.chap:hover{color:var(--text);border-color:var(--accent)}
+.chap.active{color:#fff;background:linear-gradient(135deg,#0e7490,#6d28d9);border-color:transparent}
+.loop-fig{margin:1.6rem 0 0;border-radius:16px;padding:3px;background:linear-gradient(135deg,rgba(34,211,238,.45),rgba(139,92,246,.45));box-shadow:0 24px 60px -30px rgba(124,58,237,.7)}
+.loop-fig video{display:block;width:100%;border-radius:13px;background:#070b18}
+.loop-wide{max-width:760px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

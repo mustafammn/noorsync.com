@@ -1,156 +1,153 @@
-"""Original cinematic score for the NoorSync intro (procedurally synthesized, royalty-free)."""
+"""Energetic tech score, 124 BPM, original and procedurally synthesized (royalty-free)."""
 import json, numpy as np, soundfile as sf
-from scipy.signal import fftconvolve, butter, sosfilt
+from functools import lru_cache
+from scipy.signal import butter, sosfilt, fftconvolve
 
-T = json.load(open('timeline.json'))
-SR = 48000
-DUR = T['dur'] + 0.5
-N = int(DUR * SR)
-rng = np.random.default_rng(7)
-t_all = np.arange(N) / SR
-S = {s['name']: s for s in T['scenes']}
-L = T['lines']
-
-def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
-L_out = np.zeros(N); R_out = np.zeros(N)
-
-def add(sig, start, gain=1.0, pan=0.0):
-    s = int(start * SR)
-    if s >= N: return
+T = json.load(open('v2/timeline.json'))
+SR = 48000; DUR = T['dur'] + 0.3; N = int(DUR * SR)
+rng = np.random.default_rng(3)
+S = {s['name']: s for s in T['scenes']}; L = T['lines']
+BPM = 124; BEAT = 60 / BPM; BAR = 4 * BEAT; S16 = BEAT / 4
+OUT = np.zeros((N, 2))
+def hz(m): return 440 * 2 ** ((m - 69) / 12)
+def add(sig, t0, g=1.0, pan=0.0):
+    s = int(t0 * SR)
+    if s >= N or s + len(sig) <= 0: return
+    if s < 0: sig = sig[-s:]; s = 0
     sig = sig[:N - s]
-    l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
-    L_out[s:s + len(sig)] += sig * gain * l * 1.414
-    R_out[s:s + len(sig)] += sig * gain * r * 1.414
+    l, r = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
+    if sig.ndim == 1: OUT[s:s + len(sig), 0] += sig * g * l; OUT[s:s + len(sig), 1] += sig * g * r
+    else: OUT[s:s + len(sig)] += sig * g
+def lp(x, fc, o=2): return sosfilt(butter(o, fc, 'low', fs=SR, output='sos'), x)
+def hp(x, fc, o=2): return sosfilt(butter(o, fc, 'high', fs=SR, output='sos'), x)
+def bp(x, a, b): return sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
 
-def env_adsr(n, a, r, sustain_len):
-    e = np.ones(n)
-    na, nr = int(a * SR), int(r * SR)
-    e[:na] = np.linspace(0, 1, na) ** 2
-    rel_start = min(n, na + int(sustain_len * SR))
-    e[rel_start:] = np.exp(-np.arange(n - rel_start) / (nr / 5 + 1))
-    return e
-
-def pad_note(m, length, detune=0.12, bright=1.0):
-    n = int((length + 3) * SR); t = np.arange(n) / SR
-    sig = np.zeros(n)
-    for d in (-detune, 0, detune):
-        f = hz(m + d)
-        for h, amp in ((1, 1), (2, .45 * bright), (3, .22 * bright), (4, .12 * bright), (5, .06 * bright)):
-            sig += amp * np.sin(2 * np.pi * f * h * t + rng.uniform(0, 6.28))
-    sig *= 0.9 + 0.1 * np.sin(2 * np.pi * 0.25 * t)  # slow shimmer
-    return sig * env_adsr(n, 1.6, 3.0, length) / 6
-
-def piano(m, vel=1.0):
-    n = int(4.5 * SR); t = np.arange(n) / SR
-    f = hz(m); sig = np.zeros(n)
-    for h in range(1, 9):
-        fh = f * h * (1 + 0.0004 * h * h)
-        sig += (0.6 ** (h - 1)) * np.sin(2 * np.pi * fh * t) * np.exp(-t * (1.1 + 0.55 * h))
-    sig *= np.minimum(1, t / 0.004)
-    return sig * vel * 0.5
-
-def pluck(m, vel=1.0):
-    n = int(1.4 * SR); t = np.arange(n) / SR
-    f = hz(m)
-    sig = (np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t) + .12 * np.sin(6 * np.pi * f * t)) * np.exp(-t * 5.5)
-    return sig * np.minimum(1, t / 0.003) * vel * 0.32
-
-def sub(m, length):
-    n = int((length + 1.5) * SR); t = np.arange(n) / SR
-    return np.sin(2 * np.pi * hz(m) * t) * env_adsr(n, 0.8, 1.5, length) * 0.55
-
+# ---------- instruments ----------
+@lru_cache(None)
+def kick():
+    n = int(.42 * SR); t = np.arange(n) / SR
+    f = 46 + 120 * np.exp(-t * 28); ph = 2 * np.pi * np.cumsum(f) / SR
+    k = np.sin(ph) * np.exp(-t * 7.5); k[:int(.003 * SR)] += rng.standard_normal(int(.003 * SR)) * .4
+    return np.tanh(k * 2.2) * .9
+@lru_cache(None)
+def clap():
+    n = int(.35 * SR); t = np.arange(n) / SR; x = np.zeros(n); nz = rng.standard_normal(n)
+    for d in (0, .011, .022): s = int(d * SR); x[s:] += nz[:n - s] * np.exp(-np.arange(n - s) / SR * 60)
+    x += nz * np.exp(-t * 14) * .5
+    return bp(x, 900, 4200) * .55
+@lru_cache(None)
+def hat(open_=False):
+    n = int((.22 if open_ else .05) * SR); t = np.arange(n) / SR
+    return hp(rng.standard_normal(n), 7500) * np.exp(-t * (14 if open_ else 80)) * (.22 if open_ else .17)
+@lru_cache(None)
+def saw_wave(m, length, nh=28, detune=(0,), bright=1.0):
+    n = int(length * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for d in detune:
+        f = hz(m + d); k_max = int(min(nh, 16000 / f))
+        for k in range(1, k_max + 1): x += np.sin(2 * np.pi * f * k * t + rng.uniform(0, 6.3)) / k * (bright ** (k - 1))
+    return x / len(detune)
+@lru_cache(None)
+def bass(m):
+    x = saw_wave(m, BEAT / 2 * .95, nh=20)
+    n = len(x); t = np.arange(n) / SR
+    x = lp(x, 900) + .6 * np.sin(2 * np.pi * hz(m) * t)
+    return np.tanh(x * 1.6) * np.minimum(1, t / .004) * np.exp(-t * 3) * .38
+@lru_cache(None)
+def pluck(m):
+    x = saw_wave(m, .45, nh=24, detune=(-.08, 0, .08), bright=.86)
+    n = len(x); t = np.arange(n) / SR
+    return lp(x, 5200) * np.exp(-t * 11) * np.minimum(1, t / .002) * .32
+@lru_cache(None)
+def pad_note(m, length):
+    x = saw_wave(m, length, nh=16, detune=(-.15, -.05, .05, .15), bright=.8)
+    n = len(x); t = np.arange(n) / SR
+    env = np.minimum(1, t / .08) * np.minimum(1, (length - t) / .12)
+    return lp(x, 2600) * env * .12
+def stab(notes, g=1.0):
+    n = int(.6 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for m in notes: x += saw_wave(m, .6, nh=30, detune=(-.1, .1), bright=.9)
+    return lp(x, 6000) * np.exp(-t * 6) * g * .18
+def riser(length, top=9000):
+    n = int(length * SR); t = np.arange(n) / SR; nz = rng.standard_normal(n); x = np.zeros(n); seg = SR // 20
+    for i in range(0, n, seg):
+        fc = 400 + top * (i / n) ** 2.2; x[i:i + seg] = bp(nz[i:i + seg], fc * .7, min(fc * 1.5, 20000))
+    tone = np.sin(2 * np.pi * np.cumsum(200 + 1400 * (t / length) ** 2) / SR) * .25
+    return (x + tone) * (t / length) ** 2 * .55
 def impact():
-    n = int(5 * SR); t = np.arange(n) / SR
-    f = 32 + 50 * np.exp(-t * 7)
-    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.4)
-    noise = rng.standard_normal(n) * np.exp(-t * 9)
-    noise = sosfilt(butter(2, 900, 'low', fs=SR, output='sos'), noise)
-    return boom * 0.95 + noise * 0.35
-
-def riser(length):
+    n = int(3.5 * SR); t = np.arange(n) / SR
+    boom = np.sin(2 * np.pi * np.cumsum(35 + 60 * np.exp(-t * 9)) / SR) * np.exp(-t * 2)
+    crash = hp(rng.standard_normal(n), 4000) * np.exp(-t * 1.6) * .35
+    return boom + crash
+def sweep_down(length):
     n = int(length * SR); t = np.arange(n) / SR
-    noise = rng.standard_normal(n)
-    out = np.zeros(n); seg = SR // 10
-    for i in range(0, n, seg):  # sweeping band
-        fc = 300 + 5000 * (i / n) ** 2
-        sos = butter(2, [fc * .7, min(fc * 1.4, 20000)], 'band', fs=SR, output='sos')
-        out[i:i + seg] = sosfilt(sos, noise[i:i + seg])
-    return out * (t / length) ** 2.2 * 0.5
+    return bp(rng.standard_normal(n), 300, 6000) * np.exp(-t * 3) * .3
 
-def shimmer(m, length):  # airy high sparkle
-    n = int((length + 2) * SR); t = np.arange(n) / SR
-    sig = sum(np.sin(2 * np.pi * hz(m + o) * t + rng.uniform(0, 6)) * (0.5 + 0.5 * np.sin(2 * np.pi * (0.3 + k * .17) * t)) for k, o in enumerate((24, 31, 36)))
-    return sig * env_adsr(n, 2.0, 2.0, length) * 0.05
+# ---------- arrangement ----------
+PROG = [(57, [57, 60, 64, 69]), (53, [53, 57, 60, 65]), (48, [55, 60, 64, 67]), (55, [55, 59, 62, 67])]  # Am F C G
+drop1 = [l for l in L if l['scene'] == 'brand'][0]['start'] - .02   # "With NoorSync, you can!"
+glob = S['global']['start']; drop2 = [l for l in L if l['scene'] == 'cta'][0]['start'] - .02
+end_hit = [l for l in L if l['scene'] == 'cta'][-1]['start'] + [l for l in L if l['scene'] == 'cta'][-1]['dur'] + .15
+pump = np.ones(N)
+def section(t0, t1, kick_on=True, full=True, hats16=True, arp=True, bassline=True):
+    b = 0; t = t0
+    while t < t1 - 1e-3:
+        root, ch = PROG[b % 4]
+        for q in range(4):
+            tb = t + q * BEAT
+            if tb >= t1 - 1e-3: break
+            if kick_on:
+                add(kick(), tb, 1.0)
+                s = int(tb * SR); e = min(N, s + int(BEAT * SR)); tt = np.arange(e - s) / SR
+                pump[s:e] = np.minimum(pump[s:e], .35 + .65 * np.minimum(1, tt / (BEAT * .55)))
+            if full and q in (1, 3): add(clap(), tb, .9, pan=.05)
+            add(hat(True), tb + BEAT / 2, .9 if full else .5, pan=.3)
+            if hats16:
+                for k in (1, 3): add(hat(), tb + k * S16, .8, pan=-.3)
+            if bassline:
+                add(bass(root - 24), tb + BEAT / 2, 1.0); add(bass(root - 12 if q % 2 else root - 24), tb + BEAT * .75, .55)
+            if arp:
+                seq = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[3] + 12]
+                for k in range(4):
+                    add(pluck(seq[(q * 4 + k) % 4] if k % 2 == 0 else seq[(q * 4 + k + 2) % 4]), tb + k * S16, .9 if k == 0 else .6, pan=(.4 if k % 2 else -.4))
+        seg = min(BAR, t1 - t)
+        for i, m in enumerate(ch): add(pad_note(m, round(seg, 3)), t, 1.0, pan=-.5 + i * .33)
+        t += BAR; b += 1
 
-# ---- harmony: D major, cinematic vi-IV-I-V ----
-BPM = 72; BEAT = 60 / BPM; BAR = 4 * BEAT
-CH = [(59, [47, 54, 59, 62, 66]),   # Bm
-      (55, [43, 50, 55, 59, 62]),   # G
-      (50, [38, 45, 50, 54, 57]),   # D
-      (57, [45, 52, 57, 61, 64])]   # A
-pillars_t = S['pillars']['start']; cta_t = S['cta']['start']
-brand_hit = [l for l in L if l['scene'] == 'brand'][0]['start'] - 0.05
-cta_hit = [l for l in L if l['scene'] == 'cta'][0]['start'] - 0.05
-end_t = T['dur']
+# Intro build (filtered, no clap) then riser into drop 1
+section(0.0, drop1 - BAR / 2, kick_on=True, full=False, hats16=False, arp=True, bassline=False)
+add(riser(2.2), drop1 - 2.2, .9)
+# Drop 1 -> pipe: full groove
+add(impact(), drop1, .9); add(stab([69, 72, 76, 81]), drop1, 1.0)
+section(drop1, glob, kick_on=True, full=True)
+# accent stabs on pipeline words
+for l in L:
+    if l['scene'] == 'pipe' and l['i'] in (10, 11):
+        for j in range(3): add(stab([69, 72, 76] if j < 2 else [71, 74, 79], .7), l['start'] + j * l['dur'] / 3, .8)
+# Global breakdown + riser
+section(glob, drop2, kick_on=False, full=False, hats16=False, arp=True, bassline=False)
+add(riser(drop2 - glob + .2), glob - .2, 1.0)
+# Drop 2 (CTA)
+add(impact(), drop2, 1.0); add(stab([69, 72, 76, 81, 84]), drop2, 1.1)
+section(drop2, end_hit, kick_on=True, full=True)
+# Final hit + ring out
+add(impact(), end_hit, .9)
+fin = np.zeros(int(3 * SR))
+for m in (45, 57, 60, 64, 69, 72, 76): fin += np.pad(pad_note(m, 2.9), (0, len(fin) - len(pad_note(m, 2.9))))
+add(fin * np.linspace(1, 0, len(fin)) ** 1.5 * 1.6, end_hit)
+add(stab([69, 72, 76, 81, 84], 1.2), end_hit, 1.0)
 
-nbars = int(np.ceil((cta_hit) / BAR))
-for b in range(nbars):
-    t0 = b * BAR
-    if t0 >= cta_hit - 0.5: break
-    root, notes = CH[b % 4]
-    length = min(BAR, cta_hit - t0) + 0.3
-    intensity = 0.55 if t0 < brand_hit else (0.8 if t0 < pillars_t else 1.0)
-    for i, m in enumerate(notes):
-        add(pad_note(m, length, bright=0.6 + 0.4 * intensity), t0, 0.16 * intensity, pan=(-.5 + i * .25))
-    if t0 >= brand_hit - 0.1:
-        add(sub(root - 24, length), t0, 0.5)
-    # piano melody: sparse in intro, fuller later
-    mel = [notes[3] + 12, notes[4] + 12, notes[2] + 12, notes[3] + 12]
-    if t0 < pillars_t:
-        for k, m in enumerate(mel[:2]):
-            add(piano(m, 0.8), t0 + k * 2 * BEAT, 0.5, pan=.15)
-    else:
-        for k, m in enumerate(mel):
-            add(piano(m, 0.9), t0 + k * BEAT, 0.42, pan=.15)
-    # pulsing arpeggio from pillars on
-    if t0 >= pillars_t - 0.1:
-        arp = [notes[2] + 12, notes[3] + 12, notes[4] + 12, notes[3] + 12]
-        for k in range(8):
-            tt = t0 + k * BEAT / 2
-            if tt < cta_hit - 0.2:
-                add(pluck(arp[k % 4], 0.9 if k % 2 == 0 else 0.6), tt, 0.38, pan=(-.35 if k % 2 else .35))
-
-# shimmer throughout
-add(shimmer(62, cta_hit), 0.5, 1.0)
-# risers + impacts at the reveals
-for hit in (brand_hit, cta_hit):
-    add(riser(3.2), hit - 3.2, 0.35)
-    add(impact(), hit, 0.9)
-# grand final chord (D major, wide) with long tail
-fin = [26, 38, 45, 50, 54, 57, 62, 66, 69]
-flen = end_t - cta_hit + 0.5
-for i, m in enumerate(fin):
-    add(pad_note(m, flen - 1.2, bright=1.1), cta_hit, 0.15, pan=(-.6 + i * .15))
-for k, m in enumerate([74, 78, 81, 86]):
-    add(piano(m, 0.9), cta_hit + 0.15 + k * 0.32, 0.45, pan=.2)
-add(shimmer(74, flen - 1), cta_hit, 1.4)
-
-# ---- reverb (stereo, decorrelated, ~3.4s) ----
-irn = int(3.4 * SR); it = np.arange(irn) / SR
-def ir(seed):
-    r = np.random.default_rng(seed).standard_normal(irn) * np.exp(-it * 2.1)
-    r = sosfilt(butter(1, 6000, 'low', fs=SR, output='sos'), r); r[:int(.02 * SR)] = 0
-    return r / np.sqrt(np.sum(r ** 2))
-dryL, dryR = L_out.copy(), R_out.copy()
-wetL = fftconvolve(dryL, ir(1))[:N]; wetR = fftconvolve(dryR, ir(2))[:N]
-mixL = dryL * 0.62 + wetL * 0.55; mixR = dryR * 0.62 + wetR * 0.55
-# gentle high-pass, fade in/out
-hp = butter(2, 28, 'high', fs=SR, output='sos')
-mixL, mixR = sosfilt(hp, mixL), sosfilt(hp, mixR)
-fade = np.ones(N); fi = int(1.2 * SR); fo = int(2.5 * SR)
-fade[:fi] = np.linspace(0, 1, fi); end_i = int(end_t * SR)
-fade[end_i - fo:end_i] = np.linspace(1, 0, fo) ** 1.5; fade[end_i:] = 0
-st = np.stack([mixL * fade, mixR * fade], 1)
-st = np.tanh(st / np.max(np.abs(st)) * 1.3) / np.tanh(1.3) * 0.9  # soft glue
-sf.write('music.wav', st, SR, subtype='PCM_24')
-print('music', round(N / SR, 2), 'brand hit', round(brand_hit, 2), 'cta hit', round(cta_hit, 2))
+# pump everything except kick/claps already mixed? apply pump softly to whole mix minus transients is complex;
+# apply to full mix gently (classic sidechain feel)
+mix = OUT * (0.55 + 0.45 * pump)[:, None]
+# short room reverb for glue
+ir_n = int(1.2 * SR); it = np.arange(ir_n) / SR
+irL = rng.standard_normal(ir_n) * np.exp(-it * 5); irR = rng.standard_normal(ir_n) * np.exp(-it * 5)
+irL[:int(.012 * SR)] = 0; irR[:int(.012 * SR)] = 0
+irL /= np.sqrt((irL ** 2).sum()); irR /= np.sqrt((irR ** 2).sum())
+wet = np.stack([fftconvolve(mix[:, 0], irL)[:N], fftconvolve(mix[:, 1], irR)[:N]], 1)
+mix = mix + wet * .18
+mix[:, 0] = hp(mix[:, 0], 30); mix[:, 1] = hp(mix[:, 1], 30)
+fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
+mix = np.tanh(mix / np.max(np.abs(mix)) * 1.6) / np.tanh(1.6) * .9
+sf.write('v2/music.wav', mix, SR, subtype='PCM_24')
+print('music', round(N / SR, 2), 'drop1', round(drop1, 2), 'drop2', round(drop2, 2), 'end', round(end_hit, 2))

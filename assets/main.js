@@ -28,6 +28,22 @@
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('in'));
 
+  // Intro video chapters
+  const iv = document.getElementById('intro-video');
+  const chaps = [...document.querySelectorAll('.chap')];
+  if (iv && chaps.length) {
+    chaps.forEach(b => b.addEventListener('click', () => { iv.currentTime = +b.dataset.t + 0.01; iv.play().catch(() => {}); }));
+    const mark = () => { let cur = chaps[0]; chaps.forEach(b => { if (iv.currentTime >= +b.dataset.t) cur = b; }); chaps.forEach(b => { b.classList.toggle('active', b === cur); b.setAttribute('aria-pressed', b === cur); }); };
+    iv.addEventListener('timeupdate', mark); mark();
+  }
+  // Looping demo clips: respect reduced motion, pause when off-screen
+  const loops = document.querySelectorAll('video.loop');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) loops.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  else if ('IntersectionObserver' in window) {
+    const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.2 });
+    loops.forEach(v => vo.observe(v));
+  }
+
   // Contact form: sends straight to hello@noorsync.com via FormSubmit (free, no server).
   // Falls back to opening the visitor's email app if the service can't be reached.
   const ENDPOINT = 'https://formsubmit.co/ajax/hello@noorsync.com';
