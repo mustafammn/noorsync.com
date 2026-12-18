@@ -182,10 +182,10 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
   .hero-stats{grid-template-columns:1fr 1fr}
   .capability{position:static}
 }
-@media (max-width:820px){
+@media (max-width:1040px){
   .menu-btn{display:block}
   .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;padding:1rem 1.25rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s}
-  .nav.open{transform:none;visibility:visible}
+  .nav.open{transform:none;visibility:visible;max-height:calc(100dvh - 72px);overflow:auto}
   .nav a{padding:.85rem 1rem}
   .nav a.btn{margin:.5rem 0 0}
   .gov-card,.cta-band{flex-direction:column;align-items:flex-start}
@@ -293,3 +293,13 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
 
 .brand img{display:block;height:38px;width:auto}
 .site-footer .brand img{height:34px}
+
+/* Product walkthrough */
+.demo-wrap{margin:3rem auto 0}
+.demo-wrap.habit-demo,.demo-wrap:not(.split)>.habit-demo{max-width:540px;margin-inline:auto}
+.habit-demo{background:linear-gradient(135deg,#12293d,var(--bg-2));border:1px solid #255064}
+.habit-demo label{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.habit-demo input{width:1.25rem;height:1.25rem;accent-color:var(--accent);flex:none}
+.habit-demo label:has(:checked){color:var(--accent)}
+.habit-demo progress{display:block;width:100%;margin:1.4rem 0 .35rem;accent-color:var(--accent)}
+.habit-demo output{font-size:.9rem;color:var(--accent)}
