@@ -44,6 +44,15 @@
     loops.forEach(v => vo.observe(v));
   }
 
+  document.querySelectorAll('.habit-demo').forEach(demo => {
+    demo.addEventListener('change', () => {
+      const count = demo.querySelectorAll('input:checked').length;
+      const progress = demo.querySelector('progress');
+      progress.value = count;
+      demo.querySelector('output').value = count + ' of ' + progress.max + ' complete';
+    });
+  });
+
   // Contact form: sends straight to hello@noorsync.com through NoorSync's own Google Apps Script (no ads, no third-party service).
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfqNgYWNWmLUhMZDw_XhsDzuF_rDDD2MGNhrFRwXrfincQRec3GlVxgUuTNCB26m6gPA/exec';
   const form = document.getElementById('inquiry');
@@ -52,9 +61,23 @@
   const sendBtn = form.querySelector('button[type=submit]');
   const type = new URLSearchParams(location.search).get('type');
   if (type && form.type.querySelector(`option[value="${CSS.escape(type)}"]`)) form.type.value = type;
-  const PKG = { 'ai-readiness': 'AI Readiness Assessment', 'ai-pilot': 'AI Assistant Pilot', 'software-launch': 'Software Launch', 'qa-audit': 'Quality & Security Audit', 'dedicated-team': 'Dedicated Team', 'care-maintenance': 'Care & Maintenance' };
+  const syncMeeting = () => {
+    const meeting = form.type.value === 'consultation';
+    form.querySelector('#meeting').hidden = !meeting;
+    form.availability.disabled = !meeting;
+    form.availability.required = meeting;
+  };
+  form.type.addEventListener('change', syncMeeting);
+  syncMeeting();
+  const PKG = { 'mobile': 'Mobile App Launch', 'ai-assurance': 'AI Assurance Review', 'ai-readiness': 'AI Readiness Assessment', 'ai-pilot': 'AI Assistant Pilot', 'software-launch': 'Software Launch', 'qa-audit': 'Quality & Security Audit', 'dedicated-team': 'Dedicated Team', 'care-maintenance': 'Care & Maintenance' };
   const pkg = new URLSearchParams(location.search).get('pkg');
-  if (pkg && PKG[pkg]) form.project.value = PKG[pkg] + ' (package)';
+  if (pkg && Object.hasOwn(PKG, pkg)) {
+    form.project.value = PKG[pkg] + ' (package)';
+    const service = { mobile: 'iOS and Android development', 'ai-assurance': 'AI evaluation and governance' }[pkg];
+    for (const box of form.querySelectorAll('[name="services"]')) {
+      if (box.value === service) box.checked = true;
+    }
+  }
   const say = (msg, err) => { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); };
 
   form.addEventListener('submit', async ev => {
@@ -75,13 +98,16 @@
       'Name': d.get('name'), 'Organization': d.get('org'), 'Email': d.get('email'),
       'Phone': d.get('phone') || '—', 'Opportunity type': typeLabel,
       'Project / solicitation': d.get('project') || '—', 'Response due': d.get('due') || '—',
-      'Services': services, 'Message': d.get('message')
+      'Services': services, 'Message': d.has('availability')
+        ? 'Preferred meeting times: ' + d.get('availability') + '\n' + d.get('message')
+        : d.get('message')
     };
     const body = Object.entries(fields).map(([k, v]) => k === 'Message' ? `\n${v}` : `${k}: ${v}`).join('\n');
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; say('');
     const payload = new URLSearchParams({ ...fields, _subject: subject, _honey: d.get('_honey') || '' });
     const done = () => {
       form.reset();
+      syncMeeting();
       form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
       say('Thank you. Your inquiry was sent, and we will reply within one business day.');
       form.dataset.sent = 'true';
