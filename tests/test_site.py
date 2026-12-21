@@ -6,8 +6,9 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766"
 AXE = open("/tmp/node_modules/axe-core/axe.min.js").read()
 PAGES = {
-    "/": "Intelligent software",
-    "/services": "AI, software engineering, and assurance",
+    "/": "Technology, end",
+    "/services": "Full-service IT and AI, end to end",
+    "/products": "Software we build and own",
     "/work-with-us": "Flexible ways to work together",
     "/about": "A technology partner built on trust",
     "/packages": "Clear packages for every stage",
@@ -43,7 +44,7 @@ with sync_playwright() as p:
         check(f"{path} title + meta description", pg.title() and pg.locator('meta[name=description]').get_attribute("content"))
         check(f"{path} canonical", (pg.locator("link[rel=canonical]").get_attribute("href") or "").startswith("https://noorsync.com"))
         check(f"{path} header + footer", pg.locator(".site-header").count() == 1 and pg.locator(".site-footer").count() == 1)
-        if path in ("/", "/services", "/packages", "/work-with-us", "/about", "/contact"):
+        if path in ("/", "/services", "/products", "/packages", "/work-with-us", "/about", "/contact"):
             cur = pg.locator('#nav a[aria-current="page"]')
             check(f"{path} nav marks current page", cur.count() == 1)
         for a in pg.locator("a[href]").all():
@@ -117,14 +118,14 @@ with sync_playwright() as p:
         route.fulfill(status=200, content_type="application/json", body='{"success":true}')
     pg.route("https://script.google.com/**", ok_route)
     pg.fill("input[name=email]", "jane@acme.gov")
-    pg.check("input[value='Accessibility testing']")
+    pg.check("input[value='Testing and quality assurance']")
     pg.fill("input[name=project]", "RFQ-123")
     pg.get_by_role("button", name="Send Inquiry").click()
     pg.wait_for_timeout(800)
     check("form posts to FormSubmit", len(sent) == 1)
     if sent:
         j = sent[0]
-        check("payload has all fields", all(x in j for x in ["Jane Tester", "jane@acme.gov", "RFQ-123", "Accessibility testing", "Section 508"]), j[:200])
+        check("payload has all fields", all(x in j for x in ["Jane Tester", "jane@acme.gov", "RFQ-123", "Testing and quality assurance", "Section 508"]), j[:200])
         check("subject has type + org", "Website inquiry: Government opportunity" in j and "Acme Agency" in j)
         check("visitor email sent for reply-to", "Email=jane@acme.gov" in j)
         check("no third-party form service", "formsubmit" not in ctx.request.get(BASE + "/assets/main.js").text())
@@ -177,7 +178,7 @@ with sync_playwright() as p:
     pg.goto(BASE + "/services")
     check("4 demo loops on services page", pg.locator("video.loop").count() == 4)
     pg.goto(BASE + "/packages")
-    check("6 packages incl. software, staffing, maintenance", pg.locator(".pkg").count() == 6 and all(x in pg.content() for x in ["Software Launch", "Dedicated Team", "Care &amp; Maintenance"]))
+    check("7 packages incl. software, staffing, maintenance", pg.locator(".pkg").count() == 7 and all(x in pg.content() for x in ["Software Launch", "Dedicated Team", "Managed IT &amp; Cloud", "Care &amp; Maintenance"]))
     check("demo loops are muted", pg.evaluate("[...document.querySelectorAll('video.loop')].every(v=>v.muted)"))
 
     # packages -> contact prefill, capability statement PDF
@@ -231,6 +232,26 @@ with sync_playwright() as p:
     mp.click(".menu-btn"); mp.keyboard.press("Escape"); mp.wait_for_timeout(300)
     check("Escape closes mobile menu", mp.locator(".menu-btn").get_attribute("aria-expanded") == "false")
     check("no JS errors (mobile)", not merr, merr[:3])
+
+    # products
+    pg.goto(BASE + "/products")
+    check("products page lists Habitics", pg.locator("article.product#habitics").count() == 1)
+    hl = pg.locator("#habitics a.btn-product")
+    check("Habitics link opens habitics.com in new tab", hl.get_attribute("href") == "https://habitics.com" and hl.get_attribute("target") == "_blank" and "noopener" in (hl.get_attribute("rel") or ""))
+    check("Habitics platform status is accurate", [x.inner_text().replace("\n", " ") for x in pg.locator("#habitics .plat li").all()] == ["Web Available", "iPhone Coming soon", "Android Coming soon"])
+    check("placeholder for more products", pg.locator(".product-soon").count() == 1)
+    check("trademark disclaimer present", "trademarks of Apple Inc." in pg.content() and "trademarks of Google LLC" in pg.content())
+    pg.goto(BASE + "/")
+    check("home has 5 service pillars + products tile", pg.locator(".pillar").count() == 6 and pg.locator(".pillar-products").count() == 1)
+    check("home features Habitics", pg.locator("#habitics").count() == 1)
+    pg.goto(BASE + "/contact?type=product")
+    check("product inquiry prefill", pg.locator("select[name=type]").input_value() == "product")
+    pg.goto(BASE + "/contact?type=package&pkg=managed-it")
+    check("managed IT package prefill", "Managed IT" in pg.locator("input[name=project]").input_value())
+    for path in ["/", "/services", "/about", "/work-with-us", "/packages", "/contact", "/products"]:
+        pg.goto(BASE + path); txt = pg.locator("main").inner_text().lower()
+        risky = [w for w in ["we guarantee", "guaranteed results", "every time", "certified", "award-winning", "#1", "best in", "trusted by", "no hand-offs", "100%"] if w in txt]
+        check(f"{path} has no risky absolute claims", not risky, risky)
 
     # full-page screenshots for visual review
     for path, name in [("/", "home"), ("/services", "capabilities"), ("/work-with-us", "contracting"), ("/about", "about"), ("/contact", "contact")]:

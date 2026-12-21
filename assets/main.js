@@ -52,7 +52,7 @@
   const sendBtn = form.querySelector('button[type=submit]');
   const type = new URLSearchParams(location.search).get('type');
   if (type && form.type.querySelector(`option[value="${CSS.escape(type)}"]`)) form.type.value = type;
-  const PKG = { 'ai-readiness': 'AI Readiness Assessment', 'ai-pilot': 'AI Assistant Pilot', 'software-launch': 'Software Launch', 'qa-audit': 'Quality & Security Audit', 'dedicated-team': 'Dedicated Team', 'care-maintenance': 'Care & Maintenance' };
+  const PKG = { 'ai-readiness': 'AI Readiness Assessment', 'ai-pilot': 'AI Assistant Pilot', 'software-launch': 'Software Launch', 'qa-audit': 'Quality & Security Audit', 'dedicated-team': 'Dedicated Team', 'managed-it': 'Managed IT & Cloud', 'care-maintenance': 'Care & Maintenance' };
   const pkg = new URLSearchParams(location.search).get('pkg');
   if (pkg && PKG[pkg]) form.project.value = PKG[pkg] + ' (package)';
   const say = (msg, err) => { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); };

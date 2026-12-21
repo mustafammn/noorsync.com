@@ -13,26 +13,29 @@ YEAR = datetime.date.today().year
 def ver(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
 CSS_V, JS_V = ver("assets/style.css"), ver("assets/main.js")
 
-NAV = [("/", "Home"), ("/services", "Services"),
+NAV = [("/", "Home"), ("/services", "Services"), ("/products", "Products"),
        ("/packages", "Packages"), ("/work-with-us", "Work With Us"), ("/about", "About")]
 
 PILLARS = [
-    ("ai-solutions", "AI Solutions", "spark",
-     "Put AI to work safely. We design, build, and evaluate AI assistants, automations, and data-driven features that your team and customers can rely on.",
-     ["AI readiness and use-case strategy", "Custom AI assistants and RAG knowledge search", "Workflow automation and AI agents", "LLM evaluation, red-teaming, and guardrails", "AI governance and responsible-AI documentation"]),
-    ("software-engineering", "Software Engineering", "code",
-     "Modern web applications, APIs, and integrations, built to be maintainable, accessible, and ready to scale in the cloud.",
-     ["Web application development", "Legacy modernization", "APIs and system integrations", "Cloud and DevOps pipelines", "Data platforms and dashboards"]),
-    ("assurance", "Quality and Security Assurance", "shield",
-     "Independent verification that your software works, performs, is accessible, and holds up under attack, before your users find out the hard way.",
-     ["Test strategy and automation", "Functional, API, and data testing", "Performance and reliability testing", "Accessibility and compliance testing", "Security and vulnerability testing"]),
-    ("talent", "IT Talent and Delivery", "team",
-     "Senior specialists embedded in your team, and delivery leadership that keeps projects on schedule, on budget, and visible.",
-     ["IT staff augmentation", "Fractional engineering and QA leadership", "Project and program management", "Agile delivery coaching", "Subcontracting and teaming"]),
+    ("consulting", "Consulting and Strategy", "plan",
+     "Make technology decisions with clarity. We help assess current systems, set priorities, and build practical roadmaps for AI, software, and IT.",
+     ["IT strategy and roadmaps", "Digital transformation planning", "AI readiness assessments", "Solution and enterprise architecture", "Project and program management"]),
+    ("engineering", "AI and Software Engineering", "spark",
+     "Build what your organization needs: AI features, web and mobile applications, APIs, and integrations, with testing and security practices included.",
+     ["AI assistants, automation, and agents", "Web and mobile app development", "Legacy modernization", "APIs and system integrations", "Data platforms and dashboards"]),
+    ("cloud", "Cloud and Managed IT", "cloud",
+     "Keep systems running. We help plan cloud migrations, set up DevOps pipelines, and support day-to-day IT operations, directly or with vetted partners.",
+     ["Cloud migration and architecture", "DevOps and CI/CD", "Infrastructure setup and monitoring", "Microsoft 365 and Google Workspace administration", "Help desk and IT support"]),
+    ("security", "Cybersecurity and Quality", "shield",
+     "Reduce risk before release. We test software and assess security so your team can find and fix issues earlier.",
+     ["Security and vulnerability assessments", "Test strategy and automation", "Performance and reliability testing", "Accessibility testing", "Compliance readiness support"]),
+    ("talent", "IT Talent and Staffing", "team",
+     "Add capacity when you need it: experienced IT professionals who join your team, and delivery leadership that keeps work organized.",
+     ["IT staff augmentation", "Dedicated delivery teams", "Fractional technology leadership", "Agile delivery support", "Subcontracting and teaming"]),
 ]
 SERVICES = [(p[1], p[3], p[2]) for p in PILLARS]
-SERVICE_OPTIONS = ["AI strategy and solutions", "AI evaluation and governance", "Web or software development", "Modernization and integrations",
-                   "Cloud and DevOps", "Test automation and QA", "Accessibility testing", "Security testing", "Staff augmentation", "Project or program management"]
+SERVICE_OPTIONS = ["IT strategy and consulting", "AI solutions", "Web or mobile app development", "Modernization and integrations", "Cloud and DevOps",
+                   "Managed IT and help desk", "Cybersecurity assessment", "Testing and quality assurance", "Staff augmentation", "Project or program management"]
 
 ICONS = {
     "plan": '<path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>',
@@ -47,8 +50,26 @@ ICONS = {
     "code": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/>',
     "shield": '<path d="M12 3l8 3v6c0 4.5-3.3 8.2-8 9-4.7-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "team": '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M15 14.6c2.6-.3 4.8 1.5 5.5 5.4"/>',
+    "cloud": '<path d="M7 18.5a4.5 4.5 0 01-.7-8.95A6 6 0 0117.8 8.6 4.6 4.6 0 0117.5 18.5z"/>',
+    "box": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
     "ops": '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
+
+# ---------------------------------------------------------------- PRODUCTS
+# To add a product: append a dict to PRODUCTS, rebuild, commit, push.
+# status per platform: "Available", "Beta", "Coming soon" -- only claim what is true today.
+HABITICS_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#2E9C6C"/>'
+                 '<path d="M13 25.5l7 7L35 16.5M28 16h7.5v7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+PRODUCTS = [
+    dict(slug="habitics", name="Habitics", icon=HABITICS_ICON, color="#5FD3A0", category="Productivity and wellness",
+         tagline="Build habits that stick, with an AI coach.",
+         desc="Habitics turns your goals into small daily habits, reminds you at the right moment, and helps you stay on track.",
+         features=["Describe a goal in plain words; AI suggests a few small daily habits", "Reminders tied to your goals, sent when a habit is still open", "Check-ins, streaks, and history"],
+         platforms=[("Web", "Available"), ("iPhone", "Coming soon"), ("Android", "Coming soon")],
+         url="https://habitics.com", cta="Visit habitics.com",
+         note="Habitics is a wellness and productivity tool and does not provide medical advice.",
+         preview=True),
+]
 
 def icon(name):
     return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
@@ -63,8 +84,11 @@ def e(s):
 def ul(items, cls="checks"):
     return f'<ul class="{cls}">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
+def steps(rows):
+    return '<ol class="steps">' + "".join(f'<li><span class="num">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(rows, 1)) + "</ol>"
+
 def cta_band(title="Ready to Discuss Your Requirement?",
-             text="Tell us about your AI, software, or assurance project, or a subcontracting or teaming opportunity."):
+             text="Tell us about your IT, AI, software, cloud, security, or staffing need, or a subcontracting or teaming opportunity."):
     return f'''
 <section class="section">
   <div class="wrap">
@@ -107,7 +131,7 @@ def page(path, title, desc, body, active=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","areaServed":"US","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"description":"Software quality engineering, test automation, AI and LLM quality assurance, and program support."}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"description":"IT and AI company providing consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent, and building its own software products."}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -125,15 +149,15 @@ def page(path, title, desc, body, active=None):
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="/" aria-label="NoorSync home"><img src="/assets/brand/noorsync-logo-dark.svg" alt="NoorSync" width="150" height="38"></a>
-      <p class="muted"><strong style="color:var(--text)">Intelligent software, engineered to be trusted.</strong><br>AI · Software Engineering · Assurance</p>
+      <p class="muted"><strong style="color:var(--text)">Technology, end to end.</strong><br>Consulting · Engineering · Talent · Products</p>
       <ul class="contact-list">
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li>Serving clients worldwide</li>
+        <li>Remote-first, worldwide</li>
       </ul>
     </div>
     <div><h3>Services</h3><ul>{caps}</ul></div>
     <div><h3>Engagement models</h3><ul><li>Fixed-scope projects</li><li>Ongoing retainers</li><li>Fractional leadership</li><li>Staff augmentation</li><li>Subcontracting</li><li>Prime-contractor teaming</li></ul></div>
-    <div><h3>Company</h3><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/packages">Packages</a></li><li><a href="/work-with-us">Work With Us</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/products">Products</a></li><li><a href="/packages">Packages</a></li><li><a href="/work-with-us">Work With Us</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="wrap footer-bottom">
     <p>© {YEAR} NoorSync LLC. California Limited Liability Company.</p>
@@ -147,6 +171,30 @@ def page(path, title, desc, body, active=None):
 
 # ---------------------------------------------------------------- HOME
 pillar_cards = "".join(f'''<a class="pillar reveal" href="/services#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items[:3])}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
+pillar_cards += f'''<a class="pillar pillar-products reveal" href="/products">{icon("box")}<h3>Our Products</h3><p>We also build and operate our own software. Our first product is Habitics, an AI-assisted habit tracker.</p>{ul(["Habitics web app available now", "iPhone and Android apps on the way", "More products planned"])}<span class="link-arrow">See products</span></a>'''
+
+def platform_badges(p):
+    return '<ul class="plat">' + "".join(f'<li class="{"on" if st in ("Available", "Beta") else "soon"}"><strong>{e(n)}</strong><span>{e(st)}</span></li>' for n, st in p["platforms"]) + '</ul>'
+
+def habitics_preview():
+    rows = [("Walk 8,000 steps", True, "6"), ("In bed by 10:30 pm", True, "3"), ("Read 20 pages", False, "")]
+    li = "".join(f'<li class="{"done" if d else ""}"><span class="tick"></span>{e(t)}<em>{("🔥 " + n) if n else ""}</em></li>' for t, d, n in rows)
+    return f'''<figure class="app-preview" aria-hidden="true"><div class="ap-card"><small>Today</small><strong>2 of 3 done</strong><div class="ap-bar"><span></span></div><ul>{li}</ul><p class="ap-coach">Coach: 20 pages before bed closes your day.</p></div><figcaption>Illustrative preview</figcaption></figure>'''
+
+def product_row(p, featured=False):
+    return f'''<article class="product reveal" id="{p["slug"]}" style="--pc:{p["color"]}">
+  <div class="product-info">
+    <div class="product-id">{p["icon"]}<div><h3>{e(p["name"])}</h3><p class="product-cat">{e(p["category"])}</p></div></div>
+    <p class="product-tag">{e(p["tagline"])}</p>
+    <p class="muted">{e(p["desc"])}</p>
+    {ul(p["features"])}
+    {platform_badges(p)}
+    <div class="btn-row"><a class="btn btn-product" href="{p["url"]}" target="_blank" rel="noopener">{e(p["cta"])}<span class="sr-only"> (opens in a new tab)</span></a>{"" if featured else ""}</div>
+    <p class="fine">{e(p["note"])}</p>
+  </div>
+  {habitics_preview() if p.get("preview") else ""}
+</article>'''
+
 PIPE = [("Discover", "Goals, risks, requirements"), ("Design", "Architecture and AI approach"), ("Build", "Software, data, and AI"),
         ("Verify", "Tests, evals, accessibility"), ("Secure", "Vulnerability and guardrails"), ("Launch", "Release with confidence"), ("Maintain", "Support and continuous improvement")]
 pipe_html = "".join(f'<li style="--i:{i}"><span class="dot"></span><div><strong>{e(a)}</strong><small>{e(b)}</small></div><span class="ok" aria-hidden="true">✓</span></li>' for i, (a, b) in enumerate(PIPE))
@@ -155,22 +203,22 @@ HOME = f'''
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="badge"><span class="pulse"></span>AI · Software Engineering · Assurance</p>
-      <h1>Intelligent software, <span class="grad">engineered to be trusted.</span></h1>
-      <p class="lead">NoorSync builds, modernizes, and secures software and AI systems for enterprises and public organizations worldwide. Senior expertise, disciplined engineering, and results you can measure.</p>
+      <p class="badge"><span class="pulse"></span>Consulting · Engineering · Talent · Products</p>
+      <h1>Technology, <span class="grad">end&nbsp;to&nbsp;end.</span></h1>
+      <p class="lead">NoorSync LLC is an IT and AI company. We help businesses and public-sector organizations plan, build, run, and secure their technology, and we build our own software products, starting with Habitics.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Start a Project</a>
         <a class="btn btn-ghost" href="/services">Explore Services</a>
       </div>
-      <ul class="trust-row" aria-label="Credentials">
-        <li>Enterprise-grade delivery</li><li>AI-first engineering</li><li>Security by design</li><li>Global, remote-first</li>
+      <ul class="trust-row" aria-label="Company facts">
+        <li>Registered in SAM.gov</li><li>Commercial and public sector</li><li>Remote-first, worldwide</li><li>Maker of Habitics</li>
       </ul>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="console">
         <div class="console-bar"><span></span><span></span><span></span><em>noorsync / delivery-pipeline</em></div>
         <ol class="pipe">{pipe_html}</ol>
-        <div class="console-foot"><span class="pulse"></span>Built, verified, secured, and maintained.</div>
+        <div class="console-foot"><span class="pulse"></span>Planned, built, verified, and supported.</div>
       </div>
     </div>
   </div>
@@ -197,11 +245,23 @@ HOME = f'''
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">What we do</p>
-      <h2>Four ways we move your technology forward</h2>
-      <p class="muted">From the first AI idea to a secure, tested release, one accountable partner across the full lifecycle. Delivered by senior specialists and vetted partners.</p>
+      <h2>Full-service IT and AI, from one partner</h2>
+      <p class="muted">Consulting, engineering, operations, security, and talent, delivered by experienced specialists and, where needed, vetted partners.</p>
     </div>
     <div class="pillar-grid">{pillar_cards}</div>
-    <div class="pkg-banner reveal"><div><strong>Clear packages for every stage.</strong> <span class="muted">From an AI pilot or software launch to dedicated teams and ongoing maintenance.</span></div><a class="btn btn-ghost" href="/packages">See packages</a></div>
+    <div class="pkg-banner reveal"><div><strong>Clear packages for every stage.</strong> <span class="muted">From an AI pilot or software launch to dedicated teams, managed IT, and ongoing maintenance.</span></div><a class="btn btn-ghost" href="/packages">See packages</a></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our products</p>
+      <h2>We build our own software, too</h2>
+      <p class="muted">Building and running our own products keeps our engineering practical. Our first product is live on the web.</p>
+    </div>
+    {product_row(PRODUCTS[0])}
+    <p><a class="link-arrow" href="/products">All products</a></p>
   </div>
 </section>
 
@@ -209,14 +269,14 @@ HOME = f'''
   <div class="wrap split">
     <div class="reveal">
       <p class="eyebrow">Why NoorSync</p>
-      <h2>Built on discipline. Measured by outcomes.</h2>
-      <p class="muted">NoorSync pairs disciplined program management with hands-on engineering for enterprise, healthcare, financial, and government systems. The people who scope your engagement are the people who deliver it.</p>
+      <h2>Built on discipline. Focused on outcomes.</h2>
+      <p class="muted">We combine structured program management with hands-on engineering. Engagements have a clear scope, a named lead, and regular status updates.</p>
       <a class="link-arrow" href="/about">How we work</a>
     </div>
     <div class="feature-grid reveal">
-      <div><h3>Senior-led</h3><p>No hand-offs to junior staff. Direct access to decision-makers.</p></div>
-      <div><h3>Quality built in</h3><p>Testing and security are part of every build, not an afterthought.</p></div>
-      <div><h3>Transparent</h3><p>Clear scope, regular status, and evidence you can share with leadership.</p></div>
+      <div><h3>Senior attention</h3><p>Direct access to decision-makers throughout the engagement.</p></div>
+      <div><h3>Quality built in</h3><p>Testing and security practices are part of how we build.</p></div>
+      <div><h3>Transparent</h3><p>Clear scope, regular status, and documented results to share with leadership.</p></div>
       <div><h3>Flexible</h3><p>Fixed projects, retainers, embedded specialists, or subcontracts.</p></div>
     </div>
   </div>
@@ -226,23 +286,25 @@ HOME = f'''
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Industries</p>
-      <h2>Trusted where reliability matters</h2>
-      <p class="muted">Enterprise-grade practices for regulated, high-stakes environments, in every region we serve.</p>
+      <h2>Industries we serve</h2>
+      <p class="muted">We work across sectors, applying engineering, testing, and security practices suited to regulated and high-stakes environments.</p>
     </div>
-    <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["Healthcare and insurance", "Financial services and fintech", "SaaS and technology", "Government and public sector", "Utilities and energy", "E-commerce and retail", "AI and machine learning products", "Public safety"])}</div>
+    <div class="pill-grid">{"".join(f"<span>{e(x)}</span>" for x in ["Healthcare and insurance", "Financial services and fintech", "SaaS and technology", "Government and public sector", "Utilities and energy", "E-commerce and retail", "Education and nonprofits", "Public safety"])}</div>
   </div>
 </section>
 
-{cta_band("Have a project in mind?", "Tell us what you are building, modernizing, or trying to automate. We reply within one business day.")}
+{cta_band("Have a project in mind?", "Tell us what you want to plan, build, run, or secure. We aim to reply within one business day.")}
 '''
 
 # ---------------------------------------------------------------- CAPABILITIES
 TOOLKIT = [
     ("Languages", "Python, Java, JavaScript, TypeScript, SQL, Bash"),
     ("Application development", "React, Next.js, Node.js, Python (FastAPI, Django), Java (Spring Boot), REST and GraphQL APIs"),
+    ("Mobile development", "iOS, Android, cross-platform frameworks"),
     ("AI and machine learning", "OpenAI, Claude, Azure OpenAI, LangChain, LlamaIndex, vector databases, embeddings, RAG"),
     ("AI evaluation and safety", "DeepEval, RAGAS, TruLens, Giskard, PromptFoo, LangSmith / LangFuse, OpenAI Evals"),
     ("Cloud and infrastructure", "AWS, Microsoft Azure, Docker, Kubernetes, Terraform, serverless"),
+    ("IT operations", "Microsoft 365, Google Workspace, Entra ID, endpoint management, ticketing"),
     ("CI/CD and DevOps", "GitHub Actions, Azure DevOps, GitLab CI, Jenkins, ArgoCD, SonarQube"),
     ("Data and analytics", "PostgreSQL, MySQL, SQL Server, Oracle, dbt, pandas, Power BI"),
     ("Test automation", "Playwright, Selenium, Cypress, Appium, Rest Assured, Postman, pytest, JUnit"),
@@ -263,64 +325,68 @@ CAPS = f'''
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Services</p>
-    <h1>AI, software engineering, and assurance</h1>
-    <p class="lead">One accountable partner from idea to secure release and beyond, delivered by senior specialists and vetted partners.</p>
+    <h1>Full-service IT and AI, end to end</h1>
+    <p class="lead">Consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent from one accountable partner, delivered by NoorSync and, where needed, vetted partners.</p>
     <nav class="toc" aria-label="On this page">
-      <a href="#ai-solutions">AI Solutions</a><a href="#software-engineering">Software Engineering</a><a href="#assurance">Quality &amp; Security</a><a href="#talent">IT Talent &amp; Delivery</a><a href="#toolkit">Technology</a>
+      <a href="#consulting">Consulting</a><a href="#engineering">AI &amp; Software</a><a href="#cloud">Cloud &amp; Managed IT</a><a href="#security">Cybersecurity &amp; Quality</a><a href="#talent">IT Talent</a><a href="#toolkit">Technology</a>
     </nav>
   </div>
 </section>
 
-<section class="section" id="ai-solutions">
+<section class="section" id="consulting">
   <div class="wrap split">
-    <div>{icon("spark")}<p class="eyebrow">AI Solutions</p><h2>Put AI to work, safely</h2><p class="muted">We find where AI pays off, build it on your data, and prove it is accurate, safe, and compliant before it reaches users.</p>{ul(['AI readiness assessments and roadmaps', 'AI assistants, chatbots, and knowledge search (RAG)', 'Workflow automation and AI agents', 'Document processing and data extraction', 'Evaluation, red-teaming, and guardrails', 'AI governance and team enablement'])}</div>
+    <div>{icon("plan")}<p class="eyebrow">Consulting and Strategy</p><h2>Clear plans for technology decisions</h2><p class="muted">We review where you are today, agree on priorities, and lay out a practical plan your leadership can act on.</p>{ul(['IT strategy and technology roadmaps', 'Digital transformation planning', 'AI readiness and use-case assessments', 'Solution and enterprise architecture', 'Project and program management (PMO)', 'Vendor and tool evaluation'])}</div>
+    <div><div class="panel roadmap"><p class="eyebrow">A typical roadmap</p>{steps([("Assess", "Current systems, costs, risks, and goals."), ("Prioritize", "Initiatives ranked by value, effort, and risk."), ("Plan", "Phased roadmap, budget ranges, and owners."), ("Deliver", "Program management through execution.")])}</div></div>
+  </div>
+</section>
+<section class="section alt" id="engineering">
+  <div class="wrap split">
+    <div>{icon("spark")}<p class="eyebrow">AI and Software Engineering</p><h2>AI and software, built for real use</h2><p class="muted">We design and build AI features, web and mobile applications, and integrations, with testing and security practices included in the work.</p>{ul(['AI assistants and knowledge search (RAG)', 'Workflow automation and AI agents', 'Web applications and customer portals', 'iOS and Android mobile apps', 'Legacy modernization', 'APIs and system integrations'])}</div>
     <div><figure class="loop-fig"><video class="loop" src="/assets/video/ai-solutions.mp4" poster="/assets/video/ai-solutions.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">An AI assistant summarizing support tickets with cited sources</figcaption></figure></div>
   </div>
 </section>
-
-<section class="section alt" id="software-engineering">
+<section class="section" id="cloud">
   <div class="wrap split">
-    <div>{icon("code")}<p class="eyebrow">Software Engineering</p><h2>Modern software, built to last</h2><p class="muted">Web applications, platforms, and integrations engineered with testing and security built in from day one.</p>{ul(['Web applications and customer portals', 'MVPs and new product builds', 'Legacy modernization', 'APIs and system integrations', 'Cloud migration and DevOps', 'Data pipelines and dashboards'])}</div>
+    <div>{icon("cloud")}<p class="eyebrow">Cloud and Managed IT</p><h2>Reliable cloud and everyday IT</h2><p class="muted">We help move and run systems in the cloud and support daily IT operations. Some services may be delivered with vetted partners; we identify them in each proposal.</p>{ul(['Cloud migration and architecture', 'DevOps and CI/CD pipelines', 'Infrastructure setup and monitoring', 'Microsoft 365 and Google Workspace administration', 'Help desk and end-user support', 'Backup and recovery planning'])}</div>
     <div><figure class="loop-fig"><video class="loop" src="/assets/video/software-engineering.mp4" poster="/assets/video/software-engineering.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Code being written and deployed to the cloud</figcaption></figure></div>
   </div>
 </section>
-
-<section class="section" id="assurance">
+<section class="section alt" id="security">
   <div class="wrap split">
-    <div>{icon("shield")}<p class="eyebrow">Quality and Security Assurance</p><h2>Proof that it works, before your users find out</h2><p class="muted">Independent verification across functionality, performance, accessibility, and security, with evidence leadership can rely on.</p>{ul(['Test strategy and independent verification (IV&V)', 'UI, API, and data test automation', 'Performance and reliability testing', 'Security and vulnerability testing', 'Accessibility and compliance testing', 'Release readiness and quality gates'])}</div>
+    <div>{icon("shield")}<p class="eyebrow">Cybersecurity and Quality</p><h2>Find issues before your users do</h2><p class="muted">We test functionality, performance, accessibility, and security, and report clear findings with recommended fixes.</p>{ul(['Security and vulnerability assessments', 'Test strategy and independent verification (IV&V)', 'UI, API, and data test automation', 'Performance and reliability testing', 'Accessibility testing', 'Compliance readiness support'])}</div>
     <div><figure class="loop-fig"><video class="loop" src="/assets/video/assurance.mp4" poster="/assets/video/assurance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Automated tests passing a release quality gate</figcaption></figure></div>
   </div>
 </section>
-
-<section class="section alt" id="talent">
+<section class="section" id="talent">
   <div class="wrap split">
-    <div>{icon("team")}<p class="eyebrow">IT Talent and Delivery</p><h2>Senior people, organized delivery</h2><p class="muted">Specialists embedded in your team when you need capacity, and leadership that keeps programs on schedule and visible.</p>{ul(['Senior IT staff augmentation', 'Dedicated delivery teams', 'Fractional engineering and AI leadership', 'Project and program management (PMO)', 'Agile delivery and change management', 'Ongoing maintenance and support'])}</div>
+    <div>{icon("team")}<p class="eyebrow">IT Talent and Staffing</p><h2>Experienced people, organized delivery</h2><p class="muted">Skilled IT professionals who join your team when you need capacity, and delivery leadership that keeps work organized and visible.</p>{ul(['IT staff augmentation', 'Dedicated delivery teams', 'Fractional technology and AI leadership', 'Project and program management', 'Agile delivery and change management', 'Ongoing maintenance and support'])}</div>
     <div><figure class="loop-fig"><video class="loop" src="/assets/video/talent.mp4" poster="/assets/video/talent.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><figcaption class="sr-only">Project tasks moving across a delivery board</figcaption></figure></div>
   </div>
 </section>
 
-<section class="section" id="toolkit">
+<section class="section alt" id="toolkit">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Technology</p><h2>Technology we work with</h2><p class="muted">We adapt to the stack your team already uses.</p></div>
     <div class="toolkit">{toolkit_html}</div>
+    <p class="fine disclaimer">Service scope, staffing, and delivery approach are confirmed in each written proposal. Testing and security assessments reduce risk but cannot guarantee that software or systems are free of defects or vulnerabilities. Compliance readiness support is not legal advice or certification. Product and tool names are trademarks of their respective owners, listed only to describe technologies we work with; no affiliation or endorsement is implied.</p>
   </div>
 </section>
-{cta_band("Ready to build something reliable?", "Tell us about your AI idea, software project, modernization, or staffing need. We reply within one business day.")}
+{cta_band("Ready to get started?", "Tell us about your strategy, software, cloud, security, or staffing need. We aim to reply within one business day.")}
 '''
 
 # ---------------------------------------------------------------- CONTRACTING
-COMMERCIAL = [("Project-based delivery", "Fixed-scope delivery of an AI solution, application, modernization, or quality initiative, with NoorSync accountable end to end."),
-              ("Staff augmentation", "Senior engineers, AI specialists, QA leads, analysts, and project managers embedded in your team."),
-              ("Retainer and ongoing support", "Continuous engineering, AI, quality, and maintenance support, scaled to your roadmap."),
-              ("Assessment and advisory", "AI readiness, architecture, delivery, or quality assessments with a written roadmap.")]
-GOV = [("Subcontracting", "A capable subcontractor for prime contractors on government technology and modernization programs."),
-       ("Teaming", "Teaming partner for primes pursuing AI, software development, modernization, and assurance work."),
-       ("Task orders", "RFQ and task order support for application development, AI, independent verification, and PMO work."),
+COMMERCIAL = [("Project-based delivery", "Defined-scope delivery of a strategy, AI, software, cloud, or security initiative, with one accountable NoorSync lead."),
+              ("Staff augmentation", "Experienced engineers, AI specialists, IT support, QA, analysts, and project managers embedded in your team."),
+              ("Retainer and managed services", "Ongoing engineering, managed IT, security, and maintenance support, scaled to your needs."),
+              ("Assessment and advisory", "IT, AI, architecture, security, or delivery assessments with a written roadmap.")]
+GOV = [("Subcontracting", "Subcontracting support for prime contractors on government technology and modernization programs."),
+       ("Teaming", "Teaming with primes pursuing AI, software, cloud, cybersecurity, and IT services work."),
+       ("Task orders", "RFQ and task order responses for application development, AI, IT services, independent verification, and PMO work."),
        ("Staff augmentation", "Senior technical and program personnel to strengthen government program teams.")]
 FACTS = [("Legal name", "NoorSync LLC"), ("Entity type", "Limited Liability Company (California, USA)"),
-         ("UEI", "QWFADGY7HNV8"), ("CAGE code", "248H6"), ("SAM.gov", "Active registration, all awards"),
+         ("UEI", "QWFADGY7HNV8"), ("CAGE code", "248H6"), ("SAM.gov", "Registered"),
          ("NAICS", "541511, 541512, 541513, 541519, 541611"), ("PSC", "DA01"),
-         ("Service area", "Worldwide, remote-first"), ("Email", EMAIL), ("Website", "noorsync.com")]
+         ("Service area", "Remote-first, worldwide"), ("Products", "Habitics"), ("Email", EMAIL), ("Website", "noorsync.com")]
 
 def cards(rows):
     return "".join(f'<article class="card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in rows)
@@ -343,7 +409,7 @@ CONTRACT = f'''
 </section>
 <section class="section alt" id="government">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">NoorSync supports federal, state, and local agencies and prime contractors with AI, software engineering, independent verification, and program management.</p></div>
+    <div class="section-head"><p class="eyebrow">Government contracting</p><h2>Support for agencies and prime contractors</h2><p class="muted">NoorSync offers federal, state, and local agencies and prime contractors support in AI, software engineering, IT services, cybersecurity, independent verification, and program management.</p></div>
     <div class="grid-4">{cards(GOV)}</div>
     <p><a class="btn btn-ghost" href="/contact?type=government">Contact us about government work</a></p>
   </div>
@@ -357,7 +423,7 @@ CONTRACT = f'''
     <div class="panel capability">
       <p class="eyebrow">Capability statement</p>
       <h3>Download NoorSync LLC's capability statement</h3>
-      <p class="muted">One page with our core competencies, differentiators, and company data including UEI, CAGE, and NAICS codes.</p>
+      <p class="muted">One page with our core competencies and company data, including UEI, CAGE, and NAICS codes.</p>
       <div class="btn-row"><a class="btn btn-primary" href="/assets/NoorSync-Capability-Statement.pdf" download>Download PDF</a><a class="btn btn-ghost" href="/contact?type=capability">Ask a question</a></div>
     </div>
   </div>
@@ -366,33 +432,32 @@ CONTRACT = f'''
 '''
 
 # ---------------------------------------------------------------- ABOUT
-VALUES = [("Integrity", "We describe our qualifications and capacity accurately."), ("Excellence", "We engineer, test, and secure every deliverable to a high standard."),
-          ("Accountability", "We communicate clearly and take ownership of every deliverable."), ("Partnership", "We work as one team with clients and partners.")]
+VALUES = [("Integrity", "We describe our qualifications, capacity, and results accurately."), ("Excellence", "We hold our work to high engineering, testing, and security standards."),
+          ("Accountability", "We communicate clearly and take ownership of our commitments."), ("Partnership", "We work as one team with clients and partners.")]
 STEPS = [("Understand the requirement", "Review business goals, technical scope, risks, delivery constraints, and acceptance criteria."),
          ("Design the solution", "Agree on architecture, AI approach, delivery plan, responsibilities, and quality gates."),
          ("Build and verify", "Deliver in short iterations, with testing, security, and evaluation built into every increment."),
-         ("Launch with evidence", "Release with documented results, risks, and readiness that leadership can sign off on."),
+         ("Launch with evidence", "Release with documented results, known risks, and readiness information for leadership sign-off."),
          ("Maintain and improve", "Support, monitor, and improve the system, and transfer knowledge to your team.")]
 
-def steps(rows):
-    return '<ol class="steps">' + "".join(f'<li><span class="num">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(rows, 1)) + "</ol>"
 
 ABOUT = f'''
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">About NoorSync</p>
     <h1>A technology partner built on trust</h1>
-    <p class="lead">NoorSync is a technology services company built on one principle: every engagement gets direct senior attention, disciplined engineering, and clear, accountable communication from start to finish.</p>
+    <p class="lead">NoorSync LLC is an IT and AI company. We provide technology services to organizations and build our own software products, with a focus on senior attention, disciplined engineering, and clear, accountable communication.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap split">
-    <div><p class="eyebrow">Who we are</p><h2>Executive discipline meets modern engineering</h2>
-      <p class="muted">We help organizations adopt AI, build and modernize software, and deliver technology programs with structure and confidence. Clients get direct attention from company leadership and services sized to the real scope.</p>
-      <p class="muted">NoorSync is available for focused consulting, staff augmentation, subcontracting under established prime contractors, and teaming on larger opportunities.</p></div>
+    <div><p class="eyebrow">Who we are</p><h2>Services and products under one roof</h2>
+      <p class="muted">We help organizations plan, build, run, and secure technology through consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent.</p>
+      <p class="muted">We also build our own products. Our first, <a href="/products">Habitics</a>, is an AI-assisted habit tracker available on the web, with iPhone and Android apps on the way.</p>
+      <p class="muted">NoorSync is available for direct engagements, staff augmentation, subcontracting under prime contractors, and teaming on larger opportunities.</p></div>
     <div class="stack">
       <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations build intelligent, reliable, and secure technology through disciplined engineering, clear communication, and accountable execution.</p></div>
-      <div class="panel"><p class="eyebrow">Our vision</p><p>Become a trusted global partner for AI and software solutions, known for delivering what we promise, every time.</p></div>
+      <div class="panel"><p class="eyebrow">Our vision</p><p>Grow into a global technology company: a full-service IT and AI partner for organizations, and a maker of software products people use every day.</p></div>
     </div>
   </div>
 </section>
@@ -404,11 +469,11 @@ ABOUT = f'''
 </section>
 <section class="section">
   <div class="wrap split">
-    <div><p class="eyebrow">Our team</p><h2>Senior specialists. Every engagement.</h2>
-      <p class="muted">NoorSync brings together senior engineers, AI specialists, quality leads, and program managers, assembled around each client's goals and scaled as needs grow.</p>
-      <p class="muted">The people who scope your engagement are the people who deliver it. No handoffs to junior staff and no diluted attention.</p></div>
-    <div class="panel"><p class="eyebrow">Typical engagements</p>
-      {ul(["AI readiness assessments and AI assistant pilots", "Web applications, portals, and MVPs, built and launched", "Legacy-to-cloud modernization with CI/CD", "Independent verification, performance, and security testing", "PMO, Agile delivery, and senior IT staff augmentation", "Ongoing support, maintenance, and continuous improvement"])}
+    <div><p class="eyebrow">Our team</p><h2>The right people for each engagement</h2>
+      <p class="muted">NoorSync assembles experienced engineers, AI specialists, IT and security professionals, and project managers, including employees, contractors, and vetted partners, around each client's goals.</p>
+      <p class="muted">Senior people stay involved from scoping through delivery, so you have direct access to decision-makers.</p></div>
+    <div class="panel"><p class="eyebrow">Example engagements</p>
+      {ul(["IT strategy, AI readiness, and technology roadmaps", "Web and mobile applications, portals, and MVPs", "Cloud migration, DevOps, and managed IT support", "Security assessments and independent testing", "IT staff augmentation, PMO, and Agile delivery", "Ongoing support, maintenance, and improvement"])}
     </div>
   </div>
 </section>
@@ -424,20 +489,22 @@ ABOUT = f'''
 
 # ---------------------------------------------------------------- PACKAGES
 PKG_PROJECTS = [
-    ("spark", "AI Readiness Assessment", "2 weeks", "Find where AI pays off and how to adopt it safely.",
+    ("spark", "AI Readiness Assessment", "Typically 2 weeks", "Find where AI pays off and how to adopt it safely.",
      ["Prioritized AI use cases", "Data and risk review", "90-day roadmap"], "ai-readiness"),
-    ("spark", "AI Assistant Pilot", "4 to 6 weeks", "A working AI assistant on your own data.",
+    ("spark", "AI Assistant Pilot", "Typically 4 to 6 weeks", "A working AI assistant on your own data.",
      ["Built on your documents (RAG)", "Accuracy and safety evaluation", "Guardrails and handoff"], "ai-pilot"),
-    ("code", "Software Launch", "8 to 12 weeks", "Design, build, and launch a web application or MVP.",
+    ("code", "Software Launch", "Typically 8 to 12 weeks", "Design, build, and launch a web or mobile app or MVP.",
      ["Product design and architecture", "Build, test, and deploy", "Launch support"], "software-launch"),
-    ("shield", "Quality & Security Audit", "2 to 3 weeks", "Know exactly where your software is at risk.",
+    ("shield", "Quality & Security Audit", "Typically 2 to 3 weeks", "Find where your software is most at risk.",
      ["Quality and security review", "Pilot test automation", "Prioritized fix plan"], "qa-audit"),
 ]
 PKG_ONGOING = [
-    ("team", "Dedicated Team", "Monthly", "Senior engineers, AI specialists, QA, and PMs embedded in your team.",
+    ("team", "Dedicated Team", "Monthly", "Engineers, AI specialists, QA, and PMs embedded in your team.",
      ["Scale up or down monthly", "Your tools and processes", "One accountable lead"], "dedicated-team"),
-    ("ops", "Care & Maintenance", "Monthly", "Keep your software and AI secure, current, and improving.",
-     ["Monitoring and updates", "Security patches", "Continuous improvements"], "care-maintenance"),
+    ("cloud", "Managed IT & Cloud", "Monthly", "Day-to-day support for your cloud, accounts, and users.",
+     ["Cloud and account administration", "Monitoring and updates", "Help desk support"], "managed-it"),
+    ("ops", "Care & Maintenance", "Monthly", "Keep your software and AI current, patched, and improving.",
+     ["Monitoring and updates", "Security patches", "Ongoing improvements"], "care-maintenance"),
 ]
 def pkg_card(ic, t, dur, d, items, slug):
     return f'''<article class="pkg reveal">{icon(ic)}<p class="pkg-tag">{e(dur)}</p><h3>{e(t)}</h3><p class="muted">{e(d)}</p>{ul(items)}<a class="btn btn-ghost" href="/contact?type=package&amp;pkg={slug}">Request</a></article>'''
@@ -446,31 +513,33 @@ PACKAGES = f'''
   <div class="wrap">
     <p class="eyebrow">Packages</p>
     <h1>Clear packages for every stage</h1>
-    <p class="lead">Start with a fixed-price project, or bring us in as an ongoing partner. Each package is quoted after a free 30-minute discovery call.</p>
+    <p class="lead">Start with a defined project, or bring us in as an ongoing partner. Each package is scoped and quoted after a no-cost 30-minute discovery call.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Projects · Fixed price</p><h2>Launch something specific</h2></div>
+    <div class="section-head"><p class="eyebrow">Projects · Fixed price once scoped</p><h2>Launch something specific</h2></div>
     <div class="pkg-grid four">{"".join(pkg_card(*x) for x in PKG_PROJECTS)}</div>
   </div>
 </section>
 <section class="section alt">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Partnerships · Monthly</p><h2>Keep the momentum going</h2></div>
-    <div class="pkg-grid two">{"".join(pkg_card(*x) for x in PKG_ONGOING)}</div>
+    <div class="pkg-grid">{"".join(pkg_card(*x) for x in PKG_ONGOING)}</div>
+    <p class="fine disclaimer">Durations are typical estimates. Final scope, deliverables, timeline, price, and terms are set only in a signed written agreement.</p>
   </div>
 </section>
 {cta_band("Not sure where to start?", "Book a free 30-minute discovery call and we will recommend the right package.")}
 '''
 
 # ---------------------------------------------------------------- CONTACT
-OPP = [("package", "Starter package"), ("commercial", "Commercial project"), ("government", "Government opportunity"), ("teaming", "Prime contractor teaming"),
+OPP = [("package", "Starter package"), ("product", "Product inquiry"), ("commercial", "Commercial project"), ("government", "Government opportunity"), ("teaming", "Prime contractor teaming"),
        ("subcontracting", "Subcontracting"), ("staffaug", "Staff augmentation"), ("capability", "Capability statement request"), ("general", "General inquiry")]
-FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope projects, ongoing retainers, fractional leadership, staff augmentation, assessments, subcontracting, and prime-contractor teaming."),
-       ("Is NoorSync available for government contracting?", "Yes. NoorSync supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order support, and staff augmentation."),
-       ("How quickly can NoorSync begin an engagement?", "We confirm every inquiry within one business day and can usually start soon after scope and terms are agreed. Ask about your specific timeline."),
-       ("Where does NoorSync work?", "Everywhere. NoorSync is remote-first and works with clients across time zones worldwide, on site when an engagement needs it."),
+FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope projects, ongoing retainers and managed services, fractional leadership, staff augmentation, assessments, subcontracting, and prime-contractor teaming."),
+       ("Is NoorSync available for government contracting?", "Yes. NoorSync is registered in SAM.gov and supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order responses, and staff augmentation."),
+       ("How quickly can NoorSync begin an engagement?", "We aim to respond to inquiries within one business day. Start dates depend on scope, staffing, and agreed terms."),
+       ("Where does NoorSync work?", "NoorSync is remote-first and works with clients across regions and time zones, and on site when an engagement requires it and it is agreed in writing."),
+       ("Does NoorSync build its own products?", "Yes. Our first product is Habitics, an AI-assisted habit tracker. See the Products page for details."),
        ("Where can I get your capability statement?", "Download it from the Work With Us page, or email hello@noorsync.com.")]
 svc_checks = "".join(f'<label class="check"><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICE_OPTIONS)
 
@@ -479,7 +548,7 @@ CONTACT = f'''
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h1>Let's discuss your requirement</h1>
-    <p class="lead">Tell us about your AI idea, software project, modernization, testing need, staffing gap, RFP, or teaming opportunity.</p>
+    <p class="lead">Tell us about your IT plan, AI idea, software or app project, cloud or security need, staffing gap, RFP, or teaming opportunity.</p>
   </div>
 </section>
 <section class="section">
@@ -513,12 +582,12 @@ CONTACT = f'''
         <h3>NoorSync LLC</h3>
         <ul class="contact-list">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-            <li>Serving clients worldwide</li>
+          <li>Remote-first, worldwide</li>
         </ul>
       </div>
       <div class="panel">
         <p class="eyebrow">What happens next</p>
-        {steps([("Submit your inquiry", "Your details, opportunity type, and a short description."), ("Initial review", "We confirm receipt within one business day."), ("Discovery call", "A brief call on scope, timeline, and requirements."), ("Proposal or next steps", "A written response, capability statement, or proposal.")])}
+        {steps([("Submit your inquiry", "Your details, opportunity type, and a short description."), ("Initial review", "We aim to confirm receipt within one business day."), ("Discovery call", "A brief call on scope, timeline, and requirements."), ("Proposal or next steps", "A written response, capability statement, or proposal.")])}
       </div>
     </aside>
   </div>
@@ -531,23 +600,52 @@ CONTACT = f'''
 </section>
 '''
 
+# ---------------------------------------------------------------- PRODUCTS PAGE
+placeholder = '''<article class="product product-soon reveal"><div class="product-info"><div class="product-id"><span class="soon-ic">{0}</span><div><h3>More products planned</h3><p class="product-cat">In planning</p></div></div><p class="muted">We plan to add more NoorSync products here over time. Have an idea or want to partner on one?</p><div class="btn-row"><a class="btn btn-ghost" href="/contact?type=product">Get in touch</a></div></div></article>'''.format(icon("box"))
+PRODUCTS_PAGE = f'''
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Products</p>
+    <h1>Software we build and own</h1>
+    <p class="lead">Alongside client work, NoorSync designs, builds, and operates its own software products. Each product has its own website, terms, and privacy policy.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap product-list">
+    {"".join(product_row(p) for p in PRODUCTS)}
+    {placeholder if len(PRODUCTS) < 5 else ""}
+    <p class="fine disclaimer">Product features, platforms, and availability may change. Apple, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Android and Google Play are trademarks of Google LLC. Previews are illustrative.</p>
+  </div>
+</section>
+{cta_band("Want a product like this for your organization?", "We build web and mobile apps for clients with the same team and practices we use for our own products.")}
+'''
+
 # ---------------------------------------------------------------- LEGAL
 def legal(title, paras):
     return f'''<section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Legal</p><h1>{e(title)}</h1><p class="fine">Last updated {datetime.date.today():%B %Y}</p></div></section>
 <section class="section"><div class="wrap narrow prose">{"".join(f"<h2>{e(h)}</h2><p>{p}</p>" for h, p in paras)}</div></section>'''
 
 PRIVACY = legal("Privacy Policy", [
+    ("Scope", "This policy covers the noorsync.com website. NoorSync products, such as Habitics, have their own privacy policies on their own websites."),
     ("Information we collect", "When you send an inquiry, we receive the details you enter, such as your name, organization, email, phone, and message. This site does not use advertising or tracking cookies."),
     ("Form delivery", "Contact form submissions are delivered to our inbox through Google Apps Script, run on NoorSync's own Google account. No third-party form service or advertising is involved."),
-    ("How we use it", "We use your information only to respond to your inquiry and discuss a potential engagement. We do not sell or share it with third parties for marketing."),
-    ("Hosting", "This site is hosted on GitHub Pages, which may log basic technical data such as IP addresses for security and reliability. See GitHub's privacy statement for details."),
-    ("Your choices", f"To ask what we hold about you or to have it deleted, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+    ("How we use it", "We use your information only to respond to your inquiry and discuss a potential engagement. We do not sell your information or share it with third parties for their marketing."),
+    ("Service providers", "This site is hosted on GitHub Pages and loads fonts from Google Fonts. These providers may receive technical data such as your IP address to deliver the site. See their privacy statements for details."),
+    ("Children", "This site is intended for business audiences and is not directed to children under 13."),
+    ("Your choices", f"To ask what we hold about you, or to have it corrected or deleted, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+    ("Changes", "We may update this policy. The date above shows the latest version."),
 ])
 TERMS = legal("Terms of Use", [
-    ("Use of this site", "This site provides general information about NoorSync LLC and its services. Content may change without notice and is not an offer or contract."),
-    ("No warranty", "The site is provided as is, without warranties of any kind. Engagement terms are set only in a signed agreement."),
-    ("Intellectual property", "Site content and the NoorSync name and logo belong to NoorSync LLC. Third-party tool names are trademarks of their owners and are listed only to describe experience."),
-    ("Governing law", "These terms are governed by the laws of the State of California."),
+    ("Use of this site", "This site provides general information about NoorSync LLC, its services, and its products. Content may change without notice."),
+    ("No offer or contract", "Descriptions of services, packages, timelines, and products are general information, not an offer or a guarantee. Any engagement is governed only by a signed written agreement."),
+    ("No professional advice", "Content on this site is general information and is not legal, financial, security, compliance, or medical advice."),
+    ("Products", "NoorSync products, such as Habitics, are governed by their own terms of service and privacy policies, published on each product's website."),
+    ("Intellectual property", "Site content and the NoorSync name and logo belong to NoorSync LLC. You may not copy or reuse them without permission, except as allowed by law."),
+    ("Third-party names and links", "Third-party product, tool, and platform names (including Apple, iPhone, App Store, Android, and Google Play) are trademarks of their respective owners and are used only to identify those technologies; no affiliation or endorsement is implied. Links to other websites are provided for convenience, and NoorSync is not responsible for their content."),
+    ("No warranty", "The site is provided as is and as available, without warranties of any kind, to the fullest extent permitted by law."),
+    ("Limitation of liability", "To the fullest extent permitted by law, NoorSync LLC is not liable for any indirect, incidental, special, or consequential damages arising from your use of this site."),
+    ("Changes", "We may update these terms. The date above shows the latest version."),
+    ("Governing law", f"These terms are governed by the laws of the State of California. Questions: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
 ])
 A11Y = legal("Accessibility Statement", [
     ("Our commitment", "NoorSync aims for this site to conform to WCAG 2.2 Level AA. It uses semantic HTML, keyboard-accessible navigation, visible focus states, sufficient color contrast, and respects reduced-motion settings."),
@@ -556,12 +654,13 @@ A11Y = legal("Accessibility Statement", [
 NOTFOUND = '''<section class="page-hero"><div class="wrap narrow center"><p class="eyebrow">404</p><h1>Page not found</h1><p class="lead">The page you are looking for doesn't exist or has moved.</p><div class="btn-row center"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost" href="/contact">Contact us</a></div></div></section>'''
 
 PAGES = [
-    ("index.html", "/", "NoorSync | AI, Software Engineering and Assurance", "NoorSync builds, modernizes, and secures software and AI systems for growing businesses and public organizations: AI solutions, software engineering, quality and security assurance, and IT talent.", HOME, "/"),
-    ("services.html", "/services", "Services | NoorSync", "AI solutions, software engineering, quality and security assurance, and IT talent and delivery from NoorSync LLC.", CAPS, "/services"),
+    ("index.html", "/", "NoorSync | IT, AI, and Software Solutions", "NoorSync LLC is an IT and AI company: consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, IT talent, and its own products, starting with Habitics.", HOME, "/"),
+    ("services.html", "/services", "Services | NoorSync", "Consulting and strategy, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent and staffing from NoorSync LLC.", CAPS, "/services"),
+    ("products.html", "/products", "Products | NoorSync", "Software products built and operated by NoorSync LLC, including Habitics, an AI-assisted habit tracker.", PRODUCTS_PAGE, "/products"),
     ("work-with-us.html", "/work-with-us", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/work-with-us"),
-    ("packages.html", "/packages", "Packages | NoorSync", "NoorSync packages: AI Readiness Assessment, AI Assistant Pilot, Software Launch, Quality & Security Audit, Dedicated Team, and Care & Maintenance.", PACKAGES, "/packages"),
-    ("about.html", "/about", "About | NoorSync", "Founder-led, senior-delivered quality engineering. NoorSync's mission, values, team, and delivery approach.", ABOUT, "/about"),
-    ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about a QA project, RFP, RFQ, subcontracting, staff augmentation, or teaming opportunity.", CONTACT, "/contact"),
+    ("packages.html", "/packages", "Packages | NoorSync", "NoorSync packages: AI Readiness Assessment, AI Assistant Pilot, Software Launch, Quality & Security Audit, Dedicated Team, Managed IT & Cloud, and Care & Maintenance.", PACKAGES, "/packages"),
+    ("about.html", "/about", "About | NoorSync", "About NoorSync LLC, an IT and AI company: mission, vision, values, team, and delivery approach.", ABOUT, "/about"),
+    ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about an IT, AI, software, cloud, security, or staffing need, an RFP or RFQ, subcontracting, or teaming.", CONTACT, "/contact"),
     ("privacy.html", "/privacy", "Privacy Policy | NoorSync", "NoorSync LLC privacy policy.", PRIVACY, None),
     ("terms.html", "/terms", "Terms of Use | NoorSync", "NoorSync LLC terms of use.", TERMS, None),
     ("accessibility.html", "/accessibility", "Accessibility | NoorSync", "NoorSync LLC accessibility statement.", A11Y, None),
