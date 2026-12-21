@@ -3,7 +3,7 @@ import json, numpy as np, soundfile as sf
 from functools import lru_cache
 from scipy.signal import butter, sosfilt, fftconvolve
 
-T = json.load(open('v2/timeline.json'))
+T = json.load(open('v3/timeline.json'))
 SR = 48000; DUR = T['dur'] + 0.3; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 S = {s['name']: s for s in T['scenes']}; L = T['lines']
@@ -121,7 +121,7 @@ add(impact(), drop1, .9); add(stab([69, 72, 76, 81]), drop1, 1.0)
 section(drop1, glob, kick_on=True, full=True)
 # accent stabs on pipeline words
 for l in L:
-    if l['scene'] == 'pipe' and l['i'] in (10, 11):
+    if l['scene'] == 'pipe' and l['i'] in (12, 13):
         for j in range(3): add(stab([69, 72, 76] if j < 2 else [71, 74, 79], .7), l['start'] + j * l['dur'] / 3, .8)
 # Global breakdown + riser
 section(glob, drop2, kick_on=False, full=False, hats16=False, arp=True, bassline=False)
@@ -149,5 +149,5 @@ mix = mix + wet * .18
 mix[:, 0] = hp(mix[:, 0], 30); mix[:, 1] = hp(mix[:, 1], 30)
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix = np.tanh(mix / np.max(np.abs(mix)) * 1.6) / np.tanh(1.6) * .9
-sf.write('v2/music.wav', mix, SR, subtype='PCM_24')
+sf.write('v3/music.wav', mix, SR, subtype='PCM_24')
 print('music', round(N / SR, 2), 'drop1', round(drop1, 2), 'drop2', round(drop2, 2), 'end', round(end_hit, 2))

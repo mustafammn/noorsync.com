@@ -231,13 +231,13 @@ HOME = f'''
       <h2>See NoorSync in action</h2>
     </div>
     <div class="video-frame reveal">
-      <video id="intro-video" controls playsinline preload="metadata" poster="/assets/video/poster.jpg" aria-label="NoorSync introduction video">
-        <source src="/assets/video/noorsync-intro.mp4" type="video/mp4">
-        <track kind="captions" src="/assets/video/noorsync-intro.vtt" srclang="en" label="English" default>
+      <video id="intro-video" controls playsinline preload="metadata" poster="/assets/video/poster.jpg?v={ver('assets/video/poster.jpg')}" aria-label="NoorSync introduction video">
+        <source src="/assets/video/noorsync-intro.mp4?v={ver('assets/video/noorsync-intro.mp4')}" type="video/mp4">
+        <track kind="captions" src="/assets/video/noorsync-intro.vtt?v={ver('assets/video/noorsync-intro.vtt')}" srclang="en" label="English" default>
         Your browser does not support video. <a href="/assets/video/noorsync-intro.mp4">Download the video</a>.
       </video>
     </div>
-    <div class="chapters" role="group" aria-label="Jump to a chapter"><button type="button" class="chap" data-t="0">Intro</button><button type="button" class="chap" data-t="7.45">Who we are</button><button type="button" class="chap" data-t="11.62">AI Solutions</button><button type="button" class="chap" data-t="15.91">Software</button><button type="button" class="chap" data-t="19.97">Quality &amp; Security</button><button type="button" class="chap" data-t="24.24">Talent</button><button type="button" class="chap" data-t="27.14">How we deliver</button><button type="button" class="chap" data-t="35.55">Get started</button></div>
+    <div class="chapters" role="group" aria-label="Jump to a chapter"><button type="button" class="chap" data-t="0">Intro</button><button type="button" class="chap" data-t="8.8">Who we are</button><button type="button" class="chap" data-t="13.83">Consulting</button><button type="button" class="chap" data-t="17.91">AI &amp; Apps</button><button type="button" class="chap" data-t="21.66">Cloud &amp; IT</button><button type="button" class="chap" data-t="25.53">Cybersecurity</button><button type="button" class="chap" data-t="30.26">Talent</button><button type="button" class="chap" data-t="34.21">Products</button><button type="button" class="chap" data-t="38.8">How we deliver</button><button type="button" class="chap" data-t="47.22">Get started</button></div>
   </div>
 </section>
 
@@ -424,7 +424,7 @@ CONTRACT = f'''
       <p class="eyebrow">Capability statement</p>
       <h3>Download NoorSync LLC's capability statement</h3>
       <p class="muted">One page with our core competencies and company data, including UEI, CAGE, and NAICS codes.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="/assets/NoorSync-Capability-Statement.pdf" download>Download PDF</a><a class="btn btn-ghost" href="/contact?type=capability">Ask a question</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="/assets/NoorSync-Capability-Statement.pdf?v={ver('assets/NoorSync-Capability-Statement.pdf')}" download>Download PDF</a><a class="btn btn-ghost" href="/contact?type=capability">Ask a question</a></div>
     </div>
   </div>
 </section>
@@ -436,7 +436,7 @@ VALUES = [("Integrity", "We describe our qualifications, capacity, and results a
           ("Accountability", "We communicate clearly and take ownership of our commitments."), ("Partnership", "We work as one team with clients and partners.")]
 STEPS = [("Understand the requirement", "Review business goals, technical scope, risks, delivery constraints, and acceptance criteria."),
          ("Design the solution", "Agree on architecture, AI approach, delivery plan, responsibilities, and quality gates."),
-         ("Build and verify", "Deliver in short iterations, with testing, security, and evaluation built into every increment."),
+         ("Build and verify", "Deliver in short iterations, with testing, security, and evaluation as part of each increment."),
          ("Launch with evidence", "Release with documented results, known risks, and readiness information for leadership sign-off."),
          ("Maintain and improve", "Support, monitor, and improve the system, and transfer knowledge to your team.")]
 
@@ -456,7 +456,7 @@ ABOUT = f'''
       <p class="muted">We also build our own products. Our first, <a href="/products">Habitics</a>, is an AI-assisted habit tracker available on the web, with iPhone and Android apps on the way.</p>
       <p class="muted">NoorSync is available for direct engagements, staff augmentation, subcontracting under prime contractors, and teaming on larger opportunities.</p></div>
     <div class="stack">
-      <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations build intelligent, reliable, and secure technology through disciplined engineering, clear communication, and accountable execution.</p></div>
+      <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations plan, build, run, and secure technology they can rely on, through disciplined engineering, clear communication, and accountable execution.</p></div>
       <div class="panel"><p class="eyebrow">Our vision</p><p>Grow into a global technology company: a full-service IT and AI partner for organizations, and a maker of software products people use every day.</p></div>
     </div>
   </div>
@@ -529,7 +529,7 @@ PACKAGES = f'''
     <p class="fine disclaimer">Durations are typical estimates. Final scope, deliverables, timeline, price, and terms are set only in a signed written agreement.</p>
   </div>
 </section>
-{cta_band("Not sure where to start?", "Book a free 30-minute discovery call and we will recommend the right package.")}
+{cta_band("Not sure where to start?", "Book a no-cost 30-minute discovery call and we will recommend the right package.")}
 '''
 
 # ---------------------------------------------------------------- CONTACT

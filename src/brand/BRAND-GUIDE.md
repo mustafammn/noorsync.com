@@ -1,8 +1,9 @@
 # NoorSync Brand Guide
 
 **Name:** NoorSync (one word, capital N and S)
-**Tagline:** Intelligent software, engineered to be trusted.
-**Descriptor:** AI · Software Engineering · Assurance
+**Tagline:** Technology, end to end.
+**Descriptor:** Consulting · Engineering · Talent · Products
+**Positioning:** NoorSync LLC is an IT and AI company: consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, IT talent, and its own software products (Habitics).
 
 ## Logo files
 

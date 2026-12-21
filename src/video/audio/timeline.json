@@ -1,0 +1,233 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "voice": "F",
+   "text": "Every organization runs on technology.",
+   "gap": 0,
+   "dur": 2.47,
+   "start": 0.7
+  },
+  {
+   "i": 1,
+   "scene": "hook",
+   "voice": "M",
+   "text": "And now, on artificial intelligence.",
+   "gap": 0.15,
+   "dur": 1.86,
+   "start": 3.32
+  },
+  {
+   "i": 2,
+   "scene": "hook",
+   "voice": "F",
+   "text": "But here's the real question.",
+   "gap": 0.3,
+   "dur": 1.367,
+   "start": 5.48
+  },
+  {
+   "i": 3,
+   "scene": "hook",
+   "voice": "M",
+   "text": "Who can take it all, end to end?",
+   "gap": 0.12,
+   "dur": 1.526,
+   "start": 6.967
+  },
+  {
+   "i": 4,
+   "scene": "brand",
+   "voice": "F",
+   "text": "Meet NoorSync!",
+   "gap": 0.5,
+   "dur": 0.956,
+   "start": 8.993
+  },
+  {
+   "i": 5,
+   "scene": "brand",
+   "voice": "M",
+   "text": "Your IT and AI partner, from strategy to support.",
+   "gap": 0.15,
+   "dur": 3.417,
+   "start": 10.099
+  },
+  {
+   "i": 6,
+   "scene": "consult",
+   "voice": "F",
+   "text": "We help you plan, with clear strategy and practical roadmaps.",
+   "gap": 0.5,
+   "dur": 3.479,
+   "start": 14.016
+  },
+  {
+   "i": 7,
+   "scene": "ai",
+   "voice": "M",
+   "text": "We build AI solutions, and web and mobile apps.",
+   "gap": 0.6,
+   "dur": 2.752,
+   "start": 18.095
+  },
+  {
+   "i": 8,
+   "scene": "cloud",
+   "voice": "F",
+   "text": "We help you move to the cloud, and keep everyday IT running.",
+   "gap": 1.0,
+   "dur": 3.324,
+   "start": 21.847
+  },
+  {
+   "i": 9,
+   "scene": "security",
+   "voice": "M",
+   "text": "We test and secure your systems, to catch issues before your users do.",
+   "gap": 0.55,
+   "dur": 4.183,
+   "start": 25.721
+  },
+  {
+   "i": 10,
+   "scene": "talent",
+   "voice": "F",
+   "text": "And experienced specialists can join your team, when you need them.",
+   "gap": 0.55,
+   "dur": 3.35,
+   "start": 30.454
+  },
+  {
+   "i": 11,
+   "scene": "product",
+   "voice": "M",
+   "text": "We even build our own products, like Habitics, an AI habit coach.",
+   "gap": 0.6,
+   "dur": 3.991,
+   "start": 34.404
+  },
+  {
+   "i": 12,
+   "scene": "pipe",
+   "voice": "F",
+   "text": "Discover. Design. Build.",
+   "gap": 0.6,
+   "dur": 1.687,
+   "start": 38.995
+  },
+  {
+   "i": 13,
+   "scene": "pipe",
+   "voice": "M",
+   "text": "Verify. Secure. Launch.",
+   "gap": 0.1,
+   "dur": 1.617,
+   "start": 40.782
+  },
+  {
+   "i": 14,
+   "scene": "pipe",
+   "voice": "F",
+   "text": "And we stay, to support and improve it.",
+   "gap": 0.15,
+   "dur": 2.162,
+   "start": 42.549
+  },
+  {
+   "i": 15,
+   "scene": "global",
+   "voice": "M",
+   "text": "Any industry. Anywhere in the world.",
+   "gap": 0.4,
+   "dur": 1.749,
+   "start": 45.111
+  },
+  {
+   "i": 16,
+   "scene": "cta",
+   "voice": "F",
+   "text": "NoorSync.",
+   "gap": 0.55,
+   "dur": 0.71,
+   "start": 47.41
+  },
+  {
+   "i": 17,
+   "scene": "cta",
+   "voice": "M",
+   "text": "Technology, end to end.",
+   "gap": 0.2,
+   "dur": 1.326,
+   "start": 48.32
+  },
+  {
+   "i": 18,
+   "scene": "cta",
+   "voice": "F",
+   "text": "Start your project today, at noorsync dot com!",
+   "gap": 0.25,
+   "dur": 2.7,
+   "start": 49.896
+  }
+ ],
+ "scenes": [
+  {
+   "name": "hook",
+   "start": 0.0,
+   "end": 8.753
+  },
+  {
+   "name": "brand",
+   "start": 8.753,
+   "end": 13.776
+  },
+  {
+   "name": "consult",
+   "start": 13.776,
+   "end": 17.855
+  },
+  {
+   "name": "ai",
+   "start": 17.855,
+   "end": 21.607
+  },
+  {
+   "name": "cloud",
+   "start": 21.607,
+   "end": 25.481
+  },
+  {
+   "name": "security",
+   "start": 25.481,
+   "end": 30.214
+  },
+  {
+   "name": "talent",
+   "start": 30.214,
+   "end": 34.164
+  },
+  {
+   "name": "product",
+   "start": 34.164,
+   "end": 38.755
+  },
+  {
+   "name": "pipe",
+   "start": 38.755,
+   "end": 44.871
+  },
+  {
+   "name": "global",
+   "start": 44.871,
+   "end": 47.17
+  },
+  {
+   "name": "cta",
+   "start": 47.17,
+   "end": 55.196
+  }
+ ],
+ "dur": 55.196
+}

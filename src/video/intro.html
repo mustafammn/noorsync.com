@@ -97,6 +97,39 @@ canvas{position:absolute;inset:0}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);width:40px;height:40px;margin:-20px 0 0 -20px;opacity:0}
 .cursor{position:absolute;left:0;top:0;width:44px;height:44px;z-index:40;opacity:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .url{font:500 36px Inter;color:var(--muted);margin-top:34px;letter-spacing:.02em}
+/* gantt */
+.gantt{padding:30px 34px 34px;height:560px;position:relative}
+.gq{display:grid;grid-template-columns:250px repeat(4,1fr);font:600 20px Inter;color:var(--dim);letter-spacing:.1em;margin-bottom:16px}
+.gq span{border-left:1px solid var(--line);padding-left:10px}
+.grow{display:grid;grid-template-columns:250px 1fr;align-items:center;height:66px;border-top:1px solid rgba(148,178,214,.08)}
+.grow b{font:500 23px Inter;color:var(--text)}
+.gtrack{position:relative;height:100%}
+.gbar{position:absolute;top:17px;height:32px;border-radius:9px;width:0;box-shadow:0 0 18px -4px rgba(34,211,238,.6)}
+.gbar i{position:absolute;right:10px;top:5px;font:600 16px Inter;color:#fff;font-style:normal;opacity:0}
+.today{position:absolute;top:56px;bottom:30px;width:2px;background:var(--v);box-shadow:0 0 14px var(--v)}
+.today em{position:absolute;bottom:-28px;left:-30px;font:600 16px Inter;color:var(--v);font-style:normal;letter-spacing:.08em}
+/* product */
+.hb{--g:#5FD3A0}
+.pcopy .num{color:var(--g)}
+.hbic{width:96px;height:96px;border-radius:24px;margin-bottom:34px;box-shadow:0 0 40px -6px rgba(95,211,160,.6)}
+.pgrad{background:linear-gradient(90deg,#5FD3A0,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{width:560px;margin:0 auto;border-radius:34px;background:#0b1310;border:1px solid rgba(95,211,160,.3);padding:30px 30px 34px;box-shadow:0 40px 120px -30px rgba(95,211,160,.45)}
+.ph-top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.ph-top svg{width:46px;height:46px}
+.ph-top b{font:600 30px SG}
+.ph-top em{margin-left:auto;font:500 18px Inter;color:var(--dim);font-style:normal}
+.ph-day{font:500 20px Inter;color:var(--dim)}
+.ph-big{font:700 44px SG;margin:4px 0 14px}
+.ph-bar{height:12px;border-radius:9px;background:#1c2a25;margin-bottom:18px;overflow:hidden}
+.ph-bar div{height:100%;width:0;background:#5FD3A0;border-radius:9px}
+.hab{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #1c2a25;font:500 26px Inter}
+.hab .tk{width:34px;height:34px;border-radius:50%;border:3px solid #3b4d46;display:grid;place-items:center;flex:none;font:700 20px Inter;color:#06201a}
+.hab.done .tk{background:#5FD3A0;border-color:#5FD3A0}
+.hab em{margin-left:auto;font-style:normal;font-size:22px;color:#f5b971}
+.coach{margin-top:22px;padding:18px 22px;border-radius:16px;background:#5FD3A0;color:#06201a;font:500 23px/1.4 Inter}
+.avail{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:34px}
+.avail span{white-space:nowrap;font:500 24px Inter;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--muted)}
+.avail span.on{border-color:rgba(95,211,160,.6);color:#bff3dc}
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:25}
 </style></head>
 <body><div id="stage">
@@ -107,8 +140,8 @@ canvas{position:absolute;inset:0}
 <!-- HOOK -->
 <section class="scene center" data-scene="hook">
   <div id="hk1" class="center">
-    <div class="h-m words" data-line="0" data-span="0,.62">Every business runs on</div>
-    <div class="h-xl words grad" data-line="0" data-span=".62,1" style="margin-top:20px">software.</div>
+    <div class="h-m words" data-line="0" data-span="0,.6">Every organization runs on</div>
+    <div class="h-xl words grad" data-line="0" data-span=".6,1" style="margin-top:20px">technology.</div>
   </div>
   <div id="hk2" class="center" style="position:absolute;inset:0">
     <div class="h-m words" data-line="1" data-span="0,.3">And now, on</div>
@@ -116,7 +149,7 @@ canvas{position:absolute;inset:0}
   </div>
   <div id="hk3" class="center" style="position:absolute;inset:0">
     <div class="h-m words" data-line="2" data-span="0,1" style="color:var(--muted)">But here's the real question.</div>
-    <div class="h-xl words" id="trust" data-line="3" data-span="0,1" style="margin-top:30px">Can you <span class="grad">trust</span> it?</div>
+    <div class="h-l words" id="trust" data-line="3" data-span="0,1" style="margin-top:30px">Who can take it all,<br><span class="grad">end to end?</span></div>
   </div>
 </section>
 
@@ -126,37 +159,55 @@ canvas{position:absolute;inset:0}
     <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5l5.5 5.5 11-12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="wm">Noor<span class="grad">Sync</span></div>
   </div>
-  <div class="pill el" data-line="5" data-off="0" data-a="up"><span class="dot"></span>AI &amp; Software Solutions Partner</div>
+  <div class="pill el" data-line="5" data-off="0" data-a="up"><span class="dot"></span>IT &amp; AI Partner · Strategy to Support</div>
+</section>
+
+<!-- CONSULT -->
+<section class="scene" data-scene="consult">
+  <div class="split">
+    <div class="copy">
+      <div class="num el" data-scene-in=".1" data-a="left">01 / CONSULTING &amp; STRATEGY</div>
+      <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">Clear strategy, <span class="grad">practical roadmaps.</span></h2>
+      <div class="tags el" data-scene-in=".5" data-a="up"><span>IT strategy</span><span>Roadmaps</span><span>Architecture</span><span>PMO</span></div>
+    </div>
+    <div class="win el" data-scene-in=".05" data-a="right">
+      <div class="bar"><i></i><i></i><i></i><em>technology roadmap · 12 months</em></div>
+      <div class="gantt" id="gantt">
+        <div class="gq"><span style="border:0"></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- AI -->
 <section class="scene" data-scene="ai">
   <div class="split">
     <div class="copy">
-      <div class="num el" data-scene-in=".1" data-a="left">01 / AI SOLUTIONS</div>
+      <div class="num el" data-scene-in=".1" data-a="left">02 / AI &amp; SOFTWARE ENGINEERING</div>
       <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-      <h2 class="el" data-scene-in=".2" data-a="left">AI that works <span class="grad">on your data.</span></h2>
-      <div class="tags el" data-scene-in=".5" data-a="up"><span>Assistants</span><span>Automation</span><span>AI agents</span><span>Guardrails</span></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">AI and apps, <span class="grad">built for real use.</span></h2>
+      <div class="tags el" data-scene-in=".5" data-a="up"><span>AI assistants</span><span>Automation</span><span>Web apps</span><span>Mobile apps</span></div>
     </div>
     <div class="win el" data-scene-in=".05" data-a="right">
       <div class="bar"><i></i><i></i><i></i><em>noorsync · ai-assistant</em></div>
       <div class="chat">
-        <div class="msg me el" id="q1" data-scene-in="1.0" data-a="pop">Summarize this quarter's support tickets and flag urgent issues.</div>
-        <div class="msg ai el" id="a1" data-scene-in="1.9" data-a="pop"><span id="a1t"></span><span class="caret" id="car1"></span><div class="chips el" id="a1c"><span>✓ 3 sources cited</span><span>✓ Guardrails on</span><span>✓ Private data</span></div></div>
+        <div class="msg me el" id="q1" data-scene-in=".85" data-a="pop">Summarize this quarter's support tickets and flag urgent issues.</div>
+        <div class="msg ai el" id="a1" data-scene-in="1.5" data-a="pop"><span id="a1t"></span><span class="caret" id="car1"></span><div class="chips el" id="a1c"><span>✓ 3 sources cited</span><span>✓ Guardrails on</span><span>✓ Your own data</span></div></div>
       </div>
       <div class="input"><span id="typing1"></span><div class="send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     </div>
   </div>
 </section>
 
-<!-- SOFTWARE -->
-<section class="scene" data-scene="soft">
+<!-- CLOUD -->
+<section class="scene" data-scene="cloud">
   <div class="split">
     <div class="copy">
-      <div class="num el" data-scene-in=".1" data-a="left">02 / SOFTWARE ENGINEERING</div>
-      <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/></svg></div>
-      <h2 class="el" data-scene-in=".2" data-a="left">Modern software, <span class="grad">built to scale.</span></h2>
-      <div class="tags el" data-scene-in=".5" data-a="up"><span>Web apps</span><span>APIs</span><span>Cloud</span><span>DevOps</span></div>
+      <div class="num el" data-scene-in=".1" data-a="left">03 / CLOUD &amp; MANAGED IT</div>
+      <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 01-.7-8.95A6 6 0 0117.8 8.6 4.6 4.6 0 0117.5 18.5z"/></svg></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">Cloud and IT, <span class="grad">kept running.</span></h2>
+      <div class="tags el" data-scene-in=".5" data-a="up"><span>Cloud migration</span><span>DevOps</span><span>Microsoft 365</span><span>Help desk</span></div>
     </div>
     <div class="win el" data-scene-in=".05" data-a="right">
       <div class="bar"><i></i><i></i><i></i><em>platform / api / orders.ts</em></div>
@@ -167,13 +218,13 @@ canvas{position:absolute;inset:0}
 </section>
 
 <!-- QA -->
-<section class="scene" data-scene="qa">
+<section class="scene" data-scene="security">
   <div class="split">
     <div class="copy">
-      <div class="num el" data-scene-in=".1" data-a="left">03 / QUALITY &amp; SECURITY</div>
+      <div class="num el" data-scene-in=".1" data-a="left">04 / CYBERSECURITY &amp; QUALITY</div>
       <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8.2-8 9-4.7-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <h2 class="el" data-scene-in=".2" data-a="left">Tested. Secured. <span class="grad">Trusted.</span></h2>
-      <div class="tags el" data-scene-in=".5" data-a="up"><span>Automation</span><span>Performance</span><span>Security</span><span>Accessibility</span></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">Tested. Secured. <span class="grad">Ready.</span></h2>
+      <div class="tags el" data-scene-in=".5" data-a="up"><span>Security</span><span>Test automation</span><span>Performance</span><span>Accessibility</span></div>
     </div>
     <div class="win el" data-scene-in=".05" data-a="right">
       <div class="bar"><i></i><i></i><i></i><em>quality-gate · release 4.2</em></div>
@@ -188,16 +239,38 @@ canvas{position:absolute;inset:0}
 <section class="scene" data-scene="talent">
   <div class="split">
     <div class="copy">
-      <div class="num el" data-scene-in=".1" data-a="left">04 / IT TALENT &amp; DELIVERY</div>
+      <div class="num el" data-scene-in=".1" data-a="left">05 / IT TALENT &amp; STAFFING</div>
       <div class="ic el" data-scene-in=".15" data-a="pop"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M15 14.6c2.6-.3 4.8 1.5 5.5 5.4"/></svg></div>
-      <h2 class="el" data-scene-in=".2" data-a="left">Senior experts, <span class="grad">in your team.</span></h2>
-      <div class="tags el" data-scene-in=".5" data-a="up"><span>Staff augmentation</span><span>Leadership</span><span>Delivery</span></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">Specialists, <span class="grad">in your team.</span></h2>
+      <div class="tags el" data-scene-in=".5" data-a="up"><span>Staff augmentation</span><span>Dedicated teams</span><span>Leadership</span></div>
     </div>
     <div class="win el" data-scene-in=".05" data-a="right">
       <div class="bar"><i></i><i></i><i></i><em>project board · sprint 12</em></div>
       <div class="board" id="board">
         <div class="col"><h4>To do</h4></div><div class="col"><h4>In progress</h4></div><div class="col"><h4>Done</h4></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="scene hb" data-scene="product">
+  <div class="split">
+    <div class="copy pcopy">
+      <div class="num el" data-scene-in=".1" data-a="left">OUR PRODUCTS</div>
+      <div class="hbic el" data-scene-in=".15" data-a="pop"><svg style="width:96px;height:96px;display:block" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#2E9C6C"/><path d="M13 25.5l7 7L35 16.5M28 16h7.5v7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 class="el" data-scene-in=".2" data-a="left">We build our <span class="pgrad">own products, too.</span></h2>
+      <div class="avail el" data-scene-in=".6" data-a="up"><span class="on">Habitics web app · available</span><span>iPhone &amp; Android · coming soon</span></div>
+    </div>
+    <div class="phone el" data-scene-in=".05" data-a="right">
+      <div class="ph-top"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#2E9C6C"/><path d="M13 25.5l7 7L35 16.5M28 16h7.5v7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Habitics</b><em>habitics.com</em></div>
+      <div class="ph-day">Today</div>
+      <div class="ph-big" id="phbig">0 of 3 done</div>
+      <div class="ph-bar"><div id="phbar"></div></div>
+      <div class="hab" id="hab0"><span class="tk">✓</span>Walk 8,000 steps<em>🔥 6</em></div>
+      <div class="hab" id="hab1"><span class="tk">✓</span>In bed by 10:30 pm<em>🔥 3</em></div>
+      <div class="hab" id="hab2"><span class="tk"></span>Read 20 pages<em></em></div>
+      <div class="coach el" id="coach" data-scene-in="2.6" data-a="pop">Coach: 20 pages before bed closes your day.</div>
     </div>
   </div>
 </section>
@@ -218,20 +291,20 @@ canvas{position:absolute;inset:0}
 <!-- GLOBAL -->
 <section class="scene center" data-scene="global">
   <div style="position:absolute;right:200px;top:50%;margin-top:-170px;text-align:left">
-    <div class="h-l words" data-line="13" data-span="0,.45">Any industry.</div>
-    <div class="h-l words grad" data-line="13" data-span=".45,1" style="margin-top:14px">Anywhere in<br>the world.</div>
+    <div class="h-l words" data-line="15" data-span="0,.45">Any industry.</div>
+    <div class="h-l words grad" data-line="15" data-span=".45,1" style="margin-top:14px">Anywhere in<br>the world.</div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="scene center" data-scene="cta">
-  <div class="logo el" data-line="14" data-off="-.05" data-a="slam">
+  <div class="logo el" data-line="16" data-off="-.05" data-a="slam">
     <svg viewBox="0 0 40 40" style="width:120px;height:120px"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5l5.5 5.5 11-12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="wm" style="font-size:118px">Noor<span class="grad">Sync</span></div>
   </div>
-  <div class="h-l words" data-line="15" data-span="0,1" style="margin-top:46px;font-size:92px">Intelligent software,<br><span class="grad">engineered to be trusted.</span></div>
-  <div class="btn el" id="cbtn" data-line="16" data-off="-.1" data-a="pop">Start a Project <span>→</span><div class="ripple" id="rip"></div></div>
-  <div class="url el" data-line="16" data-frac=".55" data-a="up">noorsync.com</div>
+  <div class="h-l words" data-line="17" data-span="0,1" style="margin-top:46px;font-size:120px">Technology,<br><span class="grad">end to end.</span></div>
+  <div class="btn el" id="cbtn" data-line="18" data-off="-.1" data-a="pop">Start a Project <span>→</span><div class="ripple" id="rip"></div></div>
+  <div class="url el" data-line="18" data-frac=".55" data-a="up">noorsync.com</div>
 </section>
 
 <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 3l7.5 18 2.3-7.2L21 11.5z" fill="#fff" stroke="#070b18" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -263,6 +336,9 @@ const board=$('board'), cols=[...board.querySelectorAll('.col')];
 const TASKS=[['Payments API','#0891b2','AK'],['AI search','#7c3aed','SL'],['Mobile release','#0e7490','JM'],['Security review','#6d28d9','RN']];
 const cards=TASKS.map(([t,c,i])=>{const d=document.createElement('div');d.className='card mv';d.innerHTML=`<span class="av" style="background:${c}">${i}</span>${t}`;board.appendChild(d);return d});
 function colPos(ci,slot){const b=board.getBoundingClientRect(),c=cols[ci].getBoundingClientRect();return {x:c.left-b.left+12,y:c.top-b.top+62+slot*92,w:c.width-24}}
+const GROWS=[['Assess current systems',0,.18,'#0e7490'],['Prioritize initiatives',.12,.3,'#0891b2'],['Modernize core apps',.26,.72,'#6d28d9'],['Move to the cloud',.4,.86,'#0e7490'],['AI assistant pilot',.5,.78,'#7c3aed'],['Security review',.7,.95,'#0891b2']];
+const gantt=$('gantt'); const gbars=GROWS.map(([n,a,b,c],i)=>{const r=document.createElement('div');r.className='grow';r.innerHTML=`<b>${n}</b><div class="gtrack"><div class="gbar" style="left:${a*100}%;background:linear-gradient(90deg,${c},#a78bfa)"><i>✓</i></div></div>`;gantt.appendChild(r);return [r.querySelector('.gbar'),b-a]});
+const today=document.createElement('div');today.className='today';today.innerHTML='<em>TODAY</em>';gantt.appendChild(today);
 // ---------- canvas fx ----------
 const cv=$('cv'),cx=cv.getContext('2d');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const DUST=[...Array(110)].map(()=>({x:rnd()*1920,y:rnd()*1080,r:.8+rnd()*2,s:8+rnd()*30,p:rnd()*6}));
@@ -285,12 +361,12 @@ function drawFX(t){
       cx.strokeStyle=`rgba(167,139,250,${ga*.9})`;cx.beginPath();cx.moveTo(a.x,a.y);for(let s=1;s<=20;s++){const u=s/20*k;const x=(1-u)*(1-u)*a.x+2*(1-u)*u*mx+u*u*b.x,y=(1-u)*(1-u)*a.y+2*(1-u)*u*my+u*u*b.y;cx.lineTo(x,y)}cx.stroke();
       cx.fillStyle=`rgba(255,255,255,${ga})`;cx.beginPath();cx.arc(a.x,a.y,7,0,6.28);cx.fill()}}
   // light rays on logo slams
-  for(const hit of [LN[4].start, LN[14].start]){const k=t-hit;if(k<0||k>1.6)continue;const a=Math.exp(-k*2.2);cx.save();cx.translate(960,hit===LN[4].start?470:300);for(let i=0;i<24;i++){cx.rotate(Math.PI/12);const g=cx.createLinearGradient(0,0,900,0);g.addColorStop(0,`rgba(34,211,238,${.35*a})`);g.addColorStop(1,'rgba(139,92,246,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-6);cx.lineTo(900*(.5+.5*ease(k*2)),-30);cx.lineTo(900*(.5+.5*ease(k*2)),30);cx.lineTo(0,6);cx.fill()}cx.restore()}
+  for(const hit of [LN[4].start, LN[16].start]){const k=t-hit;if(k<0||k>1.6)continue;const a=Math.exp(-k*2.2);cx.save();cx.translate(960,hit===LN[4].start?470:300);for(let i=0;i<24;i++){cx.rotate(Math.PI/12);const g=cx.createLinearGradient(0,0,900,0);g.addColorStop(0,`rgba(34,211,238,${.35*a})`);g.addColorStop(1,'rgba(139,92,246,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-6);cx.lineTo(900*(.5+.5*ease(k*2)),-30);cx.lineTo(900*(.5+.5*ease(k*2)),30);cx.lineTo(0,6);cx.fill()}cx.restore()}
 }
 // ---------- cursor ----------
 function cursorAt(t){ // keyframes: [time,x,y,click]
-  const K=[[SC.ai.start+.6,1500,980],[SC.ai.start+1.0,1690,870,1],[SC.ai.start+1.6,1600,760],
-           [SC.cta.start+0.2,1500,1000],[LN[16].start+.2,1500,1000],[LN[16].start+.75,985,810,1],[LN[16].start+1.6,1040,860]];
+  const K=[[SC.ai.start+.5,1500,980],[SC.ai.start+.85,1690,870,1],[SC.ai.start+1.4,1600,760],
+           [SC.cta.start+0.2,1500,1000],[LN[18].start+.2,1500,1000],[LN[18].start+.75,985,870,1],[LN[18].start+1.6,1040,920]];
   let vis=(t>K[0][0]-.2&&t<SC.ai.end-.3)||(t>K[3][0]&&t<DUR-.4); if(!vis) return {o:0};
   let a=K[0],b=K[0];for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){a=K[i];b=K[i+1];break} if(t>K[i+1][0]){a=b=K[i+1]}}
   const u=a===b?1:ease((t-a[0])/(b[0]-a[0]));const x=a[1]+(b[1]-a[1])*u,y=a[2]+(b[2]-a[2])*u;
@@ -304,7 +380,7 @@ function render(t){
   $('grid').style.transform=`translate(${-(t*40)%72}px,${-(t*24)%72}px)`;
   drawFX(t);
   // flash on drops
-  let fl=0;for(const h of [LN[4].start,LN[14].start]){const k=t-h;if(k>=0&&k<.6)fl=Math.max(fl,(1-k/.6)**2)}$('flash').style.opacity=fl*.85;
+  let fl=0;for(const h of [LN[4].start,LN[16].start]){const k=t-h;if(k>=0&&k<.6)fl=Math.max(fl,(1-k/.6)**2)}$('flash').style.opacity=fl*.85;
   for(const s of scenes){
     const a=s._d.start,b=s._d.end,lt=t-a,on=t>=a&&t<b;
     let op=0,sc=1,bl=0;
@@ -328,34 +404,41 @@ function render(t){
   const gt=t-(LN[3].start+.15); const tr=$('trust'); if(gt>0&&gt<.5){const j=Math.sin(gt*90)*6*(1-gt/.5);tr.style.textShadow=`${j}px 0 rgba(34,211,238,.8), ${-j}px 0 rgba(167,139,250,.8)`;tr.style.transform=`translateX(${Math.sin(gt*70)*4}px)`}else{tr.style.textShadow='none';tr.style.transform='none'}
   // AI chat: typing in input, send, stream answer
   const ai=SC.ai.start; const q="Summarize this quarter's support tickets and flag urgent issues.";
-  const tp=clamp((t-ai-.35)/.6); $('typing1').textContent = t<ai+1.0 ? q.slice(0,Math.floor(q.length*tp)) : '';
+  const tp=clamp((t-ai-.3)/.5); $('typing1').textContent = t<ai+.85 ? q.slice(0,Math.floor(q.length*tp)) : '';
   const tmp=document.createElement('div');tmp.innerHTML=A1;const plain=tmp.textContent;
-  const ap=clamp((t-ai-2.1)/1.5); const nch=Math.floor(plain.length*ap);
+  const ap=clamp((t-ai-1.65)/1.3); const nch=Math.floor(plain.length*ap);
   let out='',cnt=0;tmp.childNodes.forEach(n=>{const txt=n.textContent;const take=Math.max(0,Math.min(txt.length,nch-cnt));cnt+=txt.length;if(take<=0)return;out+=n.nodeType===3?txt.slice(0,take):`<b>${txt.slice(0,take)}</b>`});
   $('a1t').innerHTML=out; $('car1').style.opacity=(ap>0&&ap<1&&Math.floor(t*4)%2===0)?1:0;
-  const cp=ease(clamp((t-ai-3.7)/.35)); $('a1c').style.opacity=cp; $('a1c').style.transform=`translateY(${(1-cp)*14}px)`;
+  const cp=ease(clamp((t-ai-3.0)/.35)); $('a1c').style.opacity=cp; $('a1c').style.transform=`translateY(${(1-cp)*14}px)`;
   // code typing + deploy
-  const so=SC.soft.start; const total=CODE.reduce((n,l)=>n+l.filter((x,i)=>i%2).join('').length,0); let budget=Math.floor(total*clamp((t-so-.4)/2.1)); let html='';
+  const so=SC.cloud.start; const total=CODE.reduce((n,l)=>n+l.filter((x,i)=>i%2).join('').length,0); let budget=Math.floor(total*clamp((t-so-.4)/2.1)); let html='';
   for(const ln of CODE){for(let i=0;i<ln.length;i+=2){const cls=ln[i],txt=ln[i+1];if(budget<=0)break;const take=txt.slice(0,budget);budget-=take.length;html+=cls?`<span class="${cls}">${take.replace(/</g,'&lt;')}</span>`:take.replace(/</g,'&lt;')} if(budget<=0)break; html+='\n'}
   $('code').innerHTML=html+(Math.floor(t*4)%2?'<span class="caret"></span>':'');
   const dp=clamp((t-so-2.6)/1.0); $('prog').style.width=(dp*100)+'%';
-  $('termt').innerHTML= t<so+2.6?'<span style="color:var(--dim)">$</span> npm run deploy': (dp<1?`Deploying to cloud… ${Math.floor(dp*100)}%`:'<span class="ok">✓ Live in production · 3 regions</span>');
+  $('termt').innerHTML= t<so+2.6?'<span style="color:var(--dim)">$</span> deploy --env production': (dp<1?`Deploying to cloud… ${Math.floor(dp*100)}%`:'<span class="ok">✓ Live in production · 3 regions</span>');
   // tests
-  const qa=SC.qa.start; const tpn=Math.floor(clamp((t-qa-.6)/2.0)*TESTS.length); trs.forEach((r,i)=>r.classList.toggle('pass',i<tpn));
+  const qa=SC.security.start; const tpn=Math.floor(clamp((t-qa-.6)/2.0)*TESTS.length); trs.forEach((r,i)=>r.classList.toggle('pass',i<tpn));
   const passed=Math.floor(clamp((t-qa-.6)/2.0)*128); $('passed').textContent=`${passed} passed`; $('gate').innerHTML= passed>=128?'<span class="ok">✓ Quality gate passed</span>':'Running…';
   // board
   const ta=SC.talent.start; cards.forEach((c,i)=>{const t0=ta+.5+i*.35; const from=colPos(0,i), mid=colPos(1,i%2), to=colPos(2,i);
     let p1=ease(clamp((t-t0)/.5)), p2=ease(clamp((t-t0-.9)/.5)); let x,y; if(p2>0){x=mid.x+(to.x-mid.x)*p2;y=mid.y+(to.y-mid.y)*p2}else{x=from.x+(mid.x-from.x)*p1;y=from.y+(mid.y-from.y)*p1}
     c.style.left=x+'px'; c.style.top=y+'px'; c.style.width=from.w+'px'; c.style.opacity=clamp((t-ta-.2-i*.1)/.3); c.style.boxShadow=(p1>0&&p1<1)||(p2>0&&p2<1)?'0 20px 40px -10px rgba(139,92,246,.7)':'none'; c.style.transform=(p1>0&&p1<1)||(p2>0&&p2<1)?'rotate(-2deg) scale(1.04)':'none'});
   // pipeline: steps lit on spoken words
-  const W=[[LN[10],0],[LN[10],1],[LN[10],2],[LN[11],0],[LN[11],1],[LN[11],2]]; const times=W.map(([l,k])=>l.start+l.dur*k/3-.05); times.push(LN[12].start+LN[12].dur*.45);
+  const W=[[LN[12],0],[LN[12],1],[LN[12],2],[LN[13],0],[LN[13],1],[LN[13],2]]; const times=W.map(([l,k])=>l.start+l.dur*k/3-.05); times.push(LN[14].start+LN[14].dur*.45);
   const names=['Discover','Design','Build','Verify','Secure','Launch','Maintain']; let cur=-1;
   document.querySelectorAll('.step').forEach((st,i)=>{const o=t>=times[i];st.classList.toggle('on',o);if(o)cur=i;const d=t-times[i];st.querySelector('.node').style.transform=d>0&&d<.35?`scale(${1+.25*Math.sin(d/.35*Math.PI)})`:'none'});
   $('fill').style.width=(cur<0?0:(cur/6)*100)+'%';
   const bw=$('bigword'); if(cur>=0){bw.textContent=names[cur];const d=t-times[cur];bw.style.transform=`scale(${.85+.15*back(d/.3)})`;bw.style.opacity=clamp(d/.12)}else bw.style.opacity=0;
+  // gantt roadmap
+  const cs=SC.consult.start; gbars.forEach(([el,w],i)=>{const p=ease(clamp((t-cs-.7-i*.28)/.6));el.style.width=(w*p*100)+'%';el.querySelector('i').style.opacity=clamp((t-cs-1.4-i*.28)/.3)});
+  today.style.left=(250+34+ (1920*0) )+'px'; {const gw=gantt.clientWidth-34*2-250; today.style.left=(34+250+gw*(.05+.3*ease(clamp((t-cs-.6)/3))))+'px'}
+  // habitics checks
+  const ps=SC.product.start; const chk=[ps+1.0,ps+1.6,ps+2.3]; let done=0;
+  chk.forEach((c,i)=>{const on=t>=c;$('hab'+i).classList.toggle('done',on);if(on)done++;const d=t-c;$('hab'+i).querySelector('.tk').style.transform=d>0&&d<.3?`scale(${1+.35*Math.sin(d/.3*Math.PI)})`:'none';$('hab'+i).querySelector('.tk').textContent=on?'✓':''});
+  $('phbig').textContent=`${done} of 3 done`; $('phbar').style.width=(done/3*100)+'%';
   // cursor + click
   const c=cursorAt(t); const cu=$('cursor'); cu.style.opacity=c.o; if(c.o){cu.style.transform=`translate(${c.x}px,${c.y}px) scale(${c.press?.85:1})`}
-  const rk=t-(LN[16].start+.75); const rp=$('rip'); if(rk>0&&rk<.7){rp.style.opacity=.6*(1-rk/.7);rp.style.transform=`scale(${1+rk*18})`;rp.style.left='50%';rp.style.top='50%'}else rp.style.opacity=0;
+  const rk=t-(LN[18].start+.75); const rp=$('rip'); if(rk>0&&rk<.7){rp.style.opacity=.6*(1-rk/.7);rp.style.transform=`scale(${1+rk*18})`;rp.style.left='50%';rp.style.top='50%'}else rp.style.opacity=0;
   $('cbtn').style.filter=rk>0&&rk<.25?'brightness(1.3)':'none';
 }
 window.render=render;window.DUR=DUR;render(0);

@@ -28,9 +28,9 @@ with sync_playwright() as p:
       background:radial-gradient(circle at 85% 0%,rgba(139,92,246,.35),transparent 50%),radial-gradient(circle at 10% 100%,rgba(34,211,238,.22),transparent 45%),#070B18">
       {sized(logo, 520)}
       <div style="text-align:right;font-family:Inter,Arial,sans-serif">
-        <div style="font-weight:600;font-size:40px;line-height:1.2;color:#E7EEF8">Intelligent software,</div>
-        <div style="font-weight:600;font-size:40px;line-height:1.2;background:linear-gradient(90deg,#22D3EE,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent">engineered to be trusted.</div>
-        <div style="margin-top:16px;font-weight:500;font-size:19px;letter-spacing:.18em;color:#9FB0C6">AI · SOFTWARE ENGINEERING · ASSURANCE</div>
+        <div style="font-weight:600;font-size:40px;line-height:1.2;color:#E7EEF8">Technology,</div>
+        <div style="font-weight:600;font-size:40px;line-height:1.2;background:linear-gradient(90deg,#22D3EE,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent">end to end.</div>
+        <div style="margin-top:16px;font-weight:500;font-size:19px;letter-spacing:.18em;color:#9FB0C6">CONSULTING · ENGINEERING · TALENT · PRODUCTS</div>
       </div></div>'''
     page(pg, banner, 1584, 396, f'{K}/noorsync-banner-1584x396.png')
     # brand sheet preview
