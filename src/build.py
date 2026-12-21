@@ -57,7 +57,7 @@ ICONS = {
 
 # ---------------------------------------------------------------- PRODUCTS
 # To add a product: append a dict to PRODUCTS, rebuild, commit, push.
-# status per platform: "Available", "Beta", "Coming soon" -- only claim what is true today.
+# platforms: (name, label). Say "on the App Store" / "on Google Play" only once the app is publicly live there.
 HABITICS_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#2E9C6C"/>'
                  '<path d="M13 25.5l7 7L35 16.5M28 16h7.5v7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 PRODUCTS = [
@@ -65,7 +65,7 @@ PRODUCTS = [
          tagline="Build habits that stick, with an AI coach.",
          desc="Habitics turns your goals into small daily habits, reminds you at the right moment, and helps you stay on track.",
          features=["Describe a goal in plain words; AI suggests a few small daily habits", "Reminders tied to your goals, sent when a habit is still open", "Check-ins, streaks, and history"],
-         platforms=[("Web", "Available"), ("iPhone", "Coming soon"), ("Android", "Coming soon")],
+         platforms=[("Web", "Web app"), ("iPhone", "iOS app"), ("Android", "Android app")],
          url="https://habitics.com", cta="Visit habitics.com",
          note="Habitics is a wellness and productivity tool and does not provide medical advice.",
          preview=True),
@@ -131,7 +131,7 @@ def page(path, title, desc, body, active=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"description":"IT and AI company providing consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent, and building its own software products."}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"NoorSync LLC","url":"{SITE}","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"}},"description":"Full-service technology company providing consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent, and building its own software products."}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -171,10 +171,10 @@ def page(path, title, desc, body, active=None):
 
 # ---------------------------------------------------------------- HOME
 pillar_cards = "".join(f'''<a class="pillar reveal" href="/services#{pid}">{icon(ic)}<h3>{e(t)}</h3><p>{e(d)}</p>{ul(items[:3])}<span class="link-arrow">Explore</span></a>''' for pid, t, ic, d, items in PILLARS)
-pillar_cards += f'''<a class="pillar pillar-products reveal" href="/products">{icon("box")}<h3>Our Products</h3><p>We also build and operate our own software. Our first product is Habitics, an AI-assisted habit tracker.</p>{ul(["Habitics web app available now", "iPhone and Android apps on the way", "More products planned"])}<span class="link-arrow">See products</span></a>'''
+pillar_cards += f'''<a class="pillar pillar-products reveal" href="/products">{icon("box")}<h3>Our Products</h3><p>We design, build, and operate our own software products, including Habitics, an AI-powered habit coach.</p>{ul(["Habitics for web, iPhone, and Android", "Built and run on our own platform", "New products in development"])}<span class="link-arrow">See products</span></a>'''
 
 def platform_badges(p):
-    return '<ul class="plat">' + "".join(f'<li class="{"on" if st in ("Available", "Beta") else "soon"}"><strong>{e(n)}</strong><span>{e(st)}</span></li>' for n, st in p["platforms"]) + '</ul>'
+    return '<ul class="plat">' + "".join(f'<li class="{"soon" if st.lower().startswith(("coming", "planned")) else "on"}"><strong>{e(n)}</strong><span>{e(st)}</span></li>' for n, st in p["platforms"]) + '</ul>'
 
 def habitics_preview():
     rows = [("Walk 8,000 steps", True, "6"), ("In bed by 10:30 pm", True, "3"), ("Read 20 pages", False, "")]
@@ -205,13 +205,13 @@ HOME = f'''
     <div class="hero-copy">
       <p class="badge"><span class="pulse"></span>Consulting · Engineering · Talent · Products</p>
       <h1>Technology, <span class="grad">end&nbsp;to&nbsp;end.</span></h1>
-      <p class="lead">NoorSync LLC is an IT and AI company. We help businesses and public-sector organizations plan, build, run, and secure their technology, and we build our own software products, starting with Habitics.</p>
+      <p class="lead">NoorSync is a full-service technology company. We help businesses and public-sector organizations plan, build, run, and secure their technology, and we build and operate software products of our own.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Start a Project</a>
         <a class="btn btn-ghost" href="/services">Explore Services</a>
       </div>
       <ul class="trust-row" aria-label="Company facts">
-        <li>Registered in SAM.gov</li><li>Commercial and public sector</li><li>Remote-first, worldwide</li><li>Maker of Habitics</li>
+        <li>Commercial and public sector</li><li>SAM.gov registered</li><li>Global delivery</li><li>Our own software products</li>
       </ul>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -257,8 +257,8 @@ HOME = f'''
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Our products</p>
-      <h2>We build our own software, too</h2>
-      <p class="muted">Building and running our own products keeps our engineering practical. Our first product is live on the web.</p>
+      <h2>Products we build and run</h2>
+      <p class="muted">We apply the same engineering, security, and support practices to our own products that we bring to client work.</p>
     </div>
     {product_row(PRODUCTS[0])}
     <p><a class="link-arrow" href="/products">All products</a></p>
@@ -269,15 +269,15 @@ HOME = f'''
   <div class="wrap split">
     <div class="reveal">
       <p class="eyebrow">Why NoorSync</p>
-      <h2>Built on discipline. Focused on outcomes.</h2>
-      <p class="muted">We combine structured program management with hands-on engineering. Engagements have a clear scope, a named lead, and regular status updates.</p>
+      <h2>Capable. Reliable. Responsible.</h2>
+      <p class="muted">One partner across strategy, engineering, operations, security, and talent, with structured delivery and clear accountability on every engagement.</p>
       <a class="link-arrow" href="/about">How we work</a>
     </div>
     <div class="feature-grid reveal">
-      <div><h3>Senior attention</h3><p>Direct access to decision-makers throughout the engagement.</p></div>
-      <div><h3>Quality built in</h3><p>Testing and security practices are part of how we build.</p></div>
-      <div><h3>Transparent</h3><p>Clear scope, regular status, and documented results to share with leadership.</p></div>
-      <div><h3>Flexible</h3><p>Fixed projects, retainers, embedded specialists, or subcontracts.</p></div>
+      <div><h3>Capable</h3><p>Consulting, engineering, cloud, security, and talent under one roof, plus products we build and run ourselves.</p></div>
+      <div><h3>Reliable</h3><p>Clear scope, a named lead, regular status, and documented results leadership can review.</p></div>
+      <div><h3>Responsible</h3><p>Security, privacy, and quality practices built into how we work, and honest communication throughout.</p></div>
+      <div><h3>Flexible</h3><p>Fixed projects, managed services, embedded specialists, or subcontracts.</p></div>
     </div>
   </div>
 </section>
@@ -446,14 +446,14 @@ ABOUT = f'''
   <div class="wrap">
     <p class="eyebrow">About NoorSync</p>
     <h1>A technology partner built on trust</h1>
-    <p class="lead">NoorSync LLC is an IT and AI company. We provide technology services to organizations and build our own software products, with a focus on senior attention, disciplined engineering, and clear, accountable communication.</p>
+    <p class="lead">NoorSync is a full-service technology company. We deliver consulting, engineering, cloud, security, and talent to organizations, and we build and operate our own software products, with a focus on capability, reliability, and responsibility.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap split">
     <div><p class="eyebrow">Who we are</p><h2>Services and products under one roof</h2>
       <p class="muted">We help organizations plan, build, run, and secure technology through consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent.</p>
-      <p class="muted">We also build our own products. Our first, <a href="/products">Habitics</a>, is an AI-assisted habit tracker available on the web, with iPhone and Android apps on the way.</p>
+      <p class="muted">We also build and operate our own <a href="/products">software products</a>, including Habitics, an AI-powered habit coach for web, iPhone, and Android, with new products in development.</p>
       <p class="muted">NoorSync is available for direct engagements, staff augmentation, subcontracting under prime contractors, and teaming on larger opportunities.</p></div>
     <div class="stack">
       <div class="panel"><p class="eyebrow">Our mission</p><p>Help organizations plan, build, run, and secure technology they can rely on, through disciplined engineering, clear communication, and accountable execution.</p></div>
@@ -539,7 +539,7 @@ FAQ = [("What types of engagements does NoorSync support?", "Fixed-scope project
        ("Is NoorSync available for government contracting?", "Yes. NoorSync is registered in SAM.gov and supports federal, state, and local agencies and prime contractors through subcontracting, teaming, task order responses, and staff augmentation."),
        ("How quickly can NoorSync begin an engagement?", "We aim to respond to inquiries within one business day. Start dates depend on scope, staffing, and agreed terms."),
        ("Where does NoorSync work?", "NoorSync is remote-first and works with clients across regions and time zones, and on site when an engagement requires it and it is agreed in writing."),
-       ("Does NoorSync build its own products?", "Yes. Our first product is Habitics, an AI-assisted habit tracker. See the Products page for details."),
+       ("Does NoorSync build its own products?", "Yes. NoorSync builds and operates its own software, including Habitics, an AI-powered habit coach for web, iPhone, and Android. See the Products page."),
        ("Where can I get your capability statement?", "Download it from the Work With Us page, or email hello@noorsync.com.")]
 svc_checks = "".join(f'<label class="check"><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICE_OPTIONS)
 
@@ -601,7 +601,7 @@ CONTACT = f'''
 '''
 
 # ---------------------------------------------------------------- PRODUCTS PAGE
-placeholder = '''<article class="product product-soon reveal"><div class="product-info"><div class="product-id"><span class="soon-ic">{0}</span><div><h3>More products planned</h3><p class="product-cat">In planning</p></div></div><p class="muted">We plan to add more NoorSync products here over time. Have an idea or want to partner on one?</p><div class="btn-row"><a class="btn btn-ghost" href="/contact?type=product">Get in touch</a></div></div></article>'''.format(icon("box"))
+placeholder = '''<article class="product product-soon reveal"><div class="product-info"><div class="product-id"><span class="soon-ic">{0}</span><div><h3>Next products</h3><p class="product-cat">In development</p></div></div><p class="muted">Our product team is building the next NoorSync products. Interested in early access or a partnership?</p><div class="btn-row"><a class="btn btn-ghost" href="/contact?type=product">Get in touch</a></div></div></article>'''.format(icon("box"))
 PRODUCTS_PAGE = f'''
 <section class="page-hero">
   <div class="wrap">
@@ -654,12 +654,12 @@ A11Y = legal("Accessibility Statement", [
 NOTFOUND = '''<section class="page-hero"><div class="wrap narrow center"><p class="eyebrow">404</p><h1>Page not found</h1><p class="lead">The page you are looking for doesn't exist or has moved.</p><div class="btn-row center"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost" href="/contact">Contact us</a></div></div></section>'''
 
 PAGES = [
-    ("index.html", "/", "NoorSync | IT, AI, and Software Solutions", "NoorSync LLC is an IT and AI company: consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, IT talent, and its own products, starting with Habitics.", HOME, "/"),
+    ("index.html", "/", "NoorSync | IT, AI, and Software Solutions", "NoorSync is a full-service technology company: consulting, AI and software engineering, cloud and managed IT, cybersecurity and quality, IT talent, and its own software products, including Habitics.", HOME, "/"),
     ("services.html", "/services", "Services | NoorSync", "Consulting and strategy, AI and software engineering, cloud and managed IT, cybersecurity and quality, and IT talent and staffing from NoorSync LLC.", CAPS, "/services"),
     ("products.html", "/products", "Products | NoorSync", "Software products built and operated by NoorSync LLC, including Habitics, an AI-assisted habit tracker.", PRODUCTS_PAGE, "/products"),
     ("work-with-us.html", "/work-with-us", "Work With Us | NoorSync", "Project, retainer, staff augmentation, subcontracting, and teaming engagements with NoorSync LLC for commercial and government teams.", CONTRACT, "/work-with-us"),
     ("packages.html", "/packages", "Packages | NoorSync", "NoorSync packages: AI Readiness Assessment, AI Assistant Pilot, Software Launch, Quality & Security Audit, Dedicated Team, Managed IT & Cloud, and Care & Maintenance.", PACKAGES, "/packages"),
-    ("about.html", "/about", "About | NoorSync", "About NoorSync LLC, an IT and AI company: mission, vision, values, team, and delivery approach.", ABOUT, "/about"),
+    ("about.html", "/about", "About | NoorSync", "About NoorSync, a full-service technology company: mission, vision, values, team, and delivery approach.", ABOUT, "/about"),
     ("contact.html", "/contact", "Contact | NoorSync", "Contact NoorSync LLC about an IT, AI, software, cloud, security, or staffing need, an RFP or RFQ, subcontracting, or teaming.", CONTACT, "/contact"),
     ("privacy.html", "/privacy", "Privacy Policy | NoorSync", "NoorSync LLC privacy policy.", PRIVACY, None),
     ("terms.html", "/terms", "Terms of Use | NoorSync", "NoorSync LLC terms of use.", TERMS, None),
