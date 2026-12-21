@@ -335,3 +335,13 @@ legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
 .disclaimer{max-width:900px;margin-top:1.5rem}
 .roadmap .steps{margin-top:.5rem}
 @media (max-width:900px){.product{grid-template-columns:1fr;padding:1.6rem}}
+
+/* the name */
+.name-art{position:relative;padding:3rem 2rem;border-radius:22px;background:radial-gradient(420px circle at 30% 30%,rgba(255,236,170,.10),transparent 60%),radial-gradient(500px circle at 80% 90%,rgba(167,139,250,.14),transparent 60%),var(--surface);border:1px solid var(--line);text-align:center;overflow:hidden}
+.name-word{font:700 clamp(3rem,7vw,5.2rem)/1 var(--display);letter-spacing:-.03em}
+.nw-noor{color:#fff;text-shadow:0 0 28px rgba(255,236,170,.55),0 0 60px rgba(34,211,238,.35)}
+.name-defs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;text-align:left}
+.name-defs div{padding:1rem 1.1rem;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.name-defs b{display:block;font:600 1.15rem var(--display);margin-bottom:.2rem}
+.name-defs span{color:var(--muted);font-size:.92rem}
+@media (max-width:620px){.name-defs{grid-template-columns:1fr}}

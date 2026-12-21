@@ -461,6 +461,18 @@ ABOUT = f'''
     </div>
   </div>
 </section>
+<section class="section name-section" id="the-name">
+  <div class="wrap split">
+    <div class="reveal"><p class="eyebrow">The name</p><h2>Bringing light to technology</h2>
+      <p class="muted"><strong style="color:var(--text)">Noor</strong> means <em>light</em>. It stands for clarity, energy, and speed: shedding light on complex problems, finding the clear path forward, and moving with purpose.</p>
+      <p class="muted"><strong style="color:var(--text)">Sync</strong> means bringing things together: aligning people, systems, and goals so everything works as one.</p>
+      <p class="muted"><strong style="color:var(--text)">NoorSync</strong> is our purpose in a word: to bring clarity and momentum to every organization, system, and product we work with, and keep it all in sync.</p></div>
+    <div class="name-art reveal" aria-hidden="true">
+      <div class="name-word"><span class="nw-noor">Noor</span><span class="nw-sync grad">Sync</span></div>
+      <div class="name-defs"><div><b>Noor</b><span>light · clarity · energy</span></div><div><b class="grad">Sync</b><span>together · aligned · as one</span></div></div>
+    </div>
+  </div>
+</section>
 <section class="section alt">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">What we stand for</p><h2>Our values</h2></div>
